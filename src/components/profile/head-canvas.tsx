@@ -14,7 +14,7 @@ const LIGHT = { x: -0.52, y: -0.44, z: 0.73 };
 const TURN = { scanning: 4.6, resting: 18 };
 
 /** Prints the head in dark lines on the bright identity plate behind it. */
-export function HeadCanvas() {
+export function HeadCanvas({ silhouette = false }: { silhouette?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { progress } = useScan();
   const motionAllowed = useMotionAllowed();
@@ -36,7 +36,7 @@ export function HeadCanvas() {
 
     const draw = (now: number) => {
       request = 0;
-      if (motionAllowed) {
+      if (motionAllowed && !silhouette) {
         const scan = progress.get();
         const seconds = last ? Math.min(0.1, (now - last) / 1000) : 0;
         spin += (seconds / (scan < 1 ? TURN.scanning : TURN.resting)) * Math.PI * 2;
@@ -67,7 +67,8 @@ export function HeadCanvas() {
           if (joined) {
             const lit = Math.max(0, nx * LIGHT.x + samples[at + 4] * LIGHT.y + nz * LIGHT.z);
             const edge = (1 - nz) ** 3 * 0.3;
-            const shade = Math.min(1, Math.max(0.05, 0.98 - lit * 0.88 + edge));
+            const tone = Math.min(1, Math.max(0.05, 0.98 - lit * 0.88 + edge));
+            const shade = silhouette ? 0.8 + tone * 0.2 : tone;
             const path = levels[Math.min(LEVELS - 1, Math.floor(shade * LEVELS))];
             path.moveTo(px, py);
             path.lineTo(x, y);
@@ -80,7 +81,7 @@ export function HeadCanvas() {
 
       context.clearRect(0, 0, width, height);
       context.strokeStyle = "#06161b";
-      context.lineWidth = (height / Math.max(1, rowsFor(height))) * 0.74;
+      context.lineWidth = (height / Math.max(1, rowsFor(height))) * (silhouette ? 1.02 : 0.74);
       levels.forEach((path, level) => {
         context.globalAlpha = ((level + 0.5) / LEVELS) * 0.9;
         context.stroke(path);
@@ -129,7 +130,7 @@ export function HeadCanvas() {
       visibility.disconnect();
       window.removeEventListener("pointermove", follow);
     };
-  }, [motionAllowed, progress]);
+  }, [motionAllowed, progress, silhouette]);
 
   return <canvas ref={canvasRef} aria-hidden className="absolute inset-0 size-full" />;
 }

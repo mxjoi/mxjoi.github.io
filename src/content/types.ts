@@ -11,8 +11,13 @@ export const isPlaceholder = (value: Editable): value is Placeholder =>
 /** A rectangle inside a picture, in percent of its width and height. */
 export type FrameArea = { left: number; top: number; width: number; height: number };
 
-/** A square portrait, and where the scan should frame it. */
-export type Photo = { src: string; eyes: FrameArea; mouth: FrameArea; face: FrameArea };
+/** Brightness levels for a portrait drawn in characters, and where the scan should frame it. */
+export type Portrait = {
+  levels: { columns: number; rows: number; data: string };
+  eyes: FrameArea;
+  mouth: FrameArea;
+  face: FrameArea;
+};
 
 export type CapabilityId =
   | "research"

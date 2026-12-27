@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body>
         <noscript>
-          <style>{`[data-untyped]{opacity:1}[data-tracker]{display:none}`}</style>
+          <style>{`[data-untyped]{opacity:1}[data-tracker]{display:none}[data-card]{animation:none!important;opacity:1!important}`}</style>
         </noscript>
         {children}
       </body>

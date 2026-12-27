@@ -22,8 +22,9 @@ import {
   type ContactLink,
   type Editable,
   type Milestone,
-  type Photo,
+  type Portrait,
 } from "./types";
+import { portraitLevels } from "./portrait-levels";
 
 export const identity = {
   name: "MXJOI",
@@ -40,15 +41,15 @@ export const identity = {
   ],
   status: "ACTIVE",
   /**
-   * A square portrait in /public. The areas tell the scan where to place its frame,
-   * in percent of the picture. Set to null to show the generated head instead.
+   * The portrait is drawn in letters and symbols from brightness levels. No photograph
+   * is published. Set to null to show a placeholder instead.
    */
-  photo: {
-    src: "/portrait.webp",
-    eyes: { left: 28, top: 13, width: 26, height: 11 },
-    mouth: { left: 37, top: 35, width: 17, height: 11 },
-    face: { left: 2.5, top: 9, width: 51, height: 46 },
-  } as Photo | null,
+  portrait: {
+    levels: portraitLevels,
+    eyes: { left: 35, top: 20, width: 32, height: 17 },
+    mouth: { left: 46, top: 54, width: 21, height: 17 },
+    face: { left: 3, top: 15, width: 64, height: 71 },
+  } as Portrait | null,
 };
 
 export const personal: {

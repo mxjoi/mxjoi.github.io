@@ -8,7 +8,7 @@ Built with Next.js (static export), TypeScript, Tailwind CSS, Framer Motion and 
 
 All text lives in `src/content/profile.ts`. Anything written as `todo("...")` shows on the page as a dashed amber placeholder. Replace the whole `todo("...")` with your own text in quotes to publish it.
 
-- **Photograph:** replace `public/portrait.webp` with a square image, then adjust the `eyes`, `mouth` and `face` areas under `photo` so the scan frames the right places.
+- **Portrait:** it is drawn in characters from the brightness levels in `src/content/portrait-levels.ts`. No photograph is published. Set `portrait: null` to show a placeholder.
 - **Email:** set `email: "name@example.com"`. The main contact button switches to email. The address will be public.
 - **Skills:** fill in `tools: []` for any area that has none.
 

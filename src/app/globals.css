@@ -74,6 +74,25 @@
     padding-inline: clamp(1.25rem, 4vw, 3.5rem);
   }
 
+  .card-width {
+    --card: 62rem;
+    max-width: var(--card);
+  }
+
+  /* The space between the card's right edge and the middle of the "ID scan" button. */
+  .card-gap {
+    --card: 62rem;
+    right: calc(clamp(1.25rem, 4vw, 3.5rem) + 3.75rem);
+    left: calc(50% + var(--card) / 2);
+  }
+
+  @media (min-width: 96rem) {
+    .card-width,
+    .card-gap {
+      --card: 68rem;
+    }
+  }
+
   /* Cells share one-pixel rules, like a printed record sheet. */
   .sheet {
     display: grid;
@@ -168,6 +187,13 @@
 
     html:not([data-motion="off"]) .fog-near {
       animation: drift 50s ease-in-out infinite alternate;
+    }
+  }
+
+  /* Hidden while the room is shown first. It appears by itself if scripts are slow to start. */
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="off"]) .card-waiting {
+      animation: card-wait 4s steps(1) both;
     }
   }
 
@@ -299,6 +325,11 @@
   52% { clip-path: inset(0); transform: translateX(-4px) skewX(0.5deg); }
   74% { transform: translateX(2px); }
   100% { clip-path: inset(-3rem); transform: none; }
+}
+
+@keyframes card-wait {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes ticker {
