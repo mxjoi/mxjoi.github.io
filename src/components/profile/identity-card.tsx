@@ -56,22 +56,33 @@ export function IdentityCard() {
 
           <div className="mt-3">
             <Labelled label="Portrait">
-              <div className="relative h-[clamp(9.5rem,24svh,16rem)] sm:h-72 lg:h-[clamp(14rem,30svh,18rem)]">
+              <div className="relative h-[clamp(9.5rem,24svh,16rem)] sm:h-72 lg:h-[clamp(12rem,23svh,17rem)]">
                 <PortraitPlate />
               </div>
             </Labelled>
           </div>
 
-          <div className="mt-4 grid items-end gap-x-8 gap-y-4 sm:mt-5 sm:gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,21.5rem)]">
+          <div className="mt-4 grid items-end gap-x-8 gap-y-4 sm:mt-5 sm:gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,16.5rem)]">
             <div>
               <p className="title-glow font-data text-base leading-snug font-medium text-accent sm:text-lg">
                 <Typed text={identity.title} from={0.24} to={0.44} />
               </p>
-              <p className="mt-2 max-w-[68ch] text-[0.9375rem] leading-relaxed">
-                <Typed text={identity.intro} from={0.4} to={0.82} />
-              </p>
+              <div className="mt-2 max-w-[68ch] space-y-2 text-[0.9375rem] leading-relaxed lg:text-sm lg:leading-normal">
+                {identity.intro.map((paragraph, index, { length }) => (
+                  <p key={paragraph}>
+                    <Typed
+                      text={paragraph}
+                      from={0.4 + (index / length) * 0.42}
+                      to={0.4 + ((index + 1) / length) * 0.42}
+                    />
+                  </p>
+                ))}
+              </div>
             </div>
-            <Verification />
+            {/* First on phones, where the text below it is longer than the screen. */}
+            <div className="max-sm:order-first">
+              <Verification />
+            </div>
           </div>
         </div>
       </div>

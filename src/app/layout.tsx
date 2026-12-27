@@ -9,13 +9,14 @@ const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["lati
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 const title = `${identity.name}, ${identity.title}`;
+const description = identity.intro.slice(0, 2).join(" ");
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mxjoi.github.io"),
   title,
-  description: identity.intro,
+  description,
   alternates: { canonical: "/" },
-  openGraph: { type: "profile", url: "/", title, description: identity.intro },
+  openGraph: { type: "profile", url: "/", title, description },
 };
 
 export const viewport: Viewport = { themeColor: "#000000", viewportFit: "cover" };
