@@ -29,7 +29,7 @@ export function SystemHeader() {
                   <a
                     href={`#${section.id}`}
                     aria-current={active === section.id ? "true" : undefined}
-                    className="relative flex h-full items-center px-1.5 font-data text-xs tracking-[0.06em] text-muted uppercase transition-colors hover:text-ink focus-visible:-outline-offset-4 aria-[current]:text-ink xl:px-2.5 xl:tracking-[0.1em] 2xl:px-3 2xl:tracking-[0.18em]"
+                    className="relative flex h-full items-center px-1.5 font-data text-xs tracking-[0.06em] whitespace-nowrap text-muted uppercase transition-colors hover:text-ink focus-visible:-outline-offset-4 aria-[current]:text-ink xl:px-2.5 xl:tracking-[0.1em] 2xl:px-3 2xl:tracking-[0.18em]"
                   >
                     {index < ids.indexOf(active) && (
                       <span aria-hidden className="absolute top-1/2 left-0 size-1 -translate-y-1/2 bg-accent xl:left-0.5" />

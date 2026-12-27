@@ -27,7 +27,7 @@ npm run build   # writes the finished site to out/
 
 ## Structure
 
-- `src/content`: profile text, skills, timeline, links and the section list
+- `src/content`: profile text, skills, footprint, write-ups, links and the section list
 - `src/components/profile`: page sections and the identity scan
 - `src/components/system`: header, navigation, settings and screen effects
 - `src/components/ui`: shared pieces

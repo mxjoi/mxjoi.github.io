@@ -22,8 +22,8 @@ import {
   type ContactLink,
   type Editable,
   type FootprintEntry,
-  type Milestone,
   type Portrait,
+  type WriteUpPlatform,
 } from "./types";
 import { portraitLevels } from "./portrait-levels";
 
@@ -200,16 +200,6 @@ export const footprint: FootprintEntry[] = [
     href: "https://github.com/mxjoi/heveg0x",
   },
   {
-    id: "htb-stream",
-    kind: "work",
-    title: "Stream write-up",
-    detail:
-      "Worked from an exposed Spring Boot heap dump to a ClickHouse database, then an XXE flaw in a file parser.",
-    date: "Oct 2026",
-    context: "Hack The Box",
-    href: "https://github.com/mxjoi/CTFs/tree/main/HTB/Stream",
-  },
-  {
     id: "ad-pivoting",
     kind: "work",
     title: "Active Directory pivoting and domain trust",
@@ -217,16 +207,6 @@ export const footprint: FootprintEntry[] = [
     date: "Sep 2026",
     context: "CWF lab",
     href: "https://github.com/mxjoi/CTFs/tree/main/Cyberwarfare/AD-Ligolo-Pivoting",
-  },
-  {
-    id: "htb-wingdata",
-    kind: "work",
-    title: "WingData write-up",
-    detail:
-      "Used the known flaw CVE-2025-47812 in Wing FTP Server for access, then analysed an insecure tar extraction.",
-    date: "Apr 2026",
-    context: "Hack The Box",
-    href: "https://github.com/mxjoi/CTFs/tree/main/HTB/WingData",
   },
   {
     id: "badblue",
@@ -237,54 +217,59 @@ export const footprint: FootprintEntry[] = [
     context: "CCP lab",
     href: "https://github.com/mxjoi/CCP-Lab-Write-Up-BadBlue-Exploitation",
   },
-];
-
-export const timeline: Milestone[] = [
   {
-    date: "Mar 2023",
-    type: "Development",
-    title: "Joined GitHub",
-    detail: "Opened the account that now holds my public work.",
-    href: "https://github.com/mxjoi",
-  },
-  {
-    date: "2025",
-    type: "Learning",
+    id: "cisco-learnathon",
+    kind: "work",
     title: "Cisco Networking Academy Learn-A-Thon",
     detail: "Took part in the 2025 Learn-A-Thon.",
+    date: "2025",
+    context: "Learning",
   },
   {
-    date: "Mar 2026",
-    type: "Research",
-    title: "BadBlue exploitation lab write-up",
-    detail: "Published a write-up of a lab exercise.",
-    href: "https://github.com/mxjoi/CCP-Lab-Write-Up-BadBlue-Exploitation",
-  },
-  {
-    date: "Apr 2026",
-    type: "Research",
-    title: "CTF repository",
-    detail: "Started collecting capture-the-flag work in one public place.",
-    href: "https://github.com/mxjoi/CTFs",
-  },
-  {
-    date: "Oct 2026",
-    type: "Development",
-    title: "First public Rust repository",
-    detail: todo("Add one line about what this project does."),
-  },
-  {
-    date: todo("Add date"),
-    type: "Learning",
+    id: "cisco-endpoint",
+    kind: "work",
     title: "Cisco Networking Academy, Endpoint Security",
-    detail: todo("Confirm the date this badge was earned."),
+    detail: "Earned the Endpoint Security badge.",
+    date: todo("Add date"),
+    context: "Learning",
+  },
+];
+
+/** Published write-ups by platform. Only add challenges the platform allows you to publish. */
+export const writeUps: WriteUpPlatform[] = [
+  {
+    name: "TryHackMe",
+    profile: "https://tryhackme.com/p/0xforwh4t",
+    entries: [
+      {
+        title: "Include",
+        detail: "Used a file inclusion flaw to read the SSH log, then ran commands by writing PHP into it.",
+        date: "Apr 2026",
+        href: "https://github.com/mxjoi/CTFs/tree/main/Tryhackme/include",
+      },
+    ],
   },
   {
-    date: todo("Add date"),
-    type: "Research",
-    title: todo("Add your next milestone"),
-    detail: todo("Describe what you learned, built or published."),
+    name: "Hack The Box",
+    entries: [
+      {
+        title: "Stream",
+        detail:
+          "Worked from an exposed Spring Boot heap dump to a ClickHouse database, then an XXE flaw in a file parser.",
+        date: "Oct 2026",
+        href: "https://github.com/mxjoi/CTFs/tree/main/HTB/Stream",
+      },
+      {
+        title: "WingData",
+        detail:
+          "Used the known flaw CVE-2025-47812 in Wing FTP Server for access, then analysed an insecure tar extraction.",
+        date: "Apr 2026",
+        href: "https://github.com/mxjoi/CTFs/tree/main/HTB/WingData",
+      },
+    ],
   },
+  { name: "Root-Me", entries: [] },
+  { name: "pwn.college", entries: [] },
 ];
 
 export const contact: {

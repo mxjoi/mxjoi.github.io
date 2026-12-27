@@ -57,12 +57,12 @@ export type FootprintEntry = {
   href?: string;
 };
 
-export type Milestone = {
-  date: Editable;
-  type: "Learning" | "Development" | "Research";
-  title: Editable;
-  detail: Editable;
-  href?: string;
+export type WriteUpPlatform = {
+  name: string;
+  /** Your public profile on the platform. Leave out to hide the link. */
+  profile?: string;
+  /** Newest first. Leave empty to show an editable placeholder. */
+  entries: { title: string; detail: string; date: string; href: string }[];
 };
 
 export type ContactLink = {

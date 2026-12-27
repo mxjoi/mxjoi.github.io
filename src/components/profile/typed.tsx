@@ -1,6 +1,6 @@
 "use client";
 
-import { useMotionValueEvent } from "framer-motion";
+import { useMotionValueEvent, type MotionValue } from "framer-motion";
 import { useState } from "react";
 import { useScan } from "./scan-provider";
 
@@ -9,18 +9,20 @@ type Props = {
   /** Scan positions, from 0 to 1, between which the text is typed. */
   from: number;
   to: number;
+  /** Follows the identity scan unless another progress value is given. */
+  progress?: MotionValue<number>;
 };
 
 /**
  * Types text in as the scan advances. Untyped letters keep their space, so the
  * layout never shifts, and screen readers get the whole text from the start.
  */
-export function Typed({ text, from, to }: Props) {
-  const { progress } = useScan();
+export function Typed({ text, from, to, progress }: Props) {
+  const scan = useScan();
   const countAt = (value: number) =>
     Math.round(Math.min(1, Math.max(0, (value - from) / (to - from))) * text.length);
   const [count, setCount] = useState(0);
-  useMotionValueEvent(progress, "change", (value) => setCount(countAt(value)));
+  useMotionValueEvent(progress ?? scan.progress, "change", (value) => setCount(countAt(value)));
 
   return (
     <>

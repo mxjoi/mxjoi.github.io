@@ -5,7 +5,7 @@ import { FootprintSection } from "@/components/profile/footprint-section";
 import { IdentitySection } from "@/components/profile/identity-section";
 import { PersonalSection } from "@/components/profile/personal-section";
 import { ScanProvider } from "@/components/profile/scan-provider";
-import { TimelineSection } from "@/components/profile/timeline-section";
+import { WriteUpSection } from "@/components/profile/write-up-section";
 import { ScreenEffects } from "@/components/system/screen-effects";
 import { Hud } from "@/components/system/hud";
 import { SystemHeader } from "@/components/system/system-header";
@@ -27,7 +27,7 @@ export default function ProfilePage() {
           <PersonalSection />
           <CapabilitiesSection />
           <FootprintSection />
-          <TimelineSection />
+          <WriteUpSection />
           <ContactSection />
         </main>
         <Hud />
