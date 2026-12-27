@@ -9,7 +9,7 @@ const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["lati
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 const title = `${identity.name}, ${identity.title}`;
-const description = identity.intro.slice(0, 2).join(" ");
+const description = identity.intro;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mxjoi.github.io"),

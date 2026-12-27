@@ -19,12 +19,9 @@ import { portraitLevels } from "./portrait-levels";
 export const identity = {
   name: "mxjoi",
   title: "Cybersecurity Researcher",
-  /** One entry per paragraph. The first two are also the description search engines show. */
-  intro: [
-    "I study how systems break so they can be built to hold.",
-    "My work focuses on penetration testing, network security, and Linux, strengthened through hands-on security research, practical labs, and Capture The Flag (CTF) challenges.",
-    "I believe in learning by breaking, understanding by investigating, and building more secure systems through knowledge and practice.",
-  ],
+  /** Shown on the ID card, and as the description for search engines and shared links. */
+  intro:
+    "I study how systems break so they can be built to hold. My work focuses on penetration testing, network security, and Linux, strengthened through hands-on security research, practical labs, and Capture The Flag (CTF) challenges. I believe in learning by breaking, understanding by investigating, and building more secure systems through knowledge and practice.",
   /** Shown over the portrait. Three short facts fit best. */
   facts: [
     { label: "GitHub", value: "mxjoi" },

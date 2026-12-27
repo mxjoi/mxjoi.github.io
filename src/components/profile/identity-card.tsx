@@ -67,17 +67,9 @@ export function IdentityCard() {
               <p className="title-glow font-data text-base leading-snug font-medium text-accent sm:text-lg">
                 <Typed text={identity.title} from={0.24} to={0.44} />
               </p>
-              <div className="mt-2 max-w-[68ch] space-y-2 text-[0.9375rem] leading-relaxed lg:text-sm lg:leading-normal">
-                {identity.intro.map((paragraph, index, { length }) => (
-                  <p key={paragraph}>
-                    <Typed
-                      text={paragraph}
-                      from={0.4 + (index / length) * 0.42}
-                      to={0.4 + ((index + 1) / length) * 0.42}
-                    />
-                  </p>
-                ))}
-              </div>
+              <p className="mt-2 max-w-[68ch] text-[0.9375rem] leading-relaxed lg:text-sm">
+                <Typed text={identity.intro} from={0.4} to={0.82} />
+              </p>
             </div>
             {/* First on phones, where the text below it is longer than the screen. */}
             <div className="max-sm:order-first">
