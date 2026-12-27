@@ -23,9 +23,7 @@ export type CapabilityId =
   | "research"
   | "web"
   | "pentest"
-  | "linux"
   | "rust"
-  | "python"
   | "javascript"
   | "ai"
   | "automation"
@@ -61,6 +59,8 @@ export type FootprintEntry = {
 };
 
 export type WriteUpPlatform = {
+  /** The platform's own logo, from public/logos. */
+  logo: string;
   name: string;
   /** Newest first. Leave empty to show an editable placeholder. */
   entries: { title: string; detail: string; date: string; href: string }[];

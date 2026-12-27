@@ -13,9 +13,12 @@ export function Verification() {
   const Icon = complete ? ShieldCheck : ScanLine;
 
   return (
-    <div className="border border-line bg-panel/80 p-4">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <p role="status" className="flex items-center gap-3 font-display text-[0.9375rem]">
+    <div className="border border-line bg-panel/80 p-3 sm:p-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 sm:gap-x-6">
+        <p
+          role="status"
+          className="flex items-center gap-2 font-display text-sm sm:gap-3 sm:text-[0.9375rem]"
+        >
           <Icon aria-hidden className={`size-5 ${complete ? "text-accent" : "text-signal"}`} />
           {complete ? "Identity verified" : "Scanning identity"}
         </p>
@@ -23,13 +26,15 @@ export function Verification() {
           type="button"
           onClick={() => complete && replay()}
           aria-disabled={!complete}
-          className="button-primary inline-flex min-h-11 items-center gap-2 px-4 font-display text-sm font-medium"
+          className="button-primary inline-flex min-h-11 items-center gap-2 px-3 font-display sm:px-4 text-sm font-medium"
         >
           <RotateCcw aria-hidden className="size-4" />
-          Replay scan
+          <span>
+            Replay<span className="max-sm:sr-only"> scan</span>
+          </span>
         </button>
       </div>
-      <div aria-hidden className="mt-4 flex items-center gap-4">
+      <div aria-hidden className="mt-3 flex items-center gap-4 sm:mt-4">
         <div className="relative h-4 flex-1">
           <Ticks className="text-line" />
           <motion.div style={{ clipPath }} className="absolute inset-0">

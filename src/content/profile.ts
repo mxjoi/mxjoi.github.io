@@ -1,21 +1,10 @@
 /**
  * All profile content lives here. Edit this file to update the page.
  *
- * Anything wrapped in todo("...") shows as an editable placeholder.
+ * Anything wrapped in todo("...") shows as a line of dashes on the page. The note is only for you.
  * Replace the whole todo(...) call with a plain string to publish it.
  */
-import {
-  Bot,
-  Braces,
-  Cog,
-  Crosshair,
-  FileCode2,
-  Globe,
-  Microscope,
-  Network,
-  Terminal,
-  Workflow,
-} from "lucide-react";
+import { Bot, Braces, Cog, Crosshair, Globe, Microscope, Network, Workflow } from "lucide-react";
 import {
   todo,
   type Capability,
@@ -60,10 +49,9 @@ export const personal: {
   interests: [
     "Web application security",
     "Network penetration testing",
-    "Linux privilege escalation",
-    "SOC and blue team fundamentals",
-    "CTF problem solving",
-    "AI and machine learning",
+    "Windows & Linux privilege escalation",
+    "CTF",
+    "AI & ML",
   ],
   philosophy: todo(
     "Add your technical philosophy: two or three sentences on how you approach security and code.",
@@ -81,15 +69,25 @@ export const capabilities: Capability[] = [
     summary: "Working through labs and CTF challenges, then writing up what was found.",
     tools: null,
     toolsLabel: "Platforms",
-    links: ["web", "pentest", "linux", "network", "ai"],
+    links: ["web", "pentest", "network", "ai"],
   },
   {
     id: "web",
     name: "Web Application Security",
     kind: "Practice",
     icon: Globe,
-    summary: "Mapping web applications and testing them for weaknesses.",
-    tools: ["Burp Suite", "sqlmap", "ffuf", "Gobuster", "Nikto", "WPScan"],
+    summary: "Mapping web applications and testing them for weaknesses. Also building web interfaces.",
+    tools: [
+      "Burp Suite",
+      "sqlmap",
+      "ffuf",
+      "Gobuster",
+      "Nikto",
+      "WPScan",
+      "JavaScript / TypeScript",
+      "HTML",
+      "CSS",
+    ],
     links: ["research", "pentest", "javascript"],
   },
   {
@@ -98,17 +96,9 @@ export const capabilities: Capability[] = [
     kind: "Practice",
     icon: Crosshair,
     summary: "Authorised testing in lab environments, from enumeration to reporting.",
-    tools: ["Metasploit", "Hydra", "John the Ripper", "Hashcat"],
-    links: ["research", "web", "linux", "network"],
-  },
-  {
-    id: "linux",
-    name: "Linux / Kali Linux",
-    kind: "Platform",
-    icon: Terminal,
-    summary: "Kali Linux is the primary operating system for security work.",
-    tools: ["Kali Linux", "Bash", "Git"],
-    links: ["research", "pentest", "python", "automation", "network"],
+    tools: ["Metasploit", "Hydra", "John the Ripper", "Hashcat", "Bash", "Python"],
+    toolsLabel: "Tools and languages",
+    links: ["research", "web", "network"],
   },
   {
     id: "rust",
@@ -118,15 +108,6 @@ export const capabilities: Capability[] = [
     summary: "Used for low-level development, with public code on GitHub.",
     tools: ["Cargo"],
     links: ["research"],
-  },
-  {
-    id: "python",
-    name: "Python",
-    kind: "Language",
-    icon: FileCode2,
-    summary: "Used for scripting, CTF solutions and data work.",
-    tools: ["Pandas", "TensorFlow"],
-    links: ["research", "linux", "ai", "automation"],
   },
   {
     id: "javascript",
@@ -143,8 +124,8 @@ export const capabilities: Capability[] = [
     kind: "Practice",
     icon: Bot,
     summary: "A current learning focus alongside security.",
-    tools: [],
-    links: ["research", "python", "automation"],
+    tools: ["Pandas", "TensorFlow"],
+    links: ["research", "automation"],
   },
   {
     id: "automation",
@@ -153,7 +134,7 @@ export const capabilities: Capability[] = [
     icon: Workflow,
     summary: "Scripting repeatable security checks.",
     tools: [],
-    links: ["linux", "python", "ai"],
+    links: ["ai"],
   },
   {
     id: "network",
@@ -162,7 +143,7 @@ export const capabilities: Capability[] = [
     icon: Network,
     summary: "Discovering, capturing and analysing network traffic.",
     tools: ["Nmap", "Wireshark", "tcpdump", "Netcat", "Aircrack-ng"],
-    links: ["research", "pentest", "linux"],
+    links: ["research", "pentest"],
   },
 ];
 
@@ -180,15 +161,6 @@ export const footprint: FootprintEntry[] = [
     date: todo("Add date"),
   },
   {
-    id: "profile-site",
-    kind: "project",
-    title: "mxjoi.github.io",
-    detail: "This site: an interactive identity record built as a static web page.",
-    date: "Dec 2026",
-    context: "TypeScript",
-    href: "https://github.com/mxjoi/mxjoi.github.io",
-  },
-  {
     id: "heveg0x",
     kind: "project",
     title: "heveg0x",
@@ -203,6 +175,7 @@ export const footprint: FootprintEntry[] = [
 export const writeUps: WriteUpPlatform[] = [
   {
     name: "Hack The Box",
+    logo: "/logos/hack-the-box.svg",
     entries: [
       {
         title: "Stream",
@@ -220,10 +193,11 @@ export const writeUps: WriteUpPlatform[] = [
       },
     ],
   },
-  { name: "Root-Me", entries: [] },
-  { name: "pwn.college", entries: [] },
+  { name: "Root-Me", logo: "/logos/root-me.svg", entries: [] },
+  { name: "pwn.college", logo: "/logos/pwn-college.webp", entries: [] },
   {
     name: "TryHackMe",
+    logo: "/logos/tryhackme.svg",
     entries: [
       {
         title: "Include",
@@ -250,11 +224,6 @@ export const contact: {
       href: "https://linkedin.com/in/hkahkrang-aumarhkum",
     },
     { label: "X", value: "@dbx_1uke", href: "https://x.com/dbx_1uke" },
-    {
-      label: "TryHackMe",
-      value: "0xforwh4t",
-      href: "https://tryhackme.com/p/0xforwh4t",
-    },
   ],
   /** Used while `email` is empty. */
   action: {

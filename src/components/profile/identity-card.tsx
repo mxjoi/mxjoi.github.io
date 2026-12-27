@@ -56,13 +56,13 @@ export function IdentityCard() {
 
           <div className="mt-3">
             <Labelled label="Portrait">
-              <div className="relative h-64 sm:h-72 lg:h-[clamp(14rem,30svh,18rem)]">
+              <div className="relative h-[clamp(9.5rem,24svh,16rem)] sm:h-72 lg:h-[clamp(14rem,30svh,18rem)]">
                 <PortraitPlate />
               </div>
             </Labelled>
           </div>
 
-          <div className="mt-5 grid items-end gap-x-8 gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,21.5rem)]">
+          <div className="mt-4 grid items-end gap-x-8 gap-y-4 sm:mt-5 sm:gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,21.5rem)]">
             <div>
               <p className="title-glow font-data text-base leading-snug font-medium text-accent sm:text-lg">
                 <Typed text={identity.title} from={0.24} to={0.44} />
@@ -85,7 +85,7 @@ export function IdentityCard() {
 function Labelled({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="mb-2 text-[0.8125rem] leading-5 text-muted">{label}</p>
+      <p className="mb-2 text-[0.8125rem] leading-5 text-muted max-sm:sr-only">{label}</p>
       {children}
     </div>
   );

@@ -6,7 +6,7 @@ Built with Next.js (static export), TypeScript, Tailwind CSS, Framer Motion and 
 
 ## Edit your details
 
-All text lives in `src/content/profile.ts`. Anything written as `todo("...")` shows on the page as a dashed amber placeholder. Replace the whole `todo("...")` with your own text in quotes to publish it.
+All text lives in `src/content/profile.ts`. Anything written as `todo("...")` shows on the page as a line of dashes. Replace the whole `todo("...")` with your own text in quotes to publish it.
 
 - **Portrait:** it is drawn in characters from the brightness levels in `src/content/portrait-levels.ts`. No photograph is published. Set `portrait: null` to show a placeholder.
 - **Email:** set `email: "name@example.com"`. The main contact button switches to email. The address will be public.
@@ -27,6 +27,7 @@ npm run build   # writes the finished site to out/
 
 ## Structure
 
+- `src/app`: the profile page, and `footprint/[slug]` for one page each for CVEs, projects and every write-up platform
 - `src/content`: profile text, skills, footprint, write-ups, links and the section list
 - `src/components/profile`: page sections and the identity scan
 - `src/components/system`: header, navigation, settings and screen effects

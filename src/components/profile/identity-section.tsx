@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useMotionAllowed } from "@/lib/settings";
 import { IdentityCard } from "./identity-card";
+import { PointerTrail } from "./pointer-trail";
 import { RoomFigure, RoomView, ScanConnector } from "./room";
 import { useScan } from "./scan-provider";
 
@@ -13,11 +14,13 @@ export function IdentitySection() {
   const isOpen = phase !== "closed";
 
   return (
+    // Sideways swipes draw the trail. Without touch-pan-y, some phones would read them as "go back".
     <section
       id="identity"
       aria-labelledby="identity-name"
-      className="relative isolate flex min-h-[36rem] items-center overflow-hidden py-5 lg:min-h-[calc(100svh-3.5rem)] lg:pt-6 lg:pb-18"
+      className="relative isolate flex touch-pan-y touch-pinch-zoom min-h-[36rem] items-center overflow-hidden py-5 lg:min-h-[calc(100svh-3.5rem)] lg:pt-6 lg:pb-18"
     >
+      <PointerTrail />
       <AnimatePresence>{phase !== "open" && <RoomFigure key="figure" />}</AnimatePresence>
       <AnimatePresence>{isOpen && <ScanConnector key="connector" />}</AnimatePresence>
 

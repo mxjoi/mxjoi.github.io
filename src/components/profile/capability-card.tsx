@@ -232,8 +232,7 @@ function CardBody({ item, from, onSelect }: BodyProps) {
     { label: "Type", value: item.kind },
     {
       label: toolsLabel,
-      value:
-        item.tools === null ? "–" : item.tools.length > 0 ? `${item.tools.length} listed` : "Not listed yet",
+      value: item.tools === null ? "–" : item.tools.length > 0 ? `${item.tools.length} listed` : "–",
     },
     { label: "Used with", value: `${linked.length} ${linked.length === 1 ? "area" : "areas"}` },
   ];

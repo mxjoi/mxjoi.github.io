@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-type Props = { id: string; title: string; description: string; children: ReactNode };
+type Props = { id: string; title: string; description?: string; children: ReactNode };
 
 /** Shared frame for every section below the identity record. */
 export function ProfileSection({ id, title, description, children }: Props) {
@@ -15,7 +15,7 @@ export function ProfileSection({ id, title, description, children }: Props) {
             <span aria-hidden className="mt-[0.45em] size-2.5 shrink-0 rotate-45 bg-accent" />
             {title}
           </h2>
-          <p className="max-w-[56ch] text-muted">{description}</p>
+          {description && <p className="max-w-[56ch] text-muted">{description}</p>}
         </header>
         {children}
       </div>

@@ -19,14 +19,10 @@ export function CapabilitiesSection() {
   };
 
   return (
-    <ProfileSection
-      id="capabilities"
-      title="Technical capabilities"
-      description="Select an area to open its card. The marks show which of the ten areas it is used with. They are not skill ratings."
-    >
+    <ProfileSection id="capabilities" title="Technical capabilities">
       <div className="relative text-accent">
         <Corners />
-        <ul className="grid gap-px border border-line bg-line text-ink sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="grid gap-px border border-line bg-line grid-cols-2 text-ink lg:grid-cols-4">
           {capabilities.map((item) => (
             <li key={item.id} className="flex bg-panel">
               <button
@@ -36,15 +32,17 @@ export function CapabilitiesSection() {
                   tile.current = event.currentTarget;
                   show(item.id);
                 }}
-                className="group relative flex min-h-24 flex-1 items-start gap-4 p-5 text-left transition-colors hover:bg-line/45 focus-visible:-outline-offset-2 lg:min-h-48 lg:flex-col lg:justify-between"
+                className="group relative flex min-h-24 flex-1 flex-col items-start gap-3 p-3.5 text-left sm:flex-row sm:gap-4 sm:p-5 transition-colors hover:bg-line/45 focus-visible:-outline-offset-2 lg:min-h-40 lg:flex-col lg:justify-between"
               >
                 <item.icon
                   aria-hidden
                   strokeWidth={1.4}
                   className="mt-0.5 size-6 shrink-0 text-accent transition-colors group-hover:text-signal lg:size-7"
                 />
-                <span className="flex-1 lg:flex-none">
-                  <span className="block font-display leading-snug">{item.name}</span>
+                <span className="flex flex-1 flex-col sm:block lg:flex-none">
+                  <span className="block font-display text-sm leading-snug min-[360px]:text-[0.9375rem] sm:text-base">
+                    {item.name}
+                  </span>
                   <span className="mt-0.5 block text-sm text-muted">{item.kind}</span>
                   <LinkMarks item={item} />
                 </span>
@@ -64,10 +62,10 @@ export function CapabilitiesSection() {
   );
 }
 
-/** Ten positions in list order: filled where the other area is used with this one. */
+/** One position per area, in list order: filled where the other area is used with this one. */
 function LinkMarks({ item }: { item: Capability }) {
   return (
-    <span aria-hidden className="mt-3 flex gap-1">
+    <span aria-hidden className="mt-auto flex gap-1 pt-3 sm:mt-0">
       {capabilities.map((other) => (
         <span
           key={other.id}
