@@ -47,7 +47,6 @@ export const personal: {
   about: Editable;
   interests: string[];
   philosophy: Editable;
-  objective: Editable;
 } = {
   about: "i did something awful actually it's my first time on earth.",
   interests: [
@@ -60,8 +59,6 @@ export const personal: {
   philosophy: todo(
     "Add your technical philosophy: two or three sentences on how you approach security and code.",
   ),
-  objective:
-    "To become a professional cybersecurity specialist who can identify vulnerabilities, strengthen system defences and help protect digital infrastructure.",
 };
 
 export const capabilities: Capability[] = [

@@ -15,7 +15,8 @@ type Props = {
 
 /**
  * Types text in as the scan advances. Untyped letters keep their space, so the
- * layout never shifts, and screen readers get the whole text from the start.
+ * layout never shifts, and screen readers get the whole text from the start. Once typed,
+ * only one copy is left, so selecting and copying never gives the text twice.
  */
 export function Typed({ text, from, to, progress }: Props) {
   const scan = useScan();
@@ -24,9 +25,11 @@ export function Typed({ text, from, to, progress }: Props) {
   const [count, setCount] = useState(0);
   useMotionValueEvent(progress ?? scan.progress, "change", (value) => setCount(countAt(value)));
 
+  if (count === text.length) return <span data-typed>{text}</span>;
+
   return (
     <>
-      <span className="sr-only">{text}</span>
+      <span className="sr-only select-none">{text}</span>
       <span aria-hidden>
         {text.slice(0, count)}
         {count > 0 && count < text.length && (

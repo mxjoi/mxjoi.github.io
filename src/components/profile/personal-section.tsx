@@ -9,12 +9,12 @@ export function PersonalSection() {
     <ProfileSection
       id="personal"
       title="Personal information"
-      description="Who I am, what holds my attention and where I want this work to lead."
+      description="Who I am and what holds my attention."
     >
       <div className="relative text-accent">
         <Corners />
         <div className="sheet text-ink lg:grid-cols-12">
-          <Cell title="About me" className="lg:col-span-7 lg:row-span-2">
+          <Cell title="About me" className="lg:col-span-7">
             <p className="max-w-[46ch] text-lg leading-relaxed lg:text-[1.4rem] lg:leading-[1.6]">
               <EditableText value={personal.about} />
             </p>
@@ -31,11 +31,6 @@ export function PersonalSection() {
           <Cell title="Technical philosophy" className="lg:col-span-7">
             <p className="max-w-[56ch]">
               <EditableText value={personal.philosophy} />
-            </p>
-          </Cell>
-          <Cell title="Career objective" className="lg:col-span-5">
-            <p className="max-w-[56ch]">
-              <EditableText value={personal.objective} />
             </p>
           </Cell>
         </div>
