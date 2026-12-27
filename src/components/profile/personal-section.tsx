@@ -19,7 +19,7 @@ export function PersonalSection() {
               <EditableText value={personal.about} />
             </p>
           </Cell>
-          <Cell title="Professional interests" className="lg:col-span-5 lg:row-span-2">
+          <Cell title="Interests" className="lg:col-span-5 lg:row-span-2">
             <ul className="-my-2 divide-y divide-line">
               {personal.interests.map((interest) => (
                 <li key={interest} className="py-2.5">

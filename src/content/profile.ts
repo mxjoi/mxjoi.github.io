@@ -24,8 +24,8 @@ export const identity = {
   /** Shown over the portrait. Three short facts fit best. */
   facts: [
     { label: "GitHub", value: "mxjoi" },
-    { label: "Main system", value: "Kali Linux" },
-    { label: "Practice", value: "TryHackMe" },
+    { label: "Username", value: "Hkahkrang Aumar Hkum" },
+    { label: "Worked at", value: "Creatigon.com" },
   ],
   /**
    * The portrait is drawn in letters and symbols from brightness levels. No photograph
