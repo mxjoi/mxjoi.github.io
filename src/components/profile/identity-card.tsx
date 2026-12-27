@@ -28,7 +28,6 @@ export function IdentityCard() {
       className={`relative ${phase === "arriving" ? "card-waiting" : run > 0 ? "card-open" : ""}`}
     >
       <div className="relative border border-line/70 bg-ground/85 p-4 text-accent sm:p-5 lg:px-6 lg:py-5">
-        <div aria-hidden className="residue pointer-events-none absolute inset-0" />
         <Corners />
 
         <div className="relative text-ink">

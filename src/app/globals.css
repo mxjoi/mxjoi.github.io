@@ -14,7 +14,7 @@
 
 @theme inline {
   --color-ground: #000;
-  --color-panel: #101b20;
+  --color-panel: #000;
   --color-line: #263b42;
   --color-ink: #dce5e6;
   --color-muted: #84979b;
@@ -186,12 +186,6 @@
 
   .title-glow {
     text-shadow: 0 0 0.9rem color-mix(in srgb, currentColor 45%, transparent);
-  }
-
-  /* Faint vertical residue left on panels by the opening glitch. */
-  .residue {
-    background: repeating-linear-gradient(90deg, rgb(220 229 230 / 0.07) 0 1px, transparent 1px 4px);
-    mask-image: linear-gradient(200deg, black, transparent 38%);
   }
 
   .ruler {

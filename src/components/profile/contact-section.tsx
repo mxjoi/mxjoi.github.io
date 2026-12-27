@@ -33,17 +33,17 @@ export function ContactSection() {
                 <a
                   href={row.href}
                   {...(row.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
-                  className="group grid min-h-16 grid-cols-[6rem_minmax(0,1fr)_auto] items-center gap-4 py-3 transition-colors hover:bg-panel sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:px-4"
+                  className="group grid min-h-16 grid-cols-[4.75rem_minmax(0,1fr)_auto] items-center gap-2.5 py-3 text-[0.9375rem] transition-colors hover:bg-line/30 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:gap-4 sm:px-4 sm:text-base"
                 >
                   <span className="text-muted">{row.label}</span>
-                  <span className="font-data text-[0.9375rem] break-words transition-colors group-hover:text-accent">
+                  <span className="font-data text-[0.8125rem] break-words transition-colors sm:text-[0.9375rem] group-hover:text-accent">
                     <EditableText value={row.value} />
                   </span>
                   <ArrowUpRight aria-hidden className="size-5 text-muted group-hover:text-accent" />
                   {row.href.startsWith("http") && <span className="sr-only">(opens in a new tab)</span>}
                 </a>
               ) : (
-                <div className="grid min-h-16 grid-cols-[6rem_minmax(0,1fr)] items-center gap-4 py-3 sm:grid-cols-[10rem_minmax(0,1fr)] sm:px-4">
+                <div className="grid min-h-16 grid-cols-[4.75rem_minmax(0,1fr)] items-center gap-2.5 py-3 text-[0.9375rem] sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4 sm:px-4 sm:text-base">
                   <span className="text-muted">{row.label}</span>
                   <span>
                     <EditableText value={row.value} />

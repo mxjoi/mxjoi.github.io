@@ -27,7 +27,7 @@ export function PortraitPlate() {
   useMotionValueEvent(progress, "change", (value) => setTracking(value >= targets[0]?.at));
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#02060d] text-accent">
+    <div className="absolute inset-0 overflow-hidden bg-ground text-accent">
       {portrait ? (
         <div data-photo className="absolute inset-0">
           <CodePortrait

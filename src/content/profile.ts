@@ -29,7 +29,7 @@ import { portraitLevels } from "./portrait-levels";
 
 export const identity = {
   name: "mxjoi",
-  title: "Cybersecurity Researcher & Developer",
+  title: "Cybersecurity Researcher",
   intro:
     "I study how systems break so they can be built to hold. My work centres on penetration testing, network security and Linux, sharpened through hands-on labs and capture-the-flag challenges.",
   /** Shown over the portrait. Three short facts fit best. */
@@ -241,7 +241,7 @@ export const contact: {
   action: { label: string; href: string };
 } = {
   /** Set an address, for example "name@example.com", to switch the main button to email. */
-  email: null,
+  email: "aumarhkum@gmail.com",
   links: [
     { label: "GitHub", value: "mxjoi", href: "https://github.com/mxjoi" },
     {

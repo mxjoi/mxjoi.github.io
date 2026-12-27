@@ -159,7 +159,6 @@ export function CapabilityCard({ item, origin, onSelect, onClosed }: Props) {
         className="relative border border-line/70 bg-ground text-accent will-change-transform"
       >
         <Corners />
-        <div aria-hidden className="residue pointer-events-none absolute inset-0" />
         <div
           ref={scroller}
           className="relative max-h-[calc(100dvh-2rem)] overflow-x-hidden overflow-y-auto overscroll-contain p-4 sm:p-6"
