@@ -104,6 +104,91 @@
     }
   }
 
+  .button-primary {
+    border: 1px solid var(--signal);
+    background: var(--signal);
+    color: var(--color-ground);
+    box-shadow: 0 0 1.5rem color-mix(in srgb, var(--signal) 38%, transparent);
+    transition: box-shadow 0.2s, background-color 0.2s;
+  }
+
+  .button-primary:hover {
+    background: color-mix(in srgb, var(--signal) 82%, white);
+    box-shadow: 0 0 2.25rem color-mix(in srgb, var(--signal) 60%, transparent);
+  }
+
+  .button-primary:disabled {
+    cursor: default;
+    border-color: var(--color-line);
+    background: transparent;
+    color: var(--color-muted);
+    box-shadow: none;
+  }
+
+  /* The lit sheet the identity portrait is printed on. */
+  .plate {
+    background:
+      radial-gradient(ellipse 75% 70% at 50% 42%, color-mix(in srgb, var(--accent) 62%, white), transparent),
+      linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 72%, var(--color-ground)));
+  }
+
+  .plate-lines {
+    background: repeating-linear-gradient(to bottom, transparent 0 3px, rgb(5 9 12 / 0.13) 3px 4.4px);
+  }
+
+  /* A dark room with one warm light, seen through fog. */
+  .room {
+    background:
+      linear-gradient(97deg, transparent 13%, rgb(221 118 66 / 0.34) 17%, rgb(221 118 66 / 0.12) 21%, transparent 25%),
+      radial-gradient(ellipse 55% 75% at 50% 30%, rgb(86 134 148 / 0.5), transparent 72%),
+      linear-gradient(90deg, #0a1a1e 0 9%, #12282d 9% 9.2%, #0c1e23 9.2% 27%, #10242a 27% 27.2%, #0d2026 27.2% 71%, #132d31 71% 71.2%, #0b1c20 71.2% 88%, #061114 88%);
+  }
+
+  .fog {
+    inset: -15% -30%;
+    background-size: 100% 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='900' viewBox='0 0 1400 900' preserveAspectRatio='none'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0022 .0052' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .66 0 0 0 0 .72 0 0 0 2 -.75'/%3E%3C/filter%3E%3Crect width='1400' height='900' filter='url(%23f)'/%3E%3C/svg%3E");
+  }
+
+  .fog-far {
+    opacity: 0.34;
+  }
+
+  .fog-near {
+    opacity: 0.22;
+    scale: -1.15 1.15;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="off"]) .fog-far {
+      animation: drift 80s ease-in-out infinite alternate;
+    }
+
+    html:not([data-motion="off"]) .fog-near {
+      animation: drift 50s ease-in-out infinite alternate;
+    }
+  }
+
+  /* One short burst when the record opens. It brightens once and never strobes. */
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="off"]) .glitch-in {
+      animation: glitch-shift 0.42s steps(1) both;
+    }
+
+    html:not([data-motion="off"]) .glitch-bands {
+      animation: glitch-bands 0.42s linear both;
+    }
+  }
+
+  .glitch-bands {
+    pointer-events: none;
+    opacity: 0;
+    background:
+      linear-gradient(transparent 12%, rgb(220 229 230 / 0.5) 12% 13.5%, transparent 13.5% 16%, rgb(120 220 232 / 0.4) 16% 19%, rgb(140 120 230 / 0.28) 19% 22%, transparent 22% 47%, rgb(220 229 230 / 0.4) 47% 47.6%, transparent 47.6% 78%, rgb(120 220 232 / 0.3) 78% 80%, transparent 80%),
+      linear-gradient(90deg, transparent 21%, rgb(255 70 70 / 0.4) 21% 21.4%, rgb(90 255 160 / 0.3) 21.4% 21.8%, rgb(80 130 255 / 0.45) 21.8% 22.4%, transparent 22.4%),
+      repeating-linear-gradient(90deg, rgb(220 229 230 / 0.09) 0 1px, transparent 1px 5px);
+  }
+
   .settings-dialog::backdrop {
     background: rgb(5 9 12 / 0.72);
   }
@@ -121,6 +206,27 @@
   40% { transform: translate(38px, -57px); }
   60% { transform: translate(-71px, -22px); }
   80% { transform: translate(59px, 64px); }
+}
+
+@keyframes drift {
+  from { transform: translateX(-11%); }
+  to { transform: translateX(11%); }
+}
+
+@keyframes glitch-shift {
+  0% { clip-path: inset(46% 0 46% 0); }
+  14% { clip-path: inset(30% 0 24% 0); transform: translateX(-14px) skewX(-1.2deg); }
+  32% { clip-path: inset(0 0 12% 0); transform: translateX(9px); }
+  52% { clip-path: inset(0); transform: translateX(-4px) skewX(0.5deg); }
+  74% { transform: translateX(2px); }
+  100% { clip-path: inset(-3rem); transform: none; }
+}
+
+@keyframes glitch-bands {
+  0% { opacity: 0; transform: translateY(-6%); }
+  25% { opacity: 1; }
+  60% { opacity: 0.6; transform: translateY(5%); }
+  100% { opacity: 0; transform: translateY(12%); }
 }
 
 @keyframes drawer {

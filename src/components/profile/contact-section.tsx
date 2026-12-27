@@ -89,7 +89,7 @@ function ContactActions() {
       <a
         href={action.href}
         {...(external && { target: "_blank", rel: "noreferrer" })}
-        className="flex min-h-14 items-center justify-between gap-4 bg-accent px-5 font-display font-medium text-ground transition-colors hover:bg-ink"
+        className="button-primary flex min-h-14 items-center justify-between gap-4 px-5 font-display font-medium"
       >
         {action.label}
         {external && <span className="sr-only">(opens in a new tab)</span>}

@@ -8,6 +8,12 @@ export const todo = (placeholder: string): Placeholder => ({ placeholder });
 export const isPlaceholder = (value: Editable): value is Placeholder =>
   typeof value !== "string";
 
+/** A rectangle inside a picture, in percent of its width and height. */
+export type FrameArea = { left: number; top: number; width: number; height: number };
+
+/** A square portrait, and where the scan should frame it. */
+export type Photo = { src: string; eyes: FrameArea; mouth: FrameArea; face: FrameArea };
+
 export type CapabilityId =
   | "research"
   | "web"

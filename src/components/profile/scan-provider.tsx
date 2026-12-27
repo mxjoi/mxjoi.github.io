@@ -18,16 +18,19 @@ type Scan = {
   /** 0 at the top of the record, 1 once the beam has passed everything. */
   progress: MotionValue<number>;
   complete: boolean;
+  /** Counts animated scans, so the opening glitch can restart with each one. */
+  run: number;
   replay: () => void;
 };
 
 const ScanContext = createContext<Scan | null>(null);
 
-const SCAN_SECONDS = 3.2;
+const SCAN_SECONDS = 4.6;
 
 export function ScanProvider({ children }: { children: ReactNode }) {
   const [progress] = useState(() => motionValue(0));
   const [complete, setComplete] = useState(false);
+  const [run, setRun] = useState(0);
   const running = useRef<ReturnType<typeof animate> | null>(null);
   const motionAllowed = useMotionAllowed();
 
@@ -37,7 +40,10 @@ export function ScanProvider({ children }: { children: ReactNode }) {
       progress.set(0);
       running.current = animate(progress, 1, {
         duration,
-        ease: [0.45, 0.05, 0.4, 1],
+        ease: "linear",
+        onPlay: () => {
+          if (duration > 0) setRun((value) => value + 1);
+        },
         onComplete: () => {
           setComplete(true);
           if (duration > 0) playCue("confirm");
@@ -48,8 +54,12 @@ export function ScanProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
-    start(motionAllowed ? SCAN_SECONDS : 0);
-    return () => running.current?.stop();
+    // Wait one frame so a saved or system "no motion" choice is known before anything moves.
+    const frame = requestAnimationFrame(() => start(motionAllowed ? SCAN_SECONDS : 0));
+    return () => {
+      cancelAnimationFrame(frame);
+      running.current?.stop();
+    };
   }, [motionAllowed, start]);
 
   const replay = useCallback(() => {
@@ -58,7 +68,7 @@ export function ScanProvider({ children }: { children: ReactNode }) {
     start(motionAllowed ? SCAN_SECONDS : 0);
   }, [motionAllowed, start]);
 
-  const value = useMemo(() => ({ progress, complete, replay }), [progress, complete, replay]);
+  const value = useMemo(() => ({ progress, complete, run, replay }), [progress, complete, run, replay]);
   return <ScanContext value={value}>{children}</ScanContext>;
 }
 

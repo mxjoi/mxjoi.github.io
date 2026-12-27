@@ -22,6 +22,7 @@ import {
   type ContactLink,
   type Editable,
   type Milestone,
+  type Photo,
 } from "./types";
 
 export const identity = {
@@ -32,8 +33,16 @@ export const identity = {
   personnelId: "MXJ-001",
   classification: "PUBLIC PROFILE",
   status: "ACTIVE",
-  /** Put a portrait in /public and set its path here, for example "/portrait.jpg". */
-  photo: null as string | null,
+  /**
+   * A square portrait in /public. The areas tell the scan where to place its frame,
+   * in percent of the picture. Set to null to show the generated head instead.
+   */
+  photo: {
+    src: "/portrait.webp",
+    eyes: { left: 28, top: 13, width: 26, height: 11 },
+    mouth: { left: 37, top: 35, width: 17, height: 11 },
+    face: { left: 2.5, top: 9, width: 51, height: 46 },
+  } as Photo | null,
 };
 
 export const personal: {
