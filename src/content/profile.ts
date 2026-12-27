@@ -32,15 +32,12 @@ export const identity = {
   title: "Cybersecurity Researcher & Developer",
   intro:
     "I study how systems break so they can be built to hold. My work centres on penetration testing, network security and Linux, sharpened through hands-on labs and capture-the-flag challenges.",
-  personnelId: "MXJ-001",
-  classification: "PUBLIC PROFILE",
   /** Shown over the portrait. Three short facts fit best. */
   facts: [
     { label: "GitHub", value: "mxjoi" },
     { label: "Main system", value: "Kali Linux" },
     { label: "Practice", value: "TryHackMe" },
   ],
-  status: "ACTIVE",
   /**
    * The portrait is drawn in letters and symbols from brightness levels. No photograph
    * is published. Set to null to show a placeholder instead.

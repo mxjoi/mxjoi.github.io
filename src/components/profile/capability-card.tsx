@@ -44,11 +44,8 @@ export function CapabilityCard({ item, onSelect, onClosed }: Props) {
     if (motionAllowed && frame.current) {
       await animate(
         frame.current,
-        {
-          clipPath: ["inset(0% 0% 0% 0%)", "inset(9% 0% 24% 0%)", "inset(38% 0% 44% 0%)", "inset(50% 0% 50% 0%)"],
-          x: [0, -10, 7, 0],
-        },
-        { duration: 0.3, ease: "linear" },
+        { clipPath: ["inset(0% 0% 0% 0%)", "inset(50% 0% 50% 0%)"] },
+        { duration: 0.3, ease: "easeInOut" },
       );
     }
     // Closing the dialog returns focus to the tile that opened it.
@@ -71,7 +68,7 @@ export function CapabilityCard({ item, onSelect, onClosed }: Props) {
       className="skill-dialog m-auto w-[min(52rem,calc(100vw-2rem))] max-w-none overflow-visible bg-transparent text-ink"
     >
       <div ref={frame}>
-        <div key={item.id} className="glitch-in relative border border-line/70 bg-ground text-accent">
+        <div key={item.id} className="card-open relative border border-line/70 bg-ground text-accent">
           <Corners />
           <div aria-hidden className="residue pointer-events-none absolute inset-0" />
           <CardFace item={item} onSelect={onSelect} onClose={() => void close()} />

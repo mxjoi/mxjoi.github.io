@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Corners } from "@/components/ui/corners";
 import { identity } from "@/content/profile";
 import { sections } from "@/content/sections";
-import { useActiveSection, useNow, useOnline } from "@/lib/browser-state";
+import { useActiveSection, useNow } from "@/lib/browser-state";
 import { SettingsDialog } from "./settings-dialog";
 
 const ids = sections.map((section) => section.id);
@@ -108,17 +108,12 @@ const timeFormat = new Intl.DateTimeFormat("en-GB", {
 
 function SystemReadout() {
   const now = useNow();
-  const online = useOnline();
 
   return (
     <div className="flex items-center justify-between gap-5 font-data text-[0.8125rem] whitespace-nowrap tabular-nums">
-      <span role="status" className="flex items-center gap-2">
-        <span aria-hidden className={`size-2 ${online ? "bg-accent" : "border border-signal"}`} />
-        {online ? "Online" : "Offline"}
-      </span>
       <time
         dateTime={now ? now.toISOString().slice(0, 10) : undefined}
-        className="text-muted lg:hidden xl:inline"
+        className="text-muted"
       >
         {now ? dayFormat.format(now) : "-- ---"}
         <span className="lg:hidden 2xl:inline"> {now ? now.getFullYear() : "----"}</span>

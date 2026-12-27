@@ -74,7 +74,7 @@ export function SettingsDialog() {
             />
             <Switch
               label="Film grain"
-              hint="Fine moving texture over the page"
+              hint="Fine texture over the page"
               checked={settings.grain}
               onChange={(grain) => change({ grain })}
             />

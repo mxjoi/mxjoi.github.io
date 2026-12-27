@@ -9,12 +9,6 @@ import { useScan } from "./scan-provider";
 import { Typed } from "./typed";
 import { Verification } from "./verification";
 
-const record = [
-  { label: "Personnel ID", value: identity.personnelId },
-  { label: "Classification", value: identity.classification },
-  { label: "Status", value: identity.status, live: true },
-];
-
 /** The identity record. It opens with a scan and can be closed to show the room. */
 export function IdentityCard() {
   const { run, phase, touched, close } = useScan();
@@ -31,7 +25,7 @@ export function IdentityCard() {
     <div
       data-turn={run % 2 ? "odd" : "even"}
       data-card
-      className={`relative ${phase === "arriving" ? "card-waiting" : run > 0 ? "glitch-in" : ""}`}
+      className={`relative ${phase === "arriving" ? "card-waiting" : run > 0 ? "card-open" : ""}`}
     >
       <div className="relative border border-line/70 bg-ground/85 p-4 text-accent sm:p-5 lg:px-6 lg:py-5">
         <div aria-hidden className="residue pointer-events-none absolute inset-0" />
@@ -53,9 +47,6 @@ export function IdentityCard() {
             </button>
           </div>
           <div className="mt-2 flex flex-wrap items-baseline gap-x-4">
-            <span aria-hidden className="title-glow font-data text-xl text-signal sm:text-3xl">
-              {identity.personnelId.replace(/^\D+/, "")}
-            </span>
             <h1
               id="identity-name"
               className="title-signal font-data text-[clamp(2.25rem,4vw,3.25rem)] leading-tight font-medium tracking-[0.06em]"
@@ -64,21 +55,7 @@ export function IdentityCard() {
             </h1>
           </div>
 
-          <div className="mt-3 grid gap-x-8 gap-y-5 lg:grid-cols-[minmax(0,11rem)_minmax(0,1fr)]">
-            <dl className="grid grid-cols-3 gap-x-4 lg:block lg:pt-7">
-              {record.map((item, index) => (
-                <div key={item.label} className="border-b border-line py-2 lg:py-2.5">
-                  <dt className="text-[0.8125rem] text-muted">{item.label}</dt>
-                  <dd className="mt-0.5 flex items-center gap-2 font-data text-sm font-medium">
-                    {item.live && <span aria-hidden className="size-2 shrink-0 bg-accent" />}
-                    <span>
-                      <Typed text={item.value} from={0.2 + index * 0.1} to={0.34 + index * 0.1} />
-                    </span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
+          <div className="mt-3">
             <Labelled label="Portrait">
               <div className="relative h-64 sm:h-72 lg:h-[clamp(14rem,30svh,18rem)]">
                 <PortraitPlate />
@@ -86,7 +63,7 @@ export function IdentityCard() {
             </Labelled>
           </div>
 
-          <div className="mt-5 grid items-end gap-x-8 gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)]">
+          <div className="mt-5 grid items-end gap-x-8 gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,21.5rem)]">
             <div>
               <p className="title-glow font-data text-base leading-snug font-medium text-accent sm:text-lg">
                 <Typed text={identity.title} from={0.24} to={0.44} />
@@ -106,13 +83,7 @@ export function IdentityCard() {
   );
 }
 
-function Labelled({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
+function Labelled({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
       <p className="mb-2 text-[0.8125rem] leading-5 text-muted">{label}</p>

@@ -27,17 +27,8 @@ export function IdentitySection() {
           <div key={`card-${opening}`} className="shell">
             <motion.div
               className="card-width relative mx-auto"
-              exit={{
-                clipPath: [
-                  "inset(0% 0% 0% 0%)",
-                  "inset(9% 0% 24% 0%)",
-                  "inset(38% 0% 44% 0%)",
-                  "inset(50% 0% 50% 0%)",
-                ],
-                x: [0, -12, 9, 0],
-                filter: ["brightness(1)", "brightness(1.5)", "brightness(1.35)", "brightness(1.6)"],
-              }}
-              transition={{ duration: motionAllowed ? 0.34 : 0, ease: "linear" }}
+              exit={{ clipPath: ["inset(0% 0% 0% 0%)", "inset(50% 0% 50% 0%)"], filter: "brightness(1.35)" }}
+              transition={{ duration: motionAllowed ? 0.32 : 0, ease: "easeInOut" }}
             >
               <IdentityCard />
             </motion.div>

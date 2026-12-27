@@ -17,23 +17,6 @@ export function useNow(): Date | null {
   return seconds ? new Date(seconds * 1000) : null;
 }
 
-function subscribeOnline(listener: () => void) {
-  window.addEventListener("online", listener);
-  window.addEventListener("offline", listener);
-  return () => {
-    window.removeEventListener("online", listener);
-    window.removeEventListener("offline", listener);
-  };
-}
-
-export function useOnline(): boolean {
-  return useSyncExternalStore(
-    subscribeOnline,
-    () => navigator.onLine,
-    () => true,
-  );
-}
-
 /** The id of the section currently crossing the upper part of the screen. */
 export function useActiveSection(ids: string[]): string {
   const [active, setActive] = useState(ids[0]);

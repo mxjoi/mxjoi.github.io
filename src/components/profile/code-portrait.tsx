@@ -109,8 +109,9 @@ export function CodePortrait({ levels, label }: { levels: Portrait["levels"]; la
         context.drawImage(sheet.canvas, glyph * w, 0, w, h, column * w, row * h, w, h);
 
       if (motionAllowed) {
-        // A few characters change each frame, always for one of similar density.
-        for (let count = 0; count < glyphs.length * 0.015; count++) {
+        // A few characters change now and then, always for one of similar density.
+        const changes = glyphs.length * (built < 1 ? 0.015 : 0.0008);
+        for (let count = 0; count < changes; count++) {
           const index = Math.floor(Math.random() * glyphs.length);
           glyphs[index] = pickFrom(Math.min(RAMP.length - 1, Math.floor(light[index] * RAMP.length)));
         }
@@ -143,7 +144,7 @@ export function CodePortrait({ levels, label }: { levels: Portrait["levels"]; la
             const behind = falling ? 1 : 0.6 * (1 - clamp(light[row * columns + column] * 4));
             if (behind <= 0) continue;
             context.globalAlpha = (tail === 0 ? 1 : (1 - tail / TRAIL) * 0.65) * behind;
-            const glyph = (column * 31 + row * 17 + Math.floor(now / 400)) % GLYPHS.length;
+            const glyph = (column * 31 + row * 17) % GLYPHS.length;
             put(tail === 0 ? sheets.light : sheets.accent, glyph, column, row);
           }
         });
