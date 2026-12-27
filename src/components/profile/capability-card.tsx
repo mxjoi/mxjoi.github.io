@@ -227,9 +227,14 @@ function CardBody({ item, from, onSelect }: BodyProps) {
   const beamOpacity = useTransform(progress, [0, 0.15, 0.7, 0.9], [0, 1, 1, 0]);
 
   const linked = capabilities.filter((other) => item.links.includes(other.id));
+  const toolsLabel = item.toolsLabel ?? "Tools";
   const facts = [
     { label: "Type", value: item.kind },
-    { label: "Tools", value: item.tools.length > 0 ? `${item.tools.length} listed` : "Not listed yet" },
+    {
+      label: toolsLabel,
+      value:
+        item.tools === null ? "–" : item.tools.length > 0 ? `${item.tools.length} listed` : "Not listed yet",
+    },
     { label: "Used with", value: `${linked.length} ${linked.length === 1 ? "area" : "areas"}` },
   ];
 
@@ -297,8 +302,8 @@ function CardBody({ item, from, onSelect }: BodyProps) {
         <motion.div variants={part} className="space-y-5 text-ink sm:col-span-2 md:col-span-1">
           <p className="leading-relaxed">{item.summary}</p>
           <div>
-            <h4 className="mb-2 text-sm text-muted">Tools</h4>
-            {item.tools.length > 0 ? (
+            <h4 className="mb-2 text-sm text-muted">{toolsLabel}</h4>
+            {item.tools === null ? null : item.tools.length > 0 ? (
               <ul className="flex flex-wrap gap-2">
                 {item.tools.map((tool) => (
                   <li

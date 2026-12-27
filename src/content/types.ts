@@ -38,7 +38,10 @@ export type Capability = {
   icon: LucideIcon;
   summary: string;
   /** Tools actually used. Leave empty to show an editable placeholder. */
-  tools: string[];
+  /** An empty list shows a reminder to fill it in. null leaves the space blank. */
+  tools: string[] | null;
+  /** Heading for the list, when it is not "Tools". */
+  toolsLabel?: string;
   /** Other capabilities this one is used together with. */
   links: CapabilityId[];
 };

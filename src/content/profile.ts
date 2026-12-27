@@ -79,7 +79,8 @@ export const capabilities: Capability[] = [
     kind: "Practice",
     icon: Microscope,
     summary: "Working through labs and CTF challenges, then writing up what was found.",
-    tools: ["TryHackMe", "Hack The Box"],
+    tools: null,
+    toolsLabel: "Platforms",
     links: ["web", "pentest", "linux", "network", "ai"],
   },
   {
