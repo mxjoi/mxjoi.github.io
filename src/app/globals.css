@@ -109,7 +109,7 @@
     background: var(--signal);
     color: var(--color-ground);
     box-shadow: 0 0 1.5rem color-mix(in srgb, var(--signal) 38%, transparent);
-    transition: box-shadow 0.2s, background-color 0.2s;
+    transition: box-shadow 0.2s;
   }
 
   .button-primary:hover {
@@ -117,7 +117,7 @@
     box-shadow: 0 0 2.25rem color-mix(in srgb, var(--signal) 60%, transparent);
   }
 
-  .button-primary:disabled {
+  .button-primary[aria-disabled="true"] {
     cursor: default;
     border-color: var(--color-line);
     background: transparent;
@@ -139,6 +139,8 @@
   /* A dark room with one warm light, seen through fog. */
   .room {
     background:
+      linear-gradient(64deg, transparent 44%, rgb(150 196 208 / 0.13) 47%, rgb(150 196 208 / 0.05) 52%, transparent 54%),
+      linear-gradient(69deg, transparent 58%, rgb(150 196 208 / 0.1) 60%, transparent 66%),
       linear-gradient(97deg, transparent 13%, rgb(221 118 66 / 0.34) 17%, rgb(221 118 66 / 0.12) 21%, transparent 25%),
       radial-gradient(ellipse 55% 75% at 50% 30%, rgb(86 134 148 / 0.5), transparent 72%),
       linear-gradient(90deg, #0a1a1e 0 9%, #12282d 9% 9.2%, #0c1e23 9.2% 27%, #10242a 27% 27.2%, #0d2026 27.2% 71%, #132d31 71% 71.2%, #0b1c20 71.2% 88%, #061114 88%);
@@ -175,6 +177,11 @@
       animation: glitch-shift 0.42s steps(1) both;
     }
 
+    /* A second name lets the same animation restart without rebuilding the panel. */
+    html:not([data-motion="off"]) .glitch-in[data-turn="odd"] {
+      animation-name: glitch-shift-again;
+    }
+
     html:not([data-motion="off"]) .glitch-bands {
       animation: glitch-bands 0.42s linear both;
     }
@@ -187,6 +194,69 @@
       linear-gradient(transparent 12%, rgb(220 229 230 / 0.5) 12% 13.5%, transparent 13.5% 16%, rgb(120 220 232 / 0.4) 16% 19%, rgb(140 120 230 / 0.28) 19% 22%, transparent 22% 47%, rgb(220 229 230 / 0.4) 47% 47.6%, transparent 47.6% 78%, rgb(120 220 232 / 0.3) 78% 80%, transparent 80%),
       linear-gradient(90deg, transparent 21%, rgb(255 70 70 / 0.4) 21% 21.4%, rgb(90 255 160 / 0.3) 21.4% 21.8%, rgb(80 130 255 / 0.45) 21.8% 22.4%, transparent 22.4%),
       repeating-linear-gradient(90deg, rgb(220 229 230 / 0.09) 0 1px, transparent 1px 5px);
+  }
+
+  /* Slight colour fringing, like a misaligned tube. */
+  .title-signal {
+    text-shadow:
+      -1.5px 0 rgb(255 80 90 / 0.55),
+      1.5px 0 rgb(80 200 255 / 0.6),
+      0 0 1.1rem rgb(220 229 230 / 0.25);
+  }
+
+  .title-glow {
+    text-shadow: 0 0 0.9rem color-mix(in srgb, currentColor 45%, transparent);
+  }
+
+  /* Faint vertical residue left on panels by the opening glitch. */
+  .residue {
+    background: repeating-linear-gradient(90deg, rgb(220 229 230 / 0.07) 0 1px, transparent 1px 4px);
+    mask-image: linear-gradient(200deg, black, transparent 38%);
+  }
+
+  .ruler {
+    background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 8px);
+  }
+
+  .ticker {
+    mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="off"]) .ticker-track {
+      animation: ticker 60s linear infinite;
+    }
+
+    html:not([data-motion="off"]) .ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    html:not([data-motion="off"]) .holo-cube {
+      animation: holo-turn 14s linear infinite;
+    }
+
+    html:not([data-motion="off"]) .holo-projection {
+      animation: holo-open 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  }
+
+  .holo-cube {
+    transform: rotateX(-16deg) rotateY(32deg);
+    transform-style: preserve-3d;
+  }
+
+  .holo-face {
+    position: absolute;
+    inset: 0;
+    border: 3px solid color-mix(in srgb, var(--accent) 75%, transparent);
+    outline: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    outline-offset: -11px;
+    background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--accent) 12%, transparent) 0 1px, transparent 1px 4px);
+  }
+
+  .holo-cone {
+    background: linear-gradient(to top, color-mix(in srgb, var(--accent) 50%, transparent), color-mix(in srgb, var(--accent) 5%, transparent));
+    clip-path: polygon(0 0, 100% 0, 57% 100%, 43% 100%);
   }
 
   .settings-dialog::backdrop {
@@ -220,6 +290,28 @@
   52% { clip-path: inset(0); transform: translateX(-4px) skewX(0.5deg); }
   74% { transform: translateX(2px); }
   100% { clip-path: inset(-3rem); transform: none; }
+}
+
+@keyframes glitch-shift-again {
+  0% { clip-path: inset(46% 0 46% 0); }
+  14% { clip-path: inset(30% 0 24% 0); transform: translateX(-14px) skewX(-1.2deg); }
+  32% { clip-path: inset(0 0 12% 0); transform: translateX(9px); }
+  52% { clip-path: inset(0); transform: translateX(-4px) skewX(0.5deg); }
+  74% { transform: translateX(2px); }
+  100% { clip-path: inset(-3rem); transform: none; }
+}
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes holo-turn {
+  from { transform: rotateX(-16deg) rotateY(32deg); }
+  to { transform: rotateX(-16deg) rotateY(392deg); }
+}
+
+@keyframes holo-open {
+  from { transform: scaleY(0.05); opacity: 0; }
 }
 
 @keyframes glitch-bands {

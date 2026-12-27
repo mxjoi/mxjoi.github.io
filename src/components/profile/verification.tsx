@@ -13,7 +13,7 @@ export function Verification() {
   const Icon = complete ? ShieldCheck : ScanLine;
 
   return (
-    <div className="border border-line bg-panel p-4 sm:p-5">
+    <div className="border border-line bg-panel/80 p-4">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <p role="status" className="flex items-center gap-3 font-display text-[0.9375rem]">
           <Icon aria-hidden className={`size-5 ${complete ? "text-accent" : "text-signal"}`} />
@@ -21,8 +21,8 @@ export function Verification() {
         </p>
         <button
           type="button"
-          onClick={replay}
-          disabled={!complete}
+          onClick={() => complete && replay()}
+          aria-disabled={!complete}
           className="button-primary inline-flex min-h-11 items-center gap-2 px-4 font-display text-sm font-medium"
         >
           <RotateCcw aria-hidden className="size-4" />

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Corners } from "@/components/ui/corners";
 import { sections } from "@/content/sections";
 import { useActiveSection, useNow, useOnline } from "@/lib/browser-state";
 import { SettingsDialog } from "./settings-dialog";
@@ -12,7 +13,7 @@ export function SystemHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-line bg-ground/95">
+      <header className="sticky top-0 z-30 border-b border-line bg-ground/97">
         <div className="shell flex h-14 items-center gap-6">
           <a href="#identity" className="flex h-11 items-center font-display text-sm whitespace-nowrap sm:text-[0.9375rem] lg:text-sm xl:text-[0.9375rem]">
             <span className="font-medium">MXJOI</span>
@@ -21,21 +22,27 @@ export function SystemHeader() {
 
           <nav aria-label="Profile sections" className="mx-auto hidden h-full lg:block">
             <ul className="flex h-full">
-              {sections.map((section) => (
-                <li key={section.id} className="h-full">
+              {sections.map((section, index) => (
+                <li key={section.id} className="flex h-full items-center">
+                  {index > 0 && <span aria-hidden className="hidden h-px w-3 bg-line xl:block" />}
                   <a
                     href={`#${section.id}`}
                     aria-current={active === section.id ? "true" : undefined}
-                    className="relative flex h-full items-center px-2 text-sm text-muted transition-colors hover:text-ink focus-visible:-outline-offset-4 aria-[current]:text-accent xl:px-4"
+                    className="relative flex h-full items-center px-2 font-data text-xs tracking-[0.08em] text-muted uppercase transition-colors hover:text-ink focus-visible:-outline-offset-4 aria-[current]:text-ink xl:px-3 xl:tracking-[0.18em]"
                   >
+                    {index < ids.indexOf(active) && (
+                      <span aria-hidden className="absolute top-1/2 left-0 size-1 -translate-y-1/2 bg-accent xl:left-0.5" />
+                    )}
                     {section.label}
                     {active === section.id && (
                       <motion.span
                         layoutId="nav-marker"
                         aria-hidden
-                        className="absolute inset-x-2 -bottom-px h-0.5 bg-accent xl:inset-x-4"
+                        className="absolute inset-x-0 top-1/2 h-7 -translate-y-1/2 text-accent xl:inset-x-0.5"
                         transition={{ duration: 0.25 }}
-                      />
+                      >
+                        <Corners size="size-1.5" />
+                      </motion.span>
                     )}
                   </a>
                 </li>

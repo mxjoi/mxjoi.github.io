@@ -7,13 +7,11 @@ import { useScan } from "./scan-provider";
 
 const LEVELS = 32;
 /** Distance between printed lines in CSS pixels, before the row limits apply. */
-const LINE_SPACING = 4.4;
+const LINE_SPACING = 3.5;
 /** Light from the upper left, in front of the subject. */
 const LIGHT = { x: -0.52, y: -0.44, z: 0.73 };
-/** The head completes its turn at this point in the scan, then holds still. */
-export const TURN_ENDS = 0.62;
-
-const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+/** Seconds for one full turn, while scanning and at rest. */
+const TURN = { scanning: 4.6, resting: 18 };
 
 /** Prints the head in dark lines on the bright identity plate behind it. */
 export function HeadCanvas() {
@@ -32,12 +30,20 @@ export function HeadCanvas() {
     let request = 0;
     let pointerYaw = 0;
     let yaw = 0;
+    let spin = 0;
+    let last = 0;
+    let visible = true;
 
-    const draw = () => {
+    const draw = (now: number) => {
       request = 0;
+      if (motionAllowed) {
+        const scan = progress.get();
+        const seconds = last ? Math.min(0.1, (now - last) / 1000) : 0;
+        spin += (seconds / (scan < 1 ? TURN.scanning : TURN.resting)) * Math.PI * 2;
+      }
+      last = now;
       yaw += (pointerYaw - yaw) * 0.12;
-      const turn = easeInOut(Math.min(1, progress.get() / TURN_ENDS));
-      const angle = yaw - (1 - turn) * Math.PI * 2;
+      const angle = spin + yaw;
       const cos = Math.cos(angle);
       const sin = Math.sin(angle);
       const scale = height / (HEAD_BOTTOM - HEAD_TOP);
@@ -80,11 +86,11 @@ export function HeadCanvas() {
         context.stroke(path);
       });
 
-      if (Math.abs(pointerYaw - yaw) > 0.002) schedule();
+      if (motionAllowed) schedule();
     };
 
     const schedule = () => {
-      request ||= requestAnimationFrame(draw);
+      if (visible) request ||= requestAnimationFrame(draw);
     };
     const resize = () => {
       const bounds = canvas.getBoundingClientRect();
@@ -108,13 +114,19 @@ export function HeadCanvas() {
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
-    const stopListening = progress.on("change", schedule);
+    // Stop drawing while the plate is off screen.
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      last = 0;
+      schedule();
+    });
+    visibility.observe(canvas);
     if (motionAllowed) window.addEventListener("pointermove", follow, { passive: true });
 
     return () => {
       cancelAnimationFrame(request);
       observer.disconnect();
-      stopListening();
+      visibility.disconnect();
       window.removeEventListener("pointermove", follow);
     };
   }, [motionAllowed, progress]);

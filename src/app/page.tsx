@@ -1,10 +1,12 @@
 import { CapabilitiesSection } from "@/components/profile/capabilities-section";
 import { ContactSection } from "@/components/profile/contact-section";
+import { Atmosphere } from "@/components/profile/atmosphere";
 import { IdentitySection } from "@/components/profile/identity-section";
 import { PersonalSection } from "@/components/profile/personal-section";
 import { ScanProvider } from "@/components/profile/scan-provider";
 import { TimelineSection } from "@/components/profile/timeline-section";
 import { ScreenEffects } from "@/components/system/screen-effects";
+import { Hud } from "@/components/system/hud";
 import { SystemHeader } from "@/components/system/system-header";
 
 export default function ProfilePage() {
@@ -16,17 +18,19 @@ export default function ProfilePage() {
       >
         Skip to profile
       </a>
+      <Atmosphere />
       <SystemHeader />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <ScanProvider>
+      <ScanProvider>
+        <main id="main" tabIndex={-1} className="outline-none">
           <IdentitySection />
-        </ScanProvider>
-        <PersonalSection />
-        <CapabilitiesSection />
-        <TimelineSection />
-        <ContactSection />
-      </main>
-      <footer className="border-t border-line pb-[calc(3.75rem+env(safe-area-inset-bottom))] lg:pb-0">
+          <PersonalSection />
+          <CapabilitiesSection />
+          <TimelineSection />
+          <ContactSection />
+        </main>
+        <Hud />
+      </ScanProvider>
+      <footer className="border-t border-line/60 bg-ground/78 pb-[calc(3.75rem+env(safe-area-inset-bottom))] lg:pb-12">
         <p className="shell py-6 text-sm text-muted">
           The identity scan is a visual effect. This page has no login.
         </p>

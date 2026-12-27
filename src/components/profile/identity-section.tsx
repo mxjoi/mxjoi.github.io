@@ -1,11 +1,9 @@
 "use client";
 
-import { EditableText } from "@/components/ui/editable-text";
 import { Corners } from "@/components/ui/corners";
 import { identity } from "@/content/profile";
-import { todo } from "@/content/types";
-import { Atmosphere } from "./atmosphere";
-import { IdentityPlate } from "./identity-plate";
+import { HeadPlate } from "./head-plate";
+import { PortraitPlate } from "./portrait-plate";
 import { useScan } from "./scan-provider";
 import { Typed } from "./typed";
 import { Verification } from "./verification";
@@ -23,66 +21,91 @@ export function IdentitySection() {
     <section
       id="identity"
       aria-labelledby="identity-name"
-      className="relative isolate flex items-center py-5 lg:min-h-[calc(100svh-3.5rem)] lg:py-10"
+      className="relative flex items-center py-5 lg:min-h-[calc(100svh-3.5rem)] lg:pt-6 lg:pb-18"
     >
-      <Atmosphere />
       <div className="shell">
-        {/* A new key restarts the opening glitch each time the scan runs. */}
-        <div key={run} className={`relative ${run > 0 ? "glitch-in" : ""}`}>
-          <div className="relative grid gap-x-10 border border-line/70 bg-ground/80 p-4 text-accent sm:p-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:p-8 xl:gap-x-14">
+        <div data-turn={run % 2 ? "odd" : "even"} className={`relative ${run > 0 ? "glitch-in" : ""}`}>
+          <div className="relative border border-line/70 bg-ground/85 p-4 text-accent sm:p-6 lg:px-8 lg:py-6">
+            <div aria-hidden className="residue pointer-events-none absolute inset-0" />
             <Corners />
 
-            <div className="flex flex-col gap-3">
-              <div className="flex-1">
-                <IdentityPlate />
-              </div>
-              {!identity.photo && (
-                <p>
-                  <EditableText value={todo("Add profile photograph")} />
-                </p>
-              )}
-            </div>
-
-            <div className="flex flex-col justify-center gap-7 pt-8 text-ink lg:gap-9 lg:py-4">
-              <div>
+            <div className="relative text-ink">
+              <p className="border-b border-signal/50 pb-2.5 font-data text-sm font-medium tracking-[0.28em] text-signal uppercase">
+                Personnel file
+              </p>
+              <div className="mt-3 flex flex-wrap items-baseline gap-x-6">
+                <span aria-hidden className="title-glow font-data text-2xl text-signal sm:text-4xl lg:text-[3.25rem]">
+                  {identity.personnelId.replace(/^\D+/, "")}
+                </span>
                 <h1
                   id="identity-name"
-                  className="w-fit font-display text-[clamp(4rem,10vw,9.25rem)] leading-[0.95] font-light tracking-[-0.07em]"
+                  className="title-signal font-data text-[clamp(3rem,6.5vw,5.25rem)] leading-tight font-medium tracking-[0.06em]"
                 >
-                  <Typed text={identity.name} from={0.08} to={0.24} />
+                  <Typed text={identity.name} from={0.05} to={0.2} />
                 </h1>
-                <p className="mt-4 font-display text-lg leading-snug text-accent sm:text-2xl">
-                  <Typed text={identity.title} from={0.22} to={0.4} />
-                </p>
               </div>
 
-              <p className="max-w-[60ch] text-base sm:text-lg">
-                <Typed text={identity.intro} from={0.36} to={0.7} />
-              </p>
-
-              <dl className="sheet sm:grid-cols-3">
-                {record.map((item, index) => (
-                  <div
-                    key={item.label}
-                    className="flex items-baseline justify-between gap-4 px-4 py-3 sm:block sm:py-4"
-                  >
-                    <dt className="text-sm text-muted">{item.label}</dt>
-                    <dd className="flex items-center gap-2 font-data text-[0.9375rem] sm:mt-1">
-                      {item.live && <span aria-hidden className="size-2 bg-accent" />}
-                      <span>
-                        <Typed text={item.value} from={0.66 + index * 0.07} to={0.76 + index * 0.07} />
-                      </span>
-                    </dd>
+              <div className="mt-4 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-4 gap-y-5 sm:gap-x-6 lg:grid-cols-[minmax(0,17rem)_minmax(0,9.5rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,19rem)_minmax(0,12rem)_minmax(0,1fr)]">
+                <Labelled label="ID on file">
+                  <div className="relative h-56 sm:h-80 lg:h-[clamp(17rem,39svh,25rem)]">
+                    <HeadPlate />
                   </div>
-                ))}
-              </dl>
+                </Labelled>
 
-              <Verification />
+                <dl className="self-end sm:self-start sm:pt-7">
+                  {record.map((item, index) => (
+                    <div key={item.label} className="border-b border-line py-2.5 sm:py-3.5">
+                      <dt className="text-[0.8125rem] text-muted">{item.label}</dt>
+                      <dd className="mt-0.5 flex items-center gap-2 font-data text-sm font-medium xl:text-base">
+                        {item.live && <span aria-hidden className="size-2 shrink-0 bg-accent" />}
+                        <span>
+                          <Typed text={item.value} from={0.2 + index * 0.1} to={0.34 + index * 0.1} />
+                        </span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <Labelled label="Portrait" className="col-span-2 lg:col-span-1">
+                  <div className="relative h-80 lg:h-[clamp(17rem,39svh,25rem)]">
+                    <PortraitPlate />
+                  </div>
+                </Labelled>
+              </div>
+
+              <div className="mt-6 grid items-end gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)]">
+                <div>
+                  <p className="title-glow font-data text-lg leading-snug font-medium text-accent sm:text-xl">
+                    <Typed text={identity.title} from={0.24} to={0.44} />
+                  </p>
+                  <p className="mt-2.5 max-w-[68ch] leading-relaxed">
+                    <Typed text={identity.intro} from={0.4} to={0.82} />
+                  </p>
+                </div>
+                <Verification />
+              </div>
             </div>
           </div>
-          {run > 0 && <div aria-hidden data-glitch className="glitch-bands absolute inset-0" />}
+          {run > 0 && <div key={run} aria-hidden data-glitch className="glitch-bands absolute inset-0" />}
         </div>
       </div>
     </section>
+  );
+}
+
+function Labelled({
+  label,
+  className = "",
+  children,
+}: {
+  label: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={className}>
+      <p className="mb-2 text-[0.8125rem] leading-5 text-muted">{label}</p>
+      {children}
+    </div>
   );
 }
