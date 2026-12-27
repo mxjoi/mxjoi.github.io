@@ -18,7 +18,6 @@ export function SystemHeader() {
         <div className="shell flex h-14 items-center gap-6">
           <a href="#identity" className="flex h-11 items-center font-display text-sm whitespace-nowrap sm:text-[0.9375rem] lg:text-sm xl:text-[0.9375rem]">
             <span className="font-medium">{identity.name}</span>
-            <span className="whitespace-pre text-muted">{" // IDENTITY DATABASE"}</span>
           </a>
 
           <nav aria-label="Profile sections" className="mx-auto hidden h-full lg:block">

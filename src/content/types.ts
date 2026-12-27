@@ -43,7 +43,7 @@ export type Capability = {
   links: CapabilityId[];
 };
 
-export type FootprintKind = "cve" | "project" | "write-up";
+export type FootprintKind = "cve" | "project";
 
 export type FootprintEntry = {
   id: string;

@@ -8,22 +8,7 @@ import { usePointer } from "@/lib/pointer";
 import { HeadCanvas } from "./head-canvas";
 import { useScan } from "./scan-provider";
 
-/** A soft light in the fog that follows the mouse. Decorative. */
-export function PointerLight() {
-  const { x, y } = usePointer();
-  const left = useTransform(x, (value) => `${value * 50}%`);
-  const top = useTransform(y, (value) => `${value * 50}%`);
-  return (
-    <motion.div
-      aria-hidden
-      data-pointer-light
-      style={{ x: left, y: top }}
-      className="pointer-light pointer-events-none absolute inset-0 -z-2 hidden [@media(hover:hover)]:block"
-    />
-  );
-}
-
-/** A figure standing in the fog. It turns, nods and leans towards the mouse. Decorative. */
+/** A figure drawn in light on black. It turns, nods and leans towards the mouse. Decorative. */
 export function RoomFigure() {
   const { x, y } = usePointer();
   const leanX = useTransform(x, (value) => value * 34);

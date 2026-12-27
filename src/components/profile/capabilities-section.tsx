@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Corners } from "@/components/ui/corners";
 import { ProfileSection } from "@/components/ui/profile-section";
 import { capabilities } from "@/content/profile";
@@ -10,6 +10,7 @@ import { CapabilityCard } from "./capability-card";
 
 export function CapabilitiesSection() {
   const [openId, setOpenId] = useState<CapabilityId | null>(null);
+  const tile = useRef<HTMLButtonElement>(null);
   const openItem = capabilities.find((item) => item.id === openId);
 
   const show = (id: CapabilityId) => {
@@ -31,7 +32,10 @@ export function CapabilitiesSection() {
               <button
                 type="button"
                 aria-haspopup="dialog"
-                onClick={() => show(item.id)}
+                onClick={(event) => {
+                  tile.current = event.currentTarget;
+                  show(item.id);
+                }}
                 className="group relative flex min-h-24 flex-1 items-start gap-4 p-5 text-left transition-colors hover:bg-line/45 focus-visible:-outline-offset-2 lg:min-h-48 lg:flex-col lg:justify-between"
               >
                 <item.icon
@@ -53,7 +57,9 @@ export function CapabilitiesSection() {
         </ul>
       </div>
 
-      {openItem && <CapabilityCard item={openItem} onSelect={show} onClosed={() => setOpenId(null)} />}
+      {openItem && (
+        <CapabilityCard item={openItem} origin={tile} onSelect={show} onClosed={() => setOpenId(null)} />
+      )}
     </ProfileSection>
   );
 }

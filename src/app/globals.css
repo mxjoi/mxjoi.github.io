@@ -13,7 +13,7 @@
 }
 
 @theme inline {
-  --color-ground: #05090c;
+  --color-ground: #000;
   --color-panel: #101b20;
   --color-line: #263b42;
   --color-ink: #dce5e6;
@@ -76,14 +76,6 @@
     padding-inline: clamp(1.25rem, 4vw, 3.5rem);
   }
 
-  .pointer-light {
-    background: radial-gradient(
-      circle 24rem,
-      color-mix(in srgb, var(--accent) 20%, transparent),
-      transparent
-    );
-  }
-
   .card-width {
     --card: 48rem;
     max-width: var(--card);
@@ -123,7 +115,7 @@
 
   .screen-grain {
     inset: -120px;
-    opacity: 0.07;
+    opacity: 0.03;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .9 0 0 0 0 .9 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
@@ -149,42 +141,7 @@
   }
 
   .plate-lines {
-    background: repeating-linear-gradient(to bottom, transparent 0 3px, rgb(5 9 12 / 0.13) 3px 4.4px);
-  }
-
-  /* A dark room with one warm light, seen through fog. */
-  .room {
-    background:
-      linear-gradient(64deg, transparent 44%, rgb(150 196 208 / 0.13) 47%, rgb(150 196 208 / 0.05) 52%, transparent 54%),
-      linear-gradient(69deg, transparent 58%, rgb(150 196 208 / 0.1) 60%, transparent 66%),
-      linear-gradient(97deg, transparent 13%, rgb(221 118 66 / 0.34) 17%, rgb(221 118 66 / 0.12) 21%, transparent 25%),
-      radial-gradient(ellipse 55% 75% at 50% 30%, rgb(86 134 148 / 0.5), transparent 72%),
-      linear-gradient(90deg, #0a1a1e 0 9%, #12282d 9% 9.2%, #0c1e23 9.2% 27%, #10242a 27% 27.2%, #0d2026 27.2% 71%, #132d31 71% 71.2%, #0b1c20 71.2% 88%, #061114 88%);
-  }
-
-  .fog {
-    inset: -15% -30%;
-    background-size: 100% 100%;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='900' viewBox='0 0 1400 900' preserveAspectRatio='none'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0022 .0052' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .66 0 0 0 0 .72 0 0 0 2 -.75'/%3E%3C/filter%3E%3Crect width='1400' height='900' filter='url(%23f)'/%3E%3C/svg%3E");
-  }
-
-  .fog-far {
-    opacity: 0.34;
-  }
-
-  .fog-near {
-    opacity: 0.22;
-    scale: -1.15 1.15;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    html:not([data-motion="off"]) .fog-far {
-      animation: drift 80s ease-in-out infinite alternate;
-    }
-
-    html:not([data-motion="off"]) .fog-near {
-      animation: drift 50s ease-in-out infinite alternate;
-    }
+    background: repeating-linear-gradient(to bottom, transparent 0 3px, rgb(0 0 0 / 0.13) 3px 4.4px);
   }
 
   /* Hidden while the room is shown first. It appears by itself if scripts are slow to start. */
@@ -283,7 +240,17 @@
   }
 
   .skill-dialog::backdrop {
-    background: rgb(5 9 12 / 0.7);
+    background: rgb(0 0 0 / 0);
+  }
+
+  .skill-dialog[data-lit]::backdrop {
+    background: rgb(0 0 0 / 0.74);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="off"]) .skill-dialog::backdrop {
+      transition: background-color 0.38s ease-out;
+    }
   }
 
   /* The page behind an open skill card stays where it is. */
@@ -292,7 +259,7 @@
   }
 
   .settings-dialog::backdrop {
-    background: rgb(5 9 12 / 0.72);
+    background: rgb(0 0 0 / 0.72);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -300,11 +267,6 @@
       animation: drawer 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
   }
-}
-
-@keyframes drift {
-  from { transform: translateX(-11%); }
-  to { transform: translateX(11%); }
 }
 
 @keyframes card-open {

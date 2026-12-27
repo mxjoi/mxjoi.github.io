@@ -10,7 +10,7 @@ const LINE_SPACING = 3.5;
 /** Light from the upper left, in front of the subject. */
 const LIGHT = { x: -0.52, y: -0.44, z: 0.73 };
 
-/** Draws a dark head that turns and nods towards the mouse. */
+/** Draws a head in thin lines of light that turns and nods towards the mouse. */
 export function HeadCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const motionAllowed = useMotionAllowed();
@@ -57,8 +57,7 @@ export function HeadCanvas() {
           if (joined) {
             const lit = Math.max(0, nx * LIGHT.x + samples[at + 4] * LIGHT.y + nz * LIGHT.z);
             const edge = (1 - nz) ** 3 * 0.3;
-            const tone = Math.min(1, Math.max(0.05, 0.98 - lit * 0.88 + edge));
-            const shade = 0.8 + tone * 0.2;
+            const shade = Math.min(1, 0.06 + lit ** 1.6 * 0.8 + edge);
             const path = levels[Math.min(LEVELS - 1, Math.floor(shade * LEVELS))];
             path.moveTo(px, py);
             path.lineTo(x, y);
@@ -70,10 +69,11 @@ export function HeadCanvas() {
       }
 
       context.clearRect(0, 0, width, height);
-      context.strokeStyle = "#06161b";
-      context.lineWidth = (height / Math.max(1, rowsFor(height))) * (1.02 + Math.abs(pitch) * 5);
+      // Follows the accent colour chosen in Settings.
+      context.strokeStyle = getComputedStyle(canvas).color;
+      context.lineWidth = (height / Math.max(1, rowsFor(height))) * 0.5;
       levels.forEach((path, level) => {
-        context.globalAlpha = ((level + 0.5) / LEVELS) * 0.9;
+        context.globalAlpha = ((level + 0.5) / LEVELS) * 0.7;
         context.stroke(path);
       });
 
@@ -122,7 +122,7 @@ export function HeadCanvas() {
     };
   }, [motionAllowed]);
 
-  return <canvas ref={canvasRef} aria-hidden className="absolute inset-0 size-full" />;
+  return <canvas ref={canvasRef} aria-hidden className="absolute inset-0 size-full text-accent" />;
 }
 
 function rowsFor(height: number): number {

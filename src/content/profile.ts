@@ -180,9 +180,9 @@ export const footprint: FootprintEntry[] = [
     date: todo("Add date"),
   },
   {
-    id: "identity-database",
+    id: "profile-site",
     kind: "project",
-    title: "mxjoi Identity Database",
+    title: "mxjoi.github.io",
     detail: "This site: an interactive identity record built as a static web page.",
     date: "Dec 2026",
     context: "TypeScript",
@@ -201,17 +201,6 @@ export const footprint: FootprintEntry[] = [
 
 /** Write-ups by platform, shown in the Footprint. Only add challenges the platform allows you to publish. */
 export const writeUps: WriteUpPlatform[] = [
-  {
-    name: "TryHackMe",
-    entries: [
-      {
-        title: "Include",
-        detail: "Used a file inclusion flaw to read the SSH log, then ran commands by writing PHP into it.",
-        date: "Apr 2026",
-        href: "https://github.com/mxjoi/CTFs/tree/main/Tryhackme/include",
-      },
-    ],
-  },
   {
     name: "Hack The Box",
     entries: [
@@ -233,6 +222,17 @@ export const writeUps: WriteUpPlatform[] = [
   },
   { name: "Root-Me", entries: [] },
   { name: "pwn.college", entries: [] },
+  {
+    name: "TryHackMe",
+    entries: [
+      {
+        title: "Include",
+        detail: "Used a file inclusion flaw to read the SSH log, then ran commands by writing PHP into it.",
+        date: "Apr 2026",
+        href: "https://github.com/mxjoi/CTFs/tree/main/Tryhackme/include",
+      },
+    ],
+  },
 ];
 
 export const contact: {

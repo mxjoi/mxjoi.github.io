@@ -1,6 +1,5 @@
 import { CapabilitiesSection } from "@/components/profile/capabilities-section";
 import { ContactSection } from "@/components/profile/contact-section";
-import { Atmosphere } from "@/components/profile/atmosphere";
 import { FootprintSection } from "@/components/profile/footprint-section";
 import { IdentitySection } from "@/components/profile/identity-section";
 import { PersonalSection } from "@/components/profile/personal-section";
@@ -18,7 +17,6 @@ export default function ProfilePage() {
       >
         Skip to profile
       </a>
-      <Atmosphere />
       <SystemHeader />
       <ScanProvider>
         <main id="main" tabIndex={-1} className="outline-none">
