@@ -5,10 +5,10 @@ import { ScanLine } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { identity } from "@/content/profile";
 import { usePointer } from "@/lib/pointer";
-import { HeadCanvas } from "./head-canvas";
+import { PenguinCanvas } from "./penguin-canvas";
 import { useScan } from "./scan-provider";
 
-/** A figure drawn in light on black. It turns, nods and leans towards the mouse. Decorative. */
+/** A penguin drawn in light on black. It turns, nods and leans towards the mouse. Decorative. */
 export function RoomFigure() {
   const { x, y } = usePointer();
   const leanX = useTransform(x, (value) => value * 34);
@@ -20,14 +20,14 @@ export function RoomFigure() {
       initial={false}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
-      className="pointer-events-none absolute inset-x-0 bottom-0 -z-1 h-[82%] mask-b-from-60%"
+      className="pointer-events-none absolute inset-x-0 top-4 bottom-60 -z-1 lg:top-8 lg:bottom-14"
     >
       <motion.div
         data-lean
         style={{ x: leanX, y: leanY }}
         className="absolute inset-y-0 left-1/2 aspect-square -translate-x-1/2"
       >
-        <HeadCanvas />
+        <PenguinCanvas />
       </motion.div>
     </motion.div>
   );

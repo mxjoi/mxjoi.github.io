@@ -56,8 +56,7 @@ export const personal: {
   philosophy: Editable;
   objective: Editable;
 } = {
-  about:
-    "I am a motivated, detail-oriented cybersecurity enthusiast with a strong interest in penetration testing and system administration. I keep building my skills in Linux environments, network security and security tooling through practice on platforms such as TryHackMe and Hack The Box.",
+  about: "i did something awful actually it's my first time on earth.",
   interests: [
     "Web application security",
     "Network penetration testing",
