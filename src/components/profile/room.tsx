@@ -2,17 +2,19 @@
 
 import { motion, useTransform } from "framer-motion";
 import { ScanLine } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { identity } from "@/content/profile";
 import { usePointer } from "@/lib/pointer";
-import { PenguinCanvas } from "./penguin-canvas";
 import { useScan } from "./scan-provider";
 
-/** A penguin drawn in light on black. It turns, nods and leans towards the mouse. Decorative. */
+/** The knight on black. It tilts and leans towards the mouse. Decorative. */
 export function RoomFigure() {
   const { x, y } = usePointer();
   const leanX = useTransform(x, (value) => value * 34);
   const leanY = useTransform(y, (value) => value * 14);
+  const turn = useTransform(x, (value) => value * 18);
+  const nod = useTransform(y, (value) => value * -10);
   return (
     <motion.div
       aria-hidden
@@ -20,14 +22,21 @@ export function RoomFigure() {
       initial={false}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
-      className="pointer-events-none absolute inset-x-0 top-4 bottom-60 -z-1 lg:top-8 lg:bottom-14"
+      className="pointer-events-none absolute inset-x-0 top-4 bottom-56 -z-1 lg:top-10 lg:bottom-12 lg:left-[12%]"
     >
       <motion.div
         data-lean
-        style={{ x: leanX, y: leanY }}
-        className="absolute inset-y-0 left-1/2 aspect-square -translate-x-1/2"
+        style={{ x: leanX, y: leanY, rotateX: nod, rotateY: turn, transformPerspective: 900 }}
+        className="absolute inset-0"
       >
-        <PenguinCanvas />
+        <Image
+          src="/knight.webp"
+          alt=""
+          fill
+          priority
+          draggable={false}
+          className="mask-b-from-82% object-contain object-bottom"
+        />
       </motion.div>
     </motion.div>
   );
