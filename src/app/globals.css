@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  --cyan: #78dce8;
+  --amber: #dda45b;
+  --accent: var(--cyan);
+  --signal: var(--amber);
+}
+
+:root[data-accent="amber"] {
+  --accent: var(--amber);
+  --signal: var(--cyan);
+}
+
+@theme inline {
+  --color-ground: #05090c;
+  --color-panel: #101b20;
+  --color-line: #263b42;
+  --color-ink: #dce5e6;
+  --color-muted: #84979b;
+  --color-accent: var(--accent);
+  --color-signal: var(--signal);
+  --font-display: var(--font-plex), ui-monospace, monospace;
+  --font-data: var(--font-jetbrains), ui-monospace, monospace;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    color-scheme: dark;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (min-width: 64rem) {
+    html {
+      scroll-padding-top: 4.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="off"]) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: var(--font-body);
+    line-height: 1.65;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--color-ground);
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  /* Cells share one-pixel rules, like a printed record sheet. */
+  .sheet {
+    display: grid;
+    gap: 1px;
+    background: var(--color-line);
+    border: 1px solid var(--color-line);
+  }
+
+  .sheet > * {
+    background: var(--color-panel);
+  }
+
+  .screen-crt {
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.15) 2px 3px),
+      radial-gradient(ellipse at center, transparent 58%, rgb(0 0 0 / 0.42) 100%);
+  }
+
+  .screen-grain {
+    inset: -120px;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .9 0 0 0 0 .9 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="off"]) .screen-grain {
+      animation: grain 0.9s steps(1) infinite;
+    }
+  }
+
+  .settings-dialog::backdrop {
+    background: rgb(5 9 12 / 0.72);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="off"]) .settings-dialog[open] {
+      animation: drawer 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  }
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-46px, 31px); }
+  40% { transform: translate(38px, -57px); }
+  60% { transform: translate(-71px, -22px); }
+  80% { transform: translate(59px, 64px); }
+}
+
+@keyframes drawer {
+  from { transform: translateX(2rem); opacity: 0; }
+}
