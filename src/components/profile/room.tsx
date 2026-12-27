@@ -42,7 +42,7 @@ export function RoomFigure() {
         style={{ x: leanX, y: leanY }}
         className="absolute inset-y-0 left-1/2 aspect-square -translate-x-1/2"
       >
-        <HeadCanvas silhouette />
+        <HeadCanvas />
       </motion.div>
     </motion.div>
   );

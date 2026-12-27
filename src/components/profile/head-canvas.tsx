@@ -3,20 +3,16 @@
 import { useEffect, useRef } from "react";
 import { HEAD_BOTTOM, HEAD_SAMPLES, HEAD_TOP, getHeadModel, type HeadRow } from "@/lib/head-model";
 import { useMotionAllowed } from "@/lib/settings";
-import { useScan } from "./scan-provider";
 
 const LEVELS = 32;
 /** Distance between printed lines in CSS pixels, before the row limits apply. */
 const LINE_SPACING = 3.5;
 /** Light from the upper left, in front of the subject. */
 const LIGHT = { x: -0.52, y: -0.44, z: 0.73 };
-/** Seconds for one full turn, while scanning and at rest. */
-const TURN = { scanning: 4.6, resting: 18 };
 
-/** Prints the head in dark lines on the bright identity plate behind it. */
-export function HeadCanvas({ silhouette = false }: { silhouette?: boolean }) {
+/** Draws a dark head that turns and nods towards the mouse. */
+export function HeadCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { progress } = useScan();
   const motionAllowed = useMotionAllowed();
 
   useEffect(() => {
@@ -32,23 +28,14 @@ export function HeadCanvas({ silhouette = false }: { silhouette?: boolean }) {
     let pointerPitch = 0;
     let yaw = 0;
     let pitch = 0;
-    let spin = 0;
-    let last = 0;
     let visible = true;
 
-    const draw = (now: number) => {
+    const draw = () => {
       request = 0;
-      if (motionAllowed && !silhouette) {
-        const scan = progress.get();
-        const seconds = last ? Math.min(0.1, (now - last) / 1000) : 0;
-        spin += (seconds / (scan < 1 ? TURN.scanning : TURN.resting)) * Math.PI * 2;
-      }
-      last = now;
       yaw += (pointerYaw - yaw) * 0.12;
       pitch += (pointerPitch - pitch) * 0.12;
-      const angle = spin + yaw;
-      const cos = Math.cos(angle);
-      const sin = Math.sin(angle);
+      const cos = Math.cos(yaw);
+      const sin = Math.sin(yaw);
       const scale = height / (HEAD_BOTTOM - HEAD_TOP);
       const levels = Array.from({ length: LEVELS }, () => new Path2D());
 
@@ -71,7 +58,7 @@ export function HeadCanvas({ silhouette = false }: { silhouette?: boolean }) {
             const lit = Math.max(0, nx * LIGHT.x + samples[at + 4] * LIGHT.y + nz * LIGHT.z);
             const edge = (1 - nz) ** 3 * 0.3;
             const tone = Math.min(1, Math.max(0.05, 0.98 - lit * 0.88 + edge));
-            const shade = silhouette ? 0.8 + tone * 0.2 : tone;
+            const shade = 0.8 + tone * 0.2;
             const path = levels[Math.min(LEVELS - 1, Math.floor(shade * LEVELS))];
             path.moveTo(px, py);
             path.lineTo(x, y);
@@ -84,7 +71,7 @@ export function HeadCanvas({ silhouette = false }: { silhouette?: boolean }) {
 
       context.clearRect(0, 0, width, height);
       context.strokeStyle = "#06161b";
-      context.lineWidth = (height / Math.max(1, rowsFor(height))) * (silhouette ? 1.02 + Math.abs(pitch) * 5 : 0.74);
+      context.lineWidth = (height / Math.max(1, rowsFor(height))) * (1.02 + Math.abs(pitch) * 5);
       levels.forEach((path, level) => {
         context.globalAlpha = ((level + 0.5) / LEVELS) * 0.9;
         context.stroke(path);
@@ -111,18 +98,17 @@ export function HeadCanvas({ silhouette = false }: { silhouette?: boolean }) {
       if (event.pointerType !== "mouse") return;
       const bounds = canvas.getBoundingClientRect();
       const offset = (event.clientX - bounds.left - bounds.width / 2) / window.innerWidth;
-      pointerYaw = Math.max(-1, Math.min(1, offset)) * (silhouette ? 1.7 : 0.7);
-      if (silhouette) pointerPitch = (event.clientY / window.innerHeight - 0.5) * 0.5;
+      pointerYaw = Math.max(-1, Math.min(1, offset)) * 1.7;
+      pointerPitch = (event.clientY / window.innerHeight - 0.5) * 0.5;
       schedule();
     };
 
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
-    // Stop drawing while the plate is off screen.
+    // Stop drawing while the head is off screen.
     const visibility = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      last = 0;
       schedule();
     });
     visibility.observe(canvas);
@@ -134,7 +120,7 @@ export function HeadCanvas({ silhouette = false }: { silhouette?: boolean }) {
       visibility.disconnect();
       window.removeEventListener("pointermove", follow);
     };
-  }, [motionAllowed, progress, silhouette]);
+  }, [motionAllowed]);
 
   return <canvas ref={canvasRef} aria-hidden className="absolute inset-0 size-full" />;
 }

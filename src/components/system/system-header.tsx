@@ -71,7 +71,7 @@ export function SystemHeader() {
         aria-label="Profile sections"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ground pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
-        <ul className="grid grid-cols-6">
+        <ul className="grid grid-cols-5">
           {sections.map((section) => (
             <li key={section.id}>
               <a

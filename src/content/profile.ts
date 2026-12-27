@@ -170,8 +170,9 @@ export const capabilities: Capability[] = [
 ];
 
 /**
- * CVEs, projects and completed work. List a CVE here only if you found it and it is
- * already public. Known CVEs used in a lab belong in the "work" entry for that lab.
+ * CVEs and projects. Write-ups are added to the Footprint automatically from `writeUps`.
+ * List a CVE here only if you found it and it is already public. Known CVEs used in a
+ * lab belong in that lab's write-up.
  */
 export const footprint: FootprintEntry[] = [
   {
@@ -199,47 +200,12 @@ export const footprint: FootprintEntry[] = [
     context: "Rust",
     href: "https://github.com/mxjoi/heveg0x",
   },
-  {
-    id: "ad-pivoting",
-    kind: "work",
-    title: "Active Directory pivoting and domain trust",
-    detail: "Reached internal hosts through Ligolo-ng and followed the trust between a child and parent domain.",
-    date: "Sep 2026",
-    context: "CWF lab",
-    href: "https://github.com/mxjoi/CTFs/tree/main/Cyberwarfare/AD-Ligolo-Pivoting",
-  },
-  {
-    id: "badblue",
-    kind: "work",
-    title: "BadBlue 2.7 exploitation",
-    detail: "Took a vulnerable Windows 7 lab machine from service enumeration to administrator access.",
-    date: "Mar 2026",
-    context: "CCP lab",
-    href: "https://github.com/mxjoi/CCP-Lab-Write-Up-BadBlue-Exploitation",
-  },
-  {
-    id: "cisco-learnathon",
-    kind: "work",
-    title: "Cisco Networking Academy Learn-A-Thon",
-    detail: "Took part in the 2025 Learn-A-Thon.",
-    date: "2025",
-    context: "Learning",
-  },
-  {
-    id: "cisco-endpoint",
-    kind: "work",
-    title: "Cisco Networking Academy, Endpoint Security",
-    detail: "Earned the Endpoint Security badge.",
-    date: todo("Add date"),
-    context: "Learning",
-  },
 ];
 
-/** Published write-ups by platform. Only add challenges the platform allows you to publish. */
+/** Write-ups by platform, shown in the Footprint. Only add challenges the platform allows you to publish. */
 export const writeUps: WriteUpPlatform[] = [
   {
     name: "TryHackMe",
-    profile: "https://tryhackme.com/p/0xforwh4t",
     entries: [
       {
         title: "Include",

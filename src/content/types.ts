@@ -43,15 +43,15 @@ export type Capability = {
   links: CapabilityId[];
 };
 
-export type FootprintKind = "cve" | "project" | "work";
+export type FootprintKind = "cve" | "project" | "write-up";
 
 export type FootprintEntry = {
   id: string;
   kind: FootprintKind;
   /** For a CVE, use its number and the product, for example "CVE-2026-0000 in Example App". */
   title: Editable;
-  detail: Editable;
-  date: Editable;
+  detail?: Editable;
+  date?: Editable;
   /** A short note under the date: severity, language or platform. */
   context?: string;
   href?: string;
@@ -59,8 +59,6 @@ export type FootprintEntry = {
 
 export type WriteUpPlatform = {
   name: string;
-  /** Your public profile on the platform. Leave out to hide the link. */
-  profile?: string;
   /** Newest first. Leave empty to show an editable placeholder. */
   entries: { title: string; detail: string; date: string; href: string }[];
 };

@@ -4,7 +4,6 @@ import { X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Corners } from "@/components/ui/corners";
 import { identity } from "@/content/profile";
-import { HeadPlate } from "./head-plate";
 import { PortraitPlate } from "./portrait-plate";
 import { useScan } from "./scan-provider";
 import { Typed } from "./typed";
@@ -65,14 +64,8 @@ export function IdentityCard() {
             </h1>
           </div>
 
-          <div className="mt-3 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-4 gap-y-5 sm:gap-x-6 lg:grid-cols-[minmax(0,13rem)_minmax(0,9rem)_minmax(0,1fr)]">
-            <Labelled label="ID on file">
-              <div className="relative h-48 sm:h-64 lg:h-[clamp(14rem,30svh,18rem)]">
-                <HeadPlate />
-              </div>
-            </Labelled>
-
-            <dl className="self-end sm:self-start sm:pt-7">
+          <div className="mt-3 grid gap-x-8 gap-y-5 lg:grid-cols-[minmax(0,11rem)_minmax(0,1fr)]">
+            <dl className="grid grid-cols-3 gap-x-4 lg:block lg:pt-7">
               {record.map((item, index) => (
                 <div key={item.label} className="border-b border-line py-2 lg:py-2.5">
                   <dt className="text-[0.8125rem] text-muted">{item.label}</dt>
@@ -86,7 +79,7 @@ export function IdentityCard() {
               ))}
             </dl>
 
-            <Labelled label="Portrait" className="col-span-2 lg:col-span-1">
+            <Labelled label="Portrait">
               <div className="relative h-64 sm:h-72 lg:h-[clamp(14rem,30svh,18rem)]">
                 <PortraitPlate />
               </div>
@@ -115,15 +108,13 @@ export function IdentityCard() {
 
 function Labelled({
   label,
-  className = "",
   children,
 }: {
   label: string;
-  className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <div className={className}>
+    <div>
       <p className="mb-2 text-[0.8125rem] leading-5 text-muted">{label}</p>
       {children}
     </div>

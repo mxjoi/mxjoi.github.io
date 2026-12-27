@@ -5,8 +5,8 @@ import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { EditableText } from "@/components/ui/editable-text";
 import { ProfileSection } from "@/components/ui/profile-section";
-import { footprint } from "@/content/profile";
-import { isPlaceholder, type FootprintKind } from "@/content/types";
+import { footprint, writeUps } from "@/content/profile";
+import { isPlaceholder, todo, type FootprintEntry, type FootprintKind } from "@/content/types";
 import { useMotionAllowed } from "@/lib/settings";
 import { playCue } from "@/lib/sound";
 
@@ -14,15 +14,24 @@ type Filter = FootprintKind | "all";
 
 const filters: { id: Filter; label: string }[] = [
   { id: "all", label: "Everything" },
-  { id: "cve", label: "CVEs found" },
+  { id: "cve", label: "CVEs" },
   { id: "project", label: "Projects" },
-  { id: "work", label: "Work done" },
+  { id: "write-up", label: "Write-ups" },
 ];
-const kindLabel: Record<FootprintKind, string> = { cve: "CVE", project: "Project", work: "Work" };
+const kindLabel: Record<FootprintKind, string> = { cve: "CVE", project: "Project", "write-up": "Write-up" };
 
-const matching = (filter: Filter) => footprint.filter(({ kind }) => filter === "all" || kind === filter);
+/** Taken from the write-up list, so each write-up is only entered once. */
+const writeUpEntries = writeUps.flatMap(({ name, entries }): FootprintEntry[] =>
+  entries.length > 0
+    ? entries.map((entry) => ({ ...entry, id: entry.href, kind: "write-up", context: name }))
+    : [{ id: name, kind: "write-up", title: todo(`Add your first ${name} write-up`), context: name }],
+);
+const order = filters.map(({ id }) => id);
+const allEntries = [...footprint, ...writeUpEntries].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
 
-/** Everything left behind in public: CVEs, projects and completed work, with a filter. */
+const matching = (filter: Filter) => allEntries.filter(({ kind }) => filter === "all" || kind === filter);
+
+/** Everything left behind in public: CVEs, projects and write-ups, with a filter. */
 export function FootprintSection() {
   const [filter, setFilter] = useState<Filter>("all");
   const motionAllowed = useMotionAllowed();
@@ -32,7 +41,7 @@ export function FootprintSection() {
     <ProfileSection
       id="footprint"
       title="Footprint"
-      description="CVEs found, projects built and work completed, with links to the public record."
+      description="CVEs, projects and write-ups, with links to the public record."
     >
       <div role="group" aria-label="Filter footprint" className="flex flex-wrap gap-2">
         {filters.map(({ id, label }) => {
@@ -94,14 +103,18 @@ export function FootprintSection() {
                     <EditableText value={entry.title} />
                   )}
                 </h3>
-                <p className="mt-2 max-w-[64ch] text-muted">
-                  <EditableText value={entry.detail} />
-                </p>
+                {entry.detail && (
+                  <p className="mt-2 max-w-[64ch] text-muted">
+                    <EditableText value={entry.detail} />
+                  </p>
+                )}
               </div>
               <div className="flex flex-wrap gap-x-4 text-sm text-muted md:block md:pt-0.5 md:text-right">
-                <p>
-                  <EditableText value={entry.date} />
-                </p>
+                {entry.date && (
+                  <p>
+                    <EditableText value={entry.date} />
+                  </p>
+                )}
                 {entry.context && <p>{entry.context}</p>}
               </div>
             </motion.li>
