@@ -1,6 +1,7 @@
 import { CapabilitiesSection } from "@/components/profile/capabilities-section";
 import { ContactSection } from "@/components/profile/contact-section";
 import { Atmosphere } from "@/components/profile/atmosphere";
+import { FootprintSection } from "@/components/profile/footprint-section";
 import { IdentitySection } from "@/components/profile/identity-section";
 import { PersonalSection } from "@/components/profile/personal-section";
 import { ScanProvider } from "@/components/profile/scan-provider";
@@ -25,6 +26,7 @@ export default function ProfilePage() {
           <IdentitySection />
           <PersonalSection />
           <CapabilitiesSection />
+          <FootprintSection />
           <TimelineSection />
           <ContactSection />
         </main>

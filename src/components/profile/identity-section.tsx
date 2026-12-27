@@ -3,12 +3,12 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useMotionAllowed } from "@/lib/settings";
 import { IdentityCard } from "./identity-card";
-import { RoomFigure, RoomView, ScanConnector } from "./room";
+import { PointerLight, RoomFigure, RoomView, ScanConnector } from "./room";
 import { useScan } from "./scan-provider";
 
 /** The room, and the identity card that opens and closes in front of it. */
 export function IdentitySection() {
-  const { phase } = useScan();
+  const { phase, opening } = useScan();
   const motionAllowed = useMotionAllowed();
   const isOpen = phase !== "closed";
 
@@ -18,12 +18,13 @@ export function IdentitySection() {
       aria-labelledby="identity-name"
       className="relative isolate flex min-h-[36rem] items-center overflow-hidden py-5 lg:min-h-[calc(100svh-3.5rem)] lg:pt-6 lg:pb-18"
     >
+      <PointerLight />
       <AnimatePresence>{phase !== "open" && <RoomFigure key="figure" />}</AnimatePresence>
       <AnimatePresence>{isOpen && <ScanConnector key="connector" />}</AnimatePresence>
 
       <AnimatePresence mode="wait">
         {isOpen ? (
-          <div key="card" className="shell">
+          <div key={`card-${opening}`} className="shell">
             <motion.div
               className="card-width relative mx-auto"
               exit={{

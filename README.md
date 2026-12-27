@@ -1,4 +1,4 @@
-# MXJOI identity profile
+# mxjoi identity profile
 
 Personal profile page, published at https://mxjoi.github.io. Stage 01 of a larger portfolio.
 

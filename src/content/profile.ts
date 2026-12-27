@@ -21,13 +21,14 @@ import {
   type Capability,
   type ContactLink,
   type Editable,
+  type FootprintEntry,
   type Milestone,
   type Portrait,
 } from "./types";
 import { portraitLevels } from "./portrait-levels";
 
 export const identity = {
-  name: "MXJOI",
+  name: "mxjoi",
   title: "Cybersecurity Researcher & Developer",
   intro:
     "I study how systems break so they can be built to hold. My work centres on penetration testing, network security and Linux, sharpened through hands-on labs and capture-the-flag challenges.",
@@ -165,6 +166,76 @@ export const capabilities: Capability[] = [
     summary: "Discovering, capturing and analysing network traffic.",
     tools: ["Nmap", "Wireshark", "tcpdump", "Netcat", "Aircrack-ng"],
     links: ["research", "pentest", "linux"],
+  },
+];
+
+/**
+ * CVEs, projects and completed work. List a CVE here only if you found it and it is
+ * already public. Known CVEs used in a lab belong in the "work" entry for that lab.
+ */
+export const footprint: FootprintEntry[] = [
+  {
+    id: "cve-first",
+    kind: "cve",
+    title: todo("Add a CVE you found: its number and the affected product"),
+    detail: todo("Say what the flaw allowed and how it was fixed. Link the public advisory."),
+    date: todo("Add date"),
+  },
+  {
+    id: "identity-database",
+    kind: "project",
+    title: "mxjoi Identity Database",
+    detail: "This site: an interactive identity record built as a static web page.",
+    date: "Dec 2026",
+    context: "TypeScript",
+    href: "https://github.com/mxjoi/mxjoi.github.io",
+  },
+  {
+    id: "heveg0x",
+    kind: "project",
+    title: "heveg0x",
+    detail: "A Rust project, with a guide to building 64-bit Windows programs from Linux.",
+    date: "Oct 2026",
+    context: "Rust",
+    href: "https://github.com/mxjoi/heveg0x",
+  },
+  {
+    id: "htb-stream",
+    kind: "work",
+    title: "Stream write-up",
+    detail:
+      "Worked from an exposed Spring Boot heap dump to a ClickHouse database, then an XXE flaw in a file parser.",
+    date: "Oct 2026",
+    context: "Hack The Box",
+    href: "https://github.com/mxjoi/CTFs/tree/main/HTB/Stream",
+  },
+  {
+    id: "ad-pivoting",
+    kind: "work",
+    title: "Active Directory pivoting and domain trust",
+    detail: "Reached internal hosts through Ligolo-ng and followed the trust between a child and parent domain.",
+    date: "Sep 2026",
+    context: "CWF lab",
+    href: "https://github.com/mxjoi/CTFs/tree/main/Cyberwarfare/AD-Ligolo-Pivoting",
+  },
+  {
+    id: "htb-wingdata",
+    kind: "work",
+    title: "WingData write-up",
+    detail:
+      "Used the known flaw CVE-2025-47812 in Wing FTP Server for access, then analysed an insecure tar extraction.",
+    date: "Apr 2026",
+    context: "Hack The Box",
+    href: "https://github.com/mxjoi/CTFs/tree/main/HTB/WingData",
+  },
+  {
+    id: "badblue",
+    kind: "work",
+    title: "BadBlue 2.7 exploitation",
+    detail: "Took a vulnerable Windows 7 lab machine from service enumeration to administrator access.",
+    date: "Mar 2026",
+    context: "CCP lab",
+    href: "https://github.com/mxjoi/CCP-Lab-Write-Up-BadBlue-Exploitation",
   },
 ];
 

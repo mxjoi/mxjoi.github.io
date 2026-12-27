@@ -24,6 +24,8 @@ type Scan = {
   /** Counts animated scans, so the opening glitch can restart with each one. */
   run: number;
   phase: CardPhase;
+  /** Counts openings. Each one gets a fresh card, so a closing card is never reused half collapsed. */
+  opening: number;
   /** False until the visitor opens or closes the card. Focus is only moved after that. */
   touched: boolean;
   open: () => void;
@@ -41,6 +43,7 @@ export function ScanProvider({ children }: { children: ReactNode }) {
   const [complete, setComplete] = useState(false);
   const [run, setRun] = useState(0);
   const [phase, setPhase] = useState<CardPhase>("arriving");
+  const [opening, setOpening] = useState(0);
   const [touched, setTouched] = useState(false);
   const running = useRef<ReturnType<typeof animate> | null>(null);
   const motionAllowed = useMotionAllowed();
@@ -87,6 +90,7 @@ export function ScanProvider({ children }: { children: ReactNode }) {
     setTouched(true);
     setComplete(false);
     setPhase("arriving");
+    setOpening((value) => value + 1);
     playCue("scan");
   }, []);
 
@@ -105,8 +109,8 @@ export function ScanProvider({ children }: { children: ReactNode }) {
   }, [motionAllowed, start]);
 
   const value = useMemo(
-    () => ({ progress, complete, run, phase, touched, open, close, replay }),
-    [progress, complete, run, phase, touched, open, close, replay],
+    () => ({ progress, complete, run, phase, opening, touched, open, close, replay }),
+    [progress, complete, run, phase, opening, touched, open, close, replay],
   );
   return <ScanContext value={value}>{children}</ScanContext>;
 }

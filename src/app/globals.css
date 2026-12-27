@@ -74,6 +74,14 @@
     padding-inline: clamp(1.25rem, 4vw, 3.5rem);
   }
 
+  .pointer-light {
+    background: radial-gradient(
+      circle 24rem,
+      color-mix(in srgb, var(--accent) 20%, transparent),
+      transparent
+    );
+  }
+
   .card-width {
     --card: 62rem;
     max-width: var(--card);

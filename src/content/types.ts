@@ -43,6 +43,20 @@ export type Capability = {
   links: CapabilityId[];
 };
 
+export type FootprintKind = "cve" | "project" | "work";
+
+export type FootprintEntry = {
+  id: string;
+  kind: FootprintKind;
+  /** For a CVE, use its number and the product, for example "CVE-2026-0000 in Example App". */
+  title: Editable;
+  detail: Editable;
+  date: Editable;
+  /** A short note under the date: severity, language or platform. */
+  context?: string;
+  href?: string;
+};
+
 export type Milestone = {
   date: Editable;
   type: "Learning" | "Development" | "Research";

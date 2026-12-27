@@ -1,14 +1,33 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useTransform } from "framer-motion";
 import { ScanLine } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { identity } from "@/content/profile";
+import { usePointer } from "@/lib/pointer";
 import { HeadCanvas } from "./head-canvas";
 import { useScan } from "./scan-provider";
 
-/** A figure standing in the fog. It looks towards the pointer. Decorative. */
+/** A soft light in the fog that follows the mouse. Decorative. */
+export function PointerLight() {
+  const { x, y } = usePointer();
+  const left = useTransform(x, (value) => `${value * 50}%`);
+  const top = useTransform(y, (value) => `${value * 50}%`);
+  return (
+    <motion.div
+      aria-hidden
+      data-pointer-light
+      style={{ x: left, y: top }}
+      className="pointer-light pointer-events-none absolute inset-0 -z-2 hidden [@media(hover:hover)]:block"
+    />
+  );
+}
+
+/** A figure standing in the fog. It turns, nods and leans towards the mouse. Decorative. */
 export function RoomFigure() {
+  const { x, y } = usePointer();
+  const leanX = useTransform(x, (value) => value * 34);
+  const leanY = useTransform(y, (value) => value * 14);
   return (
     <motion.div
       aria-hidden
@@ -18,9 +37,13 @@ export function RoomFigure() {
       transition={{ duration: 0.5 }}
       className="pointer-events-none absolute inset-x-0 bottom-0 -z-1 h-[82%] mask-b-from-60%"
     >
-      <div className="absolute inset-y-0 left-1/2 aspect-square -translate-x-1/2">
+      <motion.div
+        data-lean
+        style={{ x: leanX, y: leanY }}
+        className="absolute inset-y-0 left-1/2 aspect-square -translate-x-1/2"
+      >
         <HeadCanvas silhouette />
-      </div>
+      </motion.div>
     </motion.div>
   );
 }

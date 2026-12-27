@@ -29,7 +29,9 @@ export function HeadCanvas({ silhouette = false }: { silhouette?: boolean }) {
     let height = 0;
     let request = 0;
     let pointerYaw = 0;
+    let pointerPitch = 0;
     let yaw = 0;
+    let pitch = 0;
     let spin = 0;
     let last = 0;
     let visible = true;
@@ -43,6 +45,7 @@ export function HeadCanvas({ silhouette = false }: { silhouette?: boolean }) {
       }
       last = now;
       yaw += (pointerYaw - yaw) * 0.12;
+      pitch += (pointerPitch - pitch) * 0.12;
       const angle = spin + yaw;
       const cos = Math.cos(angle);
       const sin = Math.sin(angle);
@@ -63,7 +66,7 @@ export function HeadCanvas({ silhouette = false }: { silhouette?: boolean }) {
           const nx = samples[at + 3] * cos + samples[at + 5] * sin;
           const z = samples[at + 2] * cos - samples[at] * sin;
           const x = width / 2 + (samples[at] * cos + samples[at + 2] * sin) * scale;
-          const y = (samples[at + 1] - HEAD_TOP - z * 0.1) * scale;
+          const y = (samples[at + 1] - HEAD_TOP - z * (0.1 - pitch)) * scale;
           if (joined) {
             const lit = Math.max(0, nx * LIGHT.x + samples[at + 4] * LIGHT.y + nz * LIGHT.z);
             const edge = (1 - nz) ** 3 * 0.3;
@@ -81,7 +84,7 @@ export function HeadCanvas({ silhouette = false }: { silhouette?: boolean }) {
 
       context.clearRect(0, 0, width, height);
       context.strokeStyle = "#06161b";
-      context.lineWidth = (height / Math.max(1, rowsFor(height))) * (silhouette ? 1.02 : 0.74);
+      context.lineWidth = (height / Math.max(1, rowsFor(height))) * (silhouette ? 1.02 + Math.abs(pitch) * 5 : 0.74);
       levels.forEach((path, level) => {
         context.globalAlpha = ((level + 0.5) / LEVELS) * 0.9;
         context.stroke(path);
@@ -108,7 +111,8 @@ export function HeadCanvas({ silhouette = false }: { silhouette?: boolean }) {
       if (event.pointerType !== "mouse") return;
       const bounds = canvas.getBoundingClientRect();
       const offset = (event.clientX - bounds.left - bounds.width / 2) / window.innerWidth;
-      pointerYaw = Math.max(-1, Math.min(1, offset)) * 0.7;
+      pointerYaw = Math.max(-1, Math.min(1, offset)) * (silhouette ? 1.7 : 0.7);
+      if (silhouette) pointerPitch = (event.clientY / window.innerHeight - 0.5) * 0.5;
       schedule();
     };
 
