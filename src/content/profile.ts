@@ -47,9 +47,7 @@ export const personal: {
 } = {
   about: "i did something awful actually it's my first time on earth.",
   interests: [
-    "Web application security",
-    "Network penetration testing",
-    "Windows & Linux privilege escalation",
+    "Security",
     "CTF",
     "AI & ML",
   ],

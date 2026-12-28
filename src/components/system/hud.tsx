@@ -6,6 +6,10 @@ import { useState } from "react";
 import { useScan } from "@/components/profile/scan-provider";
 import { personal } from "@/content/profile";
 
+/** Repeats the interests until they are wider than the screen, so a short list leaves no gap. */
+const listLength = personal.interests.reduce((total, interest) => total + interest.length + 8, 0);
+const tickerItems = Array.from({ length: Math.ceil(250 / listLength) }, () => personal.interests).flat();
+
 /** Desktop frame around the page: edge marks, a ticker and reading progress. */
 export function Hud() {
   const { phase, open, close, replay } = useScan();
@@ -40,14 +44,8 @@ export function Hud() {
             <div className="ticker-track inline-flex">
               {[0, 1].map((copy) => (
                 <span key={copy}>
-                  {personal.interests.map((interest) => (
-                    <span key={interest}>
-                      {interest}
-                      <span className="mx-5 text-accent">{"///"}</span>
-                    </span>
-                  ))}
-                  {personal.interests.map((interest) => (
-                    <span key={interest}>
+                  {tickerItems.map((interest, index) => (
+                    <span key={index}>
                       {interest}
                       <span className="mx-5 text-accent">{"///"}</span>
                     </span>
