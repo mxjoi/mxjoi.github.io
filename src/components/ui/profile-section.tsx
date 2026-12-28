@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { LiveText } from "./live-text";
 
 type Props = { id: string; title: string; description?: string; children: ReactNode };
 
@@ -13,7 +14,7 @@ export function ProfileSection({ id, title, description, children }: Props) {
             className="title-signal flex items-start gap-4 font-data text-xl leading-snug font-medium tracking-[0.22em] uppercase sm:text-2xl lg:text-[1.875rem]"
           >
             <span aria-hidden className="mt-[0.45em] size-2.5 shrink-0 rotate-45 bg-accent" />
-            {title}
+            <LiveText text={title} />
           </h2>
           {description && <p className="max-w-[56ch] text-muted">{description}</p>}
         </header>

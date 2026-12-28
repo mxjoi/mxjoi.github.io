@@ -50,7 +50,7 @@ export function IdentityCard() {
               id="identity-name"
               className="title-signal font-data text-[clamp(2.25rem,4vw,3.25rem)] leading-tight font-medium tracking-[0.06em]"
             >
-              <Typed text={identity.name} from={0.05} to={0.2} />
+              <Typed text={identity.name} from={0.05} to={0.2} live />
             </h1>
           </div>
 
@@ -65,7 +65,7 @@ export function IdentityCard() {
           <div className="mt-4 grid items-end gap-x-8 gap-y-4 sm:mt-5 sm:gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,16.5rem)]">
             <div>
               <p className="title-glow font-data text-base leading-snug font-medium text-accent sm:text-lg">
-                <Typed text={identity.title} from={0.24} to={0.44} />
+                <Typed text={identity.title} from={0.24} to={0.44} live />
               </p>
               <p className="mt-2 max-w-[68ch] text-[0.9375rem] leading-relaxed lg:text-sm">
                 <Typed text={identity.intro} from={0.4} to={0.82} />

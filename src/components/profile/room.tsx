@@ -4,6 +4,7 @@ import { motion, useTransform } from "framer-motion";
 import { ScanLine } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { LiveText } from "@/components/ui/live-text";
 import { identity } from "@/content/profile";
 import { usePointer } from "@/lib/pointer";
 import { useScan } from "./scan-provider";
@@ -67,9 +68,11 @@ export function RoomView() {
           id="identity-name"
           className="title-signal font-data text-[clamp(2.75rem,7vw,5.5rem)] leading-none font-medium tracking-[0.06em]"
         >
-          {identity.name}
+          <LiveText text={identity.name} />
         </h1>
-        <p className="mt-3 font-data text-base sm:text-lg">{identity.title}</p>
+        <p className="mt-3 font-data text-base sm:text-lg">
+          <LiveText text={identity.title} />
+        </p>
         <button
           ref={openButton}
           type="button"

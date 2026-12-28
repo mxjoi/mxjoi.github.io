@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EntryList } from "@/components/profile/entry-list";
+import { LiveText } from "@/components/ui/live-text";
 import { GroupMark } from "@/components/profile/group-mark";
 import { PageShell } from "@/components/system/page-shell";
 import { footprintGroups } from "@/content/footprint-groups";
@@ -53,7 +54,7 @@ export default async function FootprintPage({ params }: Props) {
         <header className="mt-8 mb-10 flex items-center gap-5 lg:mt-12 lg:mb-14">
           <GroupMark group={group} className="size-12 lg:size-14" />
           <h1 className="title-glow font-data text-3xl leading-tight font-bold text-accent lg:text-4xl">
-            {group.title}
+            <LiveText text={group.title} />
           </h1>
         </header>
         <EntryList group={group} />

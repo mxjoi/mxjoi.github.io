@@ -2,6 +2,7 @@
 
 import { useMotionValueEvent, type MotionValue } from "framer-motion";
 import { useState } from "react";
+import { LiveText } from "@/components/ui/live-text";
 import { useScan } from "./scan-provider";
 
 type Props = {
@@ -11,6 +12,8 @@ type Props = {
   to: number;
   /** Follows the identity scan unless another progress value is given. */
   progress?: MotionValue<number>;
+  /** Lets the letters react to the pointer once they are all typed. */
+  live?: boolean;
 };
 
 /**
@@ -18,14 +21,14 @@ type Props = {
  * layout never shifts, and screen readers get the whole text from the start. Once typed,
  * only one copy is left, so selecting and copying never gives the text twice.
  */
-export function Typed({ text, from, to, progress }: Props) {
+export function Typed({ text, from, to, progress, live }: Props) {
   const scan = useScan();
   const countAt = (value: number) =>
     Math.round(Math.min(1, Math.max(0, (value - from) / (to - from))) * text.length);
   const [count, setCount] = useState(0);
   useMotionValueEvent(progress ?? scan.progress, "change", (value) => setCount(countAt(value)));
 
-  if (count === text.length) return <span data-typed>{text}</span>;
+  if (count === text.length) return <span data-typed>{live ? <LiveText text={text} /> : text}</span>;
 
   return (
     <>
