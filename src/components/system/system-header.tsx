@@ -27,7 +27,7 @@ export function SystemHeader({ current }: { current?: string }) {
             href={`${base}#identity`}
             className="flex h-11 items-center font-display text-sm whitespace-nowrap sm:text-[0.9375rem] lg:text-sm xl:text-[0.9375rem]"
           >
-            <span className="text-lg font-semibold tracking-tight">{identity.name}</span>
+            <span className="text-lg font-semibold">{identity.name}</span>
           </Anchor>
 
           <nav aria-label="Profile sections" className="mx-auto hidden h-full lg:block">

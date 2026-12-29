@@ -53,7 +53,7 @@ export default async function FootprintPage({ params }: Props) {
         </Link>
         <header className="mt-8 mb-10 flex items-center gap-5 lg:mt-12 lg:mb-14">
           <GroupMark group={group} className="size-12 lg:size-14" />
-          <h1 className="font-data text-3xl leading-tight font-semibold tracking-tight text-accent lg:text-4xl">
+          <h1 className="font-data text-3xl leading-tight font-semibold text-accent lg:text-4xl">
             <LiveText text={group.title} />
           </h1>
         </header>

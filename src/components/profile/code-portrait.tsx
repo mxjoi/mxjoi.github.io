@@ -58,11 +58,11 @@ export function CodePortrait({ levels, label }: { levels: Portrait["levels"]; la
       canvas.width = Math.max(1, Math.round(bounds.width * ratio));
       canvas.height = Math.max(1, Math.round(bounds.height * ratio));
       const color =
-        getComputedStyle(canvas).getPropertyValue("--accent").trim() || "#00f0ff";
+        getComputedStyle(canvas).getPropertyValue("--accent").trim() || "#ececec";
       const family = getComputedStyle(canvas).fontFamily;
       const sheets = {
         accent: characterSheet(color, family, ratio),
-        light: characterSheet("#f2fbfc", family, ratio),
+        light: characterSheet("#ffffff", family, ratio),
       };
       const columns = Math.ceil(canvas.width / sheets.accent.width);
       const rows = Math.ceil(canvas.height / sheets.accent.height);

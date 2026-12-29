@@ -54,7 +54,10 @@ export function PortraitPlate() {
       </dl>
 
       <Timestamp />
-      <Corners size="size-5" weight="border-2" />
+      {/* Set in on the light theme, where white marks on the edge would look like notches. */}
+      <div className="pointer-events-none absolute inset-0 light:inset-1.5">
+        <Corners size="size-5" weight="border-2" />
+      </div>
     </div>
   );
 }

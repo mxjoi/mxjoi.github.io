@@ -66,7 +66,7 @@ export function RoomView() {
       <div className="shell">
         <h1
           id="identity-name"
-          className="font-data text-[clamp(3.25rem,8vw,6.5rem)] leading-none font-semibold tracking-tight text-accent"
+          className="font-data text-[clamp(3.25rem,8vw,6.5rem)] leading-none font-semibold text-accent"
         >
           <LiveText text={identity.name} />
         </h1>

@@ -270,7 +270,7 @@ function CardBody({ item, from, onSelect }: BodyProps) {
           ref={title}
           id={TITLE_ID}
           tabIndex={-1}
-          className="text-[clamp(1.5rem,4.5vw,2.25rem)] leading-tight font-semibold tracking-tight text-accent outline-none"
+          className="text-[clamp(1.5rem,4.5vw,2.25rem)] leading-tight font-semibold text-accent outline-none"
         >
           <Typed text={item.name} from={0.1} to={0.55} progress={progress} />
         </h3>

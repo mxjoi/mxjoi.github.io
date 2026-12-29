@@ -48,7 +48,7 @@ export function IdentityCard() {
           <div className="mt-2 flex flex-wrap items-baseline gap-x-4">
             <h1
               id="identity-name"
-              className="font-data text-[clamp(2.5rem,4vw,3.5rem)] leading-tight font-semibold tracking-tight text-accent"
+              className="font-data text-[clamp(2.5rem,4vw,3.5rem)] leading-tight font-semibold text-accent"
             >
               <Typed text={identity.name} from={0.05} to={0.2} live />
             </h1>

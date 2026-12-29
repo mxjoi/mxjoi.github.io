@@ -2,18 +2,18 @@
 
 @custom-variant light (&:where([data-theme="light"] *));
 
-/* The dark theme: neon blue and hologram pink on black. Screens such as the portrait keep it in both themes. */
+/* The dark theme: off-white on black. The accent is white too, unless the visitor chooses blue. Screens such as the portrait keep it in both themes. */
 :root,
 .dark-screen {
   --ground: #000;
-  --line: #0f5f78;
-  --ink: #ffffff;
-  --muted: #a9d3e0;
-  --blue: #00f0ff;
-  --pink: #ff4fa3;
-  --accent: var(--blue);
-  --signal: var(--pink);
-  --button: var(--signal);
+  --line: #383838;
+  --ink: #dedede;
+  --muted: #a0a0a0;
+  --blue: #6fc3e4;
+  --mono: #ececec;
+  --accent: var(--mono);
+  --signal: color-mix(in srgb, var(--accent) 60%, var(--muted));
+  --button: var(--accent);
   --button-text: var(--ground);
 }
 
@@ -23,30 +23,22 @@
   --vignette: rgb(0 0 0 / 0.42);
 }
 
-/* The light theme: electric blue and hot pink on white. Buttons use the brighter --button colours. */
+/* The light theme: near-black on soft white. */
 :root[data-theme="light"] {
-  --ground: #ffffff;
-  --line: #a3c4ff;
-  --ink: #061027;
-  --muted: #44557a;
-  --blue: #0050ff;
-  --pink: #d6006e;
-  --button: #ff4fa3;
-  --button-text: var(--ink);
-  --backdrop: rgb(6 16 39 / 0.5);
-  --scanline: rgb(6 16 39 / 0.03);
-  --vignette: rgb(0 80 255 / 0.1);
+  --ground: #fafafa;
+  --line: #cccccc;
+  --ink: #242424;
+  --muted: #5e5e5e;
+  --blue: #2a62b8;
+  --mono: #111111;
+  --backdrop: rgb(0 0 0 / 0.5);
+  --scanline: rgb(0 0 0 / 0.03);
+  --vignette: rgb(0 0 0 / 0.08);
 }
 
-:root[data-accent="pink"],
-:root[data-accent="pink"] .dark-screen {
-  --accent: var(--pink);
-  --signal: var(--blue);
-}
-
-:root[data-theme="light"][data-accent="pink"] {
-  --button: var(--blue);
-  --button-text: var(--ground);
+:root[data-accent="blue"],
+:root[data-accent="blue"] .dark-screen {
+  --accent: var(--blue);
 }
 
 @theme inline {
@@ -57,9 +49,9 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-signal: var(--signal);
-  --font-display: var(--font-figtree), system-ui, sans-serif;
-  --font-data: var(--font-figtree), system-ui, sans-serif;
-  --font-body: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-open-sans), system-ui, sans-serif;
+  --font-data: var(--font-open-sans), system-ui, sans-serif;
+  --font-body: var(--font-open-sans), system-ui, sans-serif;
   --font-code: var(--font-jetbrains), ui-monospace, monospace;
 }
 
@@ -165,13 +157,13 @@
     border: 1px solid var(--button);
     background: var(--button);
     color: var(--button-text);
-    box-shadow: 0 0 1.5rem color-mix(in srgb, var(--button) 45%, transparent);
+    box-shadow: 0 0 1.5rem color-mix(in srgb, var(--button) 18%, transparent);
     transition: box-shadow 0.2s;
   }
 
   .button-primary:hover {
     background: color-mix(in srgb, var(--button) 82%, white);
-    box-shadow: 0 0 2.25rem color-mix(in srgb, var(--button) 70%, transparent);
+    box-shadow: 0 0 2.25rem color-mix(in srgb, var(--button) 35%, transparent);
   }
 
   .button-primary[aria-disabled="true"] {
@@ -213,9 +205,9 @@
     pointer-events: none;
     opacity: 0;
     background:
-      linear-gradient(transparent 12%, rgb(220 229 230 / 0.5) 12% 13.5%, transparent 13.5% 16%, rgb(120 220 232 / 0.4) 16% 19%, rgb(140 120 230 / 0.28) 19% 22%, transparent 22% 47%, rgb(220 229 230 / 0.4) 47% 47.6%, transparent 47.6% 78%, rgb(120 220 232 / 0.3) 78% 80%, transparent 80%),
-      linear-gradient(90deg, transparent 21%, rgb(255 70 70 / 0.4) 21% 21.4%, rgb(90 255 160 / 0.3) 21.4% 21.8%, rgb(80 130 255 / 0.45) 21.8% 22.4%, transparent 22.4%),
-      repeating-linear-gradient(90deg, rgb(220 229 230 / 0.09) 0 1px, transparent 1px 5px);
+      linear-gradient(transparent 12%, rgb(225 225 225 / 0.5) 12% 13.5%, transparent 13.5% 16%, rgb(200 200 200 / 0.4) 16% 19%, rgb(160 160 160 / 0.28) 19% 22%, transparent 22% 47%, rgb(225 225 225 / 0.4) 47% 47.6%, transparent 47.6% 78%, rgb(200 200 200 / 0.3) 78% 80%, transparent 80%),
+      linear-gradient(90deg, transparent 21%, rgb(255 255 255 / 0.4) 21% 21.4%, rgb(190 190 190 / 0.3) 21.4% 21.8%, rgb(140 140 140 / 0.45) 21.8% 22.4%, transparent 22.4%),
+      repeating-linear-gradient(90deg, rgb(225 225 225 / 0.09) 0 1px, transparent 1px 5px);
   }
 
   .ruler {

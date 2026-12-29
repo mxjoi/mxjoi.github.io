@@ -11,7 +11,7 @@ export function ProfileSection({ id, title, description, children }: Props) {
         <header className="mb-8 grid gap-x-12 gap-y-2 lg:mb-12 lg:grid-cols-[1fr_minmax(0,28rem)] lg:items-end">
           <h2
             id={`${id}-title`}
-            className="flex items-start gap-4 font-data text-[1.75rem] leading-tight font-semibold tracking-tight text-accent sm:text-3xl lg:text-4xl"
+            className="flex items-start gap-4 font-data text-[1.75rem] leading-tight font-semibold text-accent sm:text-3xl lg:text-4xl"
           >
             <span aria-hidden className="mt-[0.5em] size-2.5 shrink-0 rotate-45 bg-signal" />
             <LiveText text={title} />
