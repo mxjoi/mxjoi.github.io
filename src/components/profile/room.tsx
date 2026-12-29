@@ -99,14 +99,14 @@ export function ScanConnector() {
             animate={{ scaleY: 1 }}
             exit={{ opacity: 0 }}
             transition={draw}
-            className="absolute inset-y-0 right-0 w-px origin-bottom bg-current opacity-60"
+            className="absolute inset-y-0 right-0 w-px origin-bottom bg-line"
           />
           <motion.span
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             exit={{ opacity: 0 }}
             transition={{ ...draw, delay: 0.38 }}
-            className="absolute inset-x-0 top-0 h-px origin-right bg-current opacity-60"
+            className="absolute inset-x-0 top-0 h-px origin-right bg-line"
           />
           <motion.span
             initial={{ top: "100%", opacity: 1 }}

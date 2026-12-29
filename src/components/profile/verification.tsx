@@ -36,7 +36,7 @@ export function Verification() {
       </div>
       <div aria-hidden className="mt-3 flex items-center gap-4 sm:mt-4">
         <div className="relative h-4 flex-1">
-          <Ticks className="text-line" />
+          <Ticks className="text-muted/40" />
           <motion.div style={{ clipPath }} className="absolute inset-0">
             <Ticks className={complete ? "text-accent" : "text-signal"} />
           </motion.div>

@@ -19,7 +19,7 @@ export function Switch({ label, hint, checked, onChange }: Props) {
       aria-labelledby={`${id}-label`}
       aria-describedby={`${id}-hint`}
       onClick={() => onChange(!checked)}
-      className="group flex min-h-16 w-full items-center justify-between gap-6 px-5 py-3 text-left transition-colors hover:bg-line/40 focus-visible:-outline-offset-2"
+      className="group flex min-h-16 w-full items-center justify-between gap-6 px-5 py-3 text-left transition-colors hover:bg-ink/10 focus-visible:-outline-offset-2"
     >
       <span>
         <span id={`${id}-label`} className="block font-display text-[0.9375rem]">

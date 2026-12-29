@@ -32,7 +32,7 @@ export function CapabilitiesSection() {
                   tile.current = event.currentTarget;
                   show(item.id);
                 }}
-                className="group relative flex min-h-24 flex-1 flex-col items-start gap-3 p-3.5 text-left sm:flex-row sm:gap-4 sm:p-5 transition-colors hover:bg-line/45 focus-visible:-outline-offset-2 lg:min-h-40 lg:flex-col lg:justify-between"
+                className="group relative flex min-h-24 flex-1 flex-col items-start gap-3 p-3.5 text-left sm:flex-row sm:gap-4 sm:p-5 transition-colors hover:bg-ink/10 focus-visible:-outline-offset-2 lg:min-h-40 lg:flex-col lg:justify-between"
               >
                 <item.icon
                   aria-hidden
@@ -74,7 +74,7 @@ function LinkMarks({ item }: { item: Capability }) {
               ? "bg-signal"
               : item.links.includes(other.id)
                 ? "bg-accent/80"
-                : "border border-line"
+                : "border border-muted/60"
           }`}
         />
       ))}

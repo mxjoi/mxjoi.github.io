@@ -33,7 +33,7 @@ export function ContactSection() {
                 <a
                   href={row.href}
                   {...(row.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
-                  className="group grid min-h-16 grid-cols-[4.75rem_minmax(0,1fr)_auto] items-center gap-2.5 py-3 text-[0.9375rem] transition-colors hover:bg-line/30 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:gap-4 sm:px-4 sm:text-base"
+                  className="group grid min-h-16 grid-cols-[4.75rem_minmax(0,1fr)_auto] items-center gap-2.5 py-3 text-[0.9375rem] transition-colors hover:bg-ink/10 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:gap-4 sm:px-4 sm:text-base"
                 >
                   <span className="text-muted">{row.label}</span>
                   <span className="font-data text-[0.8125rem] break-words transition-colors sm:text-[0.9375rem] group-hover:text-accent">

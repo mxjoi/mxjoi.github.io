@@ -31,8 +31,8 @@ export function Hologram({ icon: Icon, projection }: Props) {
         </div>
       </div>
       <svg viewBox="0 0 240 48" className="absolute bottom-0 left-1/2 h-12 w-60 -translate-x-1/2">
-        <path d="M22 40 46 20h148l24 20-10 6H32z" fill="#141414" stroke="var(--color-line)" strokeWidth="1.5" />
-        <path d="M74 20 88 9h64l14 11z" fill="#242424" stroke="var(--color-line)" strokeWidth="1.5" />
+        <path d="M22 40 46 20h148l24 20-10 6H32z" fill="#141414" stroke="var(--color-muted)" strokeWidth="1.5" />
+        <path d="M74 20 88 9h64l14 11z" fill="#242424" stroke="var(--color-muted)" strokeWidth="1.5" />
         <ellipse cx="120" cy="10" rx="17" ry="4.5" fill="currentColor" />
         <ellipse cx="120" cy="9" rx="9" ry="2.2" fill="#fff" />
         {[86, 120, 154].map((x) => (

@@ -2,14 +2,14 @@
 
 @custom-variant light (&:where([data-theme="light"] *));
 
-/* The dark theme: off-white on black. The accent is white too, unless the visitor chooses blue. Screens such as the portrait keep it in both themes. */
+/* The dark theme: off-white on black. Lines are deep yellow. The accent is white too, unless the visitor chooses blue. Screens such as the portrait keep it in both themes. */
 :root,
 .dark-screen {
   --ground: #000;
-  --line: #383838;
+  --line: #d6a400;
   --ink: #dedede;
   --muted: #a0a0a0;
-  --blue: #6fc3e4;
+  --blue: #466eea;
   --mono: #ececec;
   --accent: var(--mono);
   --signal: color-mix(in srgb, var(--accent) 60%, var(--muted));
@@ -26,10 +26,10 @@
 /* The light theme: near-black on white. */
 :root[data-theme="light"] {
   --ground: #ffffff;
-  --line: #cccccc;
+  --line: #c79500;
   --ink: #242424;
   --muted: #5e5e5e;
-  --blue: #2a62b8;
+  --blue: #0a2a88;
   --mono: #111111;
   --backdrop: rgb(0 0 0 / 0.5);
   --scanline: rgb(0 0 0 / 0.03);

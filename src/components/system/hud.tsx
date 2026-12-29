@@ -29,7 +29,7 @@ export function Hud() {
 
   return (
     <div className="hidden lg:block">
-      <div aria-hidden className="pointer-events-none fixed inset-x-3 top-17 bottom-15 z-20 text-accent/45">
+      <div aria-hidden className="pointer-events-none fixed inset-x-3 top-17 bottom-15 z-20 text-line">
         <span className="absolute top-0 left-0 h-24 w-3 border-t border-l border-current" />
         <span className="absolute top-0 right-0 h-24 w-3 border-t border-r border-current" />
         <span className="absolute bottom-0 left-0 h-24 w-3 border-b border-l border-current" />

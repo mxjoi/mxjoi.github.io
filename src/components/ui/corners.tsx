@@ -6,12 +6,12 @@ const weights = {
 };
 const places = ["top-0 left-0", "top-0 right-0", "bottom-0 left-0", "right-0 bottom-0"];
 
-/** Four corner marks in the current text colour. The parent must be positioned. */
+/** Four corner marks in the line colour. The parent must be positioned. */
 export function Corners({ size = "size-4", weight = "border" }: Props) {
   return (
     <span aria-hidden className="pointer-events-none absolute inset-0">
       {places.map((place, index) => (
-        <span key={place} className={`absolute border-current ${place} ${size} ${weights[weight][index]}`} />
+        <span key={place} className={`absolute border-line ${place} ${size} ${weights[weight][index]}`} />
       ))}
     </span>
   );

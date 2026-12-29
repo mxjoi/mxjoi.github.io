@@ -156,14 +156,14 @@ export function CapabilityCard({ item, origin, onSelect, onClosed }: Props) {
       <div
         ref={frame}
         data-skill-frame
-        className="relative border border-line/70 bg-ground text-accent will-change-transform"
+        className="relative border border-line bg-ground text-accent will-change-transform"
       >
         <Corners />
         <div
           ref={scroller}
           className="relative max-h-[calc(100dvh-2rem)] overflow-x-hidden overflow-y-auto overscroll-contain p-4 sm:p-6"
         >
-          <div className="flex items-center justify-between border-b border-signal/50">
+          <div className="flex items-center justify-between border-b border-line">
             <p className="font-data text-sm font-medium text-signal">
               Capability file
             </p>
