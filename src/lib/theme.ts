@@ -2,7 +2,7 @@
 export const STORAGE_KEY = "mxjoi:settings:3";
 
 /** The page background of each theme, which phones also use for the bar around the page. */
-export const themeColors = { dark: "#000000", light: "#fafafa" } as const;
+export const themeColors = { dark: "#000000", light: "#ffffff" } as const;
 
 /** Runs before the page is first painted, so a saved theme never flashes the other one. */
 export const themeScript = `try{var s=JSON.parse(localStorage.getItem("${STORAGE_KEY}")||"{}"),r=document.documentElement;if(s.theme==="light")r.dataset.theme="light";if(s.accent==="blue")r.dataset.accent="blue"}catch(e){}`;

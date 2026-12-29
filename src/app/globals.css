@@ -23,9 +23,9 @@
   --vignette: rgb(0 0 0 / 0.42);
 }
 
-/* The light theme: near-black on soft white. */
+/* The light theme: near-black on white. */
 :root[data-theme="light"] {
-  --ground: #fafafa;
+  --ground: #ffffff;
   --line: #cccccc;
   --ink: #242424;
   --muted: #5e5e5e;
