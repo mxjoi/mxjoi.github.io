@@ -49,9 +49,9 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-signal: var(--signal);
-  --font-display: var(--font-open-sans), system-ui, sans-serif;
-  --font-data: var(--font-open-sans), system-ui, sans-serif;
-  --font-body: var(--font-open-sans), system-ui, sans-serif;
+  --font-display: var(--font-roboto), system-ui, sans-serif;
+  --font-data: var(--font-roboto), system-ui, sans-serif;
+  --font-body: var(--font-roboto), system-ui, sans-serif;
   --font-code: var(--font-jetbrains), ui-monospace, monospace;
 }
 

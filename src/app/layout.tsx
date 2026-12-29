@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Open_Sans } from "next/font/google";
+import { JetBrains_Mono, Roboto } from "next/font/google";
 import type { ReactNode } from "react";
 import { identity } from "@/content/profile";
 import { themeColors, themeScript } from "@/lib/theme";
 import "./globals.css";
 
-const openSans = Open_Sans({ variable: "--font-open-sans", subsets: ["latin"] });
+const roboto = Roboto({ variable: "--font-roboto", subsets: ["latin"] });
 // Only for the characters that draw the portrait and the pointer trail.
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       data-scroll-behavior="smooth"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${openSans.variable} ${jetbrains.variable} antialiased`}
+      className={`${roboto.variable} ${jetbrains.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
