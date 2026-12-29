@@ -2,18 +2,14 @@
 
 import { MotionConfig } from "framer-motion";
 import { useEffect, type ReactNode } from "react";
-import { useMotionAllowed, useSettings } from "@/lib/settings";
+import { applySettings, useMotionAllowed, useSettings } from "@/lib/settings";
 
 /** Applies the visitor's visual preferences to the whole page. */
 export function ScreenEffects({ children }: { children: ReactNode }) {
-  const { crt, grain, motion, accent } = useSettings();
+  const { crt, grain } = useSettings();
   const motionAllowed = useMotionAllowed();
 
-  useEffect(() => {
-    const root = document.documentElement;
-    root.dataset.accent = accent;
-    root.dataset.motion = motion ? "on" : "off";
-  }, [accent, motion]);
+  useEffect(applySettings, []);
 
   return (
     <MotionConfig reducedMotion={motionAllowed ? "never" : "always"}>

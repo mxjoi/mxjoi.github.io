@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { STORAGE_KEY, themeColors } from "./theme";
 
 export type Settings = {
   crt: boolean;
@@ -8,6 +9,7 @@ export type Settings = {
   motion: boolean;
   sound: boolean;
   accent: "cyan" | "amber";
+  theme: "dark" | "light";
 };
 
 export const defaultSettings: Settings = {
@@ -16,9 +18,9 @@ export const defaultSettings: Settings = {
   motion: true,
   sound: false,
   accent: "cyan",
+  theme: "dark",
 };
 
-const STORAGE_KEY = "mxjoi:settings";
 const listeners = new Set<() => void>();
 let current: Settings | null = null;
 
@@ -32,6 +34,7 @@ function load(): Settings {
         if (typeof values[key] === "boolean") result[key] = values[key];
       }
       if (values.accent === "cyan" || values.accent === "amber") result.accent = values.accent;
+      if (values.theme === "dark" || values.theme === "light") result.theme = values.theme;
     }
     return result;
   } catch {
@@ -44,8 +47,28 @@ export function getSettings(): Settings {
   return current;
 }
 
+/** Puts the current choices on the page itself, where the styles read them. */
+export function applySettings() {
+  const { accent, motion, theme } = getSettings();
+  const root = document.documentElement;
+  root.dataset.accent = accent;
+  root.dataset.motion = motion ? "on" : "off";
+  root.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeColors[theme]);
+}
+
 export function updateSettings(patch: Partial<Settings>) {
+  const { theme, motion } = getSettings();
+  const save = () => saveSettings(patch);
+  const fades = patch.theme && patch.theme !== theme && motion && !window.matchMedia(REDUCED).matches;
+  // One theme fades into the other. Browsers that cannot do this switch at once.
+  if (fades && document.startViewTransition) document.startViewTransition(save);
+  else save();
+}
+
+function saveSettings(patch: Partial<Settings>) {
   current = { ...getSettings(), ...patch };
+  applySettings();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
   } catch {

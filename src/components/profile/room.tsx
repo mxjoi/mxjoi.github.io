@@ -9,7 +9,7 @@ import { identity } from "@/content/profile";
 import { usePointer } from "@/lib/pointer";
 import { useScan } from "./scan-provider";
 
-/** The knight. It tilts and leans towards the mouse, and its black lets the trail show through. Decorative. */
+/** The knight. It tilts and leans towards the mouse, and in the dark theme its black lets the trail show through. Decorative. */
 export function RoomFigure() {
   const { x, y } = usePointer();
   const leanX = useTransform(x, (value) => value * 34);
@@ -23,7 +23,7 @@ export function RoomFigure() {
       initial={false}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
-      className="pointer-events-none absolute inset-x-0 top-4 mix-blend-screen bottom-56 -z-1 lg:top-10 lg:bottom-12 lg:left-[12%]"
+      className="pointer-events-none absolute inset-x-0 top-4 mix-blend-screen light:mix-blend-normal bottom-56 -z-1 lg:top-10 lg:bottom-12 lg:left-[12%]"
     >
       <motion.div
         data-lean

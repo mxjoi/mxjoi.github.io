@@ -20,14 +20,14 @@ const targets: Target[] = portrait
     ]
   : [];
 
-/** The profile photograph, built from falling code while the scan tracks it. */
+/** The portrait, built from falling code while the scan tracks it. It is a screen, so it stays dark in both themes. */
 export function PortraitPlate() {
   const { progress } = useScan();
   const [tracking, setTracking] = useState(false);
   useMotionValueEvent(progress, "change", (value) => setTracking(value >= targets[0]?.at));
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-ground text-accent">
+    <div className="dark-screen absolute inset-0 overflow-hidden bg-ground text-accent">
       {portrait ? (
         <div data-photo className="absolute inset-0">
           <CodePortrait

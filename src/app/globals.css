@@ -1,23 +1,60 @@
 @import "tailwindcss";
 
-:root {
-  --cyan: #78dce8;
-  --amber: #dda45b;
+@custom-variant light (&:where([data-theme="light"] *));
+
+/* The dark theme: neon on black. Screens such as the portrait keep it in both themes. */
+:root,
+.dark-screen {
+  --ground: #000;
+  --line: #17505f;
+  --ink: #f1feff;
+  --muted: #9cbcc6;
+  --cyan: #00e5ff;
+  --amber: #ff9d14;
   --accent: var(--cyan);
   --signal: var(--amber);
+  --button: var(--signal);
+  --button-text: var(--ground);
 }
 
-:root[data-accent="amber"] {
+:root {
+  --backdrop: rgb(0 0 0 / 0.74);
+  --scanline: rgb(0 0 0 / 0.15);
+  --vignette: rgb(0 0 0 / 0.42);
+}
+
+/* The light theme: electric blue and hot orange on white. Buttons use the brighter --button colours. */
+:root[data-theme="light"] {
+  --ground: #f7fbff;
+  --line: #a3c4ff;
+  --ink: #061027;
+  --muted: #44557a;
+  --cyan: #0050ff;
+  --amber: #c73600;
+  --button: #ff7a00;
+  --button-text: var(--ink);
+  --backdrop: rgb(6 16 39 / 0.5);
+  --scanline: rgb(6 16 39 / 0.03);
+  --vignette: rgb(0 80 255 / 0.1);
+}
+
+:root[data-accent="amber"],
+:root[data-accent="amber"] .dark-screen {
   --accent: var(--amber);
   --signal: var(--cyan);
 }
 
+:root[data-theme="light"][data-accent="amber"] {
+  --button: var(--cyan);
+  --button-text: var(--ground);
+}
+
 @theme inline {
-  --color-ground: #000;
-  --color-panel: #000;
-  --color-line: #263b42;
-  --color-ink: #dce5e6;
-  --color-muted: #84979b;
+  --color-ground: var(--ground);
+  --color-panel: var(--ground);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-signal: var(--signal);
   --font-display: var(--font-plex), ui-monospace, monospace;
@@ -34,6 +71,10 @@
     color-scheme: dark;
     scroll-padding-top: 6.5rem;
     -webkit-text-size-adjust: 100%;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
   }
 
   @media (min-width: 64rem) {
@@ -109,8 +150,8 @@
 
   .screen-crt {
     background:
-      repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.15) 2px 3px),
-      radial-gradient(ellipse at center, transparent 58%, rgb(0 0 0 / 0.42) 100%);
+      repeating-linear-gradient(to bottom, transparent 0 2px, var(--scanline) 2px 3px),
+      radial-gradient(ellipse at center, transparent 58%, var(--vignette) 100%);
   }
 
   .screen-grain {
@@ -120,16 +161,16 @@
   }
 
   .button-primary {
-    border: 1px solid var(--signal);
-    background: var(--signal);
-    color: var(--color-ground);
-    box-shadow: 0 0 1.5rem color-mix(in srgb, var(--signal) 38%, transparent);
+    border: 1px solid var(--button);
+    background: var(--button);
+    color: var(--button-text);
+    box-shadow: 0 0 1.5rem color-mix(in srgb, var(--button) 45%, transparent);
     transition: box-shadow 0.2s;
   }
 
   .button-primary:hover {
-    background: color-mix(in srgb, var(--signal) 82%, white);
-    box-shadow: 0 0 2.25rem color-mix(in srgb, var(--signal) 60%, transparent);
+    background: color-mix(in srgb, var(--button) 82%, white);
+    box-shadow: 0 0 2.25rem color-mix(in srgb, var(--button) 70%, transparent);
   }
 
   .button-primary[aria-disabled="true"] {
@@ -141,7 +182,7 @@
   }
 
   .plate-lines {
-    background: repeating-linear-gradient(to bottom, transparent 0 3px, rgb(0 0 0 / 0.13) 3px 4.4px);
+    background: repeating-linear-gradient(to bottom, transparent 0 3px, var(--scanline) 3px 4.4px);
   }
 
   /* Hidden while the room is shown first. It appears by itself if scripts are slow to start. */
@@ -186,6 +227,17 @@
 
   .title-glow {
     text-shadow: 0 0 0.9rem color-mix(in srgb, currentColor 45%, transparent);
+  }
+
+  /* Light does not glow on a pale page, it only blurs. */
+  [data-theme="light"] .title-glow {
+    text-shadow: none;
+  }
+
+  [data-theme="light"] .title-signal {
+    text-shadow:
+      -1.5px 0 rgb(230 40 60 / 0.4),
+      1.5px 0 rgb(0 130 200 / 0.4);
   }
 
   .ruler {
@@ -238,7 +290,7 @@
   }
 
   .skill-dialog[data-lit]::backdrop {
-    background: rgb(0 0 0 / 0.74);
+    background: var(--backdrop);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -253,7 +305,7 @@
   }
 
   .settings-dialog::backdrop {
-    background: rgb(0 0 0 / 0.72);
+    background: var(--backdrop);
   }
 
   @media (prefers-reduced-motion: no-preference) {

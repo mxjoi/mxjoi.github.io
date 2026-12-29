@@ -7,6 +7,7 @@ import { identity } from "@/content/profile";
 import { sections } from "@/content/sections";
 import { useActiveSection, useNow } from "@/lib/browser-state";
 import { SettingsDialog } from "./settings-dialog";
+import { ThemeButton } from "./theme-button";
 
 const ids = sections.map((section) => section.id);
 
@@ -67,7 +68,8 @@ export function SystemHeader({ current }: { current?: string }) {
             <div className="hidden lg:block">
               <SystemReadout />
             </div>
-            <div className="-mr-3">
+            <div className="-mr-3 flex">
+              <ThemeButton />
               <SettingsDialog />
             </div>
           </div>

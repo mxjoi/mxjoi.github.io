@@ -12,9 +12,14 @@ import {
 } from "@/lib/settings";
 import { playCue } from "@/lib/sound";
 
+const themes = [
+  { value: "dark", label: "Dark", swatch: "border border-muted bg-black" },
+  { value: "light", label: "Light", swatch: "border border-muted bg-white" },
+] as const;
+
 const accents = [
-  { value: "cyan", label: "Cyan", swatch: "bg-(--cyan)" },
-  { value: "amber", label: "Amber", swatch: "bg-(--amber)" },
+  { value: "cyan", label: "Blue", swatch: "bg-(--cyan)" },
+  { value: "amber", label: "Orange", swatch: "bg-(--amber)" },
 ] as const;
 
 export function SettingsDialog() {
@@ -51,7 +56,7 @@ export function SettingsDialog() {
         className="settings-dialog fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-sm border-l border-line bg-panel text-ink"
       >
         <div className="flex min-h-full flex-col">
-          <header className="flex h-14 items-center justify-between border-b border-line pr-2 pl-5">
+          <div className="flex h-14 items-center justify-between border-b border-line pr-2 pl-5">
             <h2 id="settings-title" className="font-display text-lg">
               Settings
             </h2>
@@ -63,7 +68,7 @@ export function SettingsDialog() {
             >
               <X aria-hidden className="size-5" />
             </button>
-          </header>
+          </div>
 
           <div className="divide-y divide-line border-b border-line">
             <Switch
@@ -96,28 +101,20 @@ export function SettingsDialog() {
             />
           </div>
 
-          <fieldset className="px-5 py-5">
-            <legend className="float-left mb-3 font-display text-[0.9375rem]">Accent colour</legend>
-            <div className="clear-both grid grid-cols-2 gap-3">
-              {accents.map((accent) => (
-                <label
-                  key={accent.value}
-                  className="flex min-h-12 cursor-pointer items-center gap-3 border border-line px-4 transition-colors hover:border-muted has-checked:border-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-signal"
-                >
-                  <input
-                    type="radio"
-                    name="accent"
-                    value={accent.value}
-                    checked={settings.accent === accent.value}
-                    onChange={() => change({ accent: accent.value })}
-                    className="sr-only"
-                  />
-                  <span aria-hidden className={`size-3.5 ${accent.swatch}`} />
-                  {accent.label}
-                </label>
-              ))}
-            </div>
-          </fieldset>
+          <Choice
+            legend="Theme"
+            name="theme"
+            options={themes}
+            value={settings.theme}
+            onChange={(theme) => change({ theme })}
+          />
+          <Choice
+            legend="Accent colour"
+            name="accent"
+            options={accents}
+            value={settings.accent}
+            onChange={(accent) => change({ accent })}
+          />
 
           <div className="mt-auto border-t border-line p-5">
             <button
@@ -131,5 +128,40 @@ export function SettingsDialog() {
         </div>
       </dialog>
     </>
+  );
+}
+
+type ChoiceProps<Value extends string> = {
+  legend: string;
+  name: string;
+  options: readonly { value: Value; label: string; swatch: string }[];
+  value: Value;
+  onChange: (value: Value) => void;
+};
+
+function Choice<Value extends string>({ legend, name, options, value, onChange }: ChoiceProps<Value>) {
+  return (
+    <fieldset className="px-5 pt-5 last-of-type:pb-5">
+      <legend className="float-left mb-3 font-display text-[0.9375rem]">{legend}</legend>
+      <div className="clear-both grid grid-cols-2 gap-3">
+        {options.map((option) => (
+          <label
+            key={option.value}
+            className="flex min-h-12 cursor-pointer items-center gap-3 border border-line px-4 transition-colors hover:border-muted has-checked:border-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-signal"
+          >
+            <input
+              type="radio"
+              name={name}
+              value={option.value}
+              checked={value === option.value}
+              onChange={() => onChange(option.value)}
+              className="sr-only"
+            />
+            <span aria-hidden className={`size-3.5 ${option.swatch}`} />
+            {option.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }
