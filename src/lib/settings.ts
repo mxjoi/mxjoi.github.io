@@ -8,16 +8,16 @@ export type Settings = {
   grain: boolean;
   motion: boolean;
   sound: boolean;
-  accent: "cyan" | "amber";
+  accent: "blue" | "pink";
   theme: "dark" | "light";
 };
 
 export const defaultSettings: Settings = {
-  crt: true,
-  grain: true,
+  crt: false,
+  grain: false,
   motion: true,
   sound: false,
-  accent: "cyan",
+  accent: "blue",
   theme: "dark",
 };
 
@@ -33,7 +33,7 @@ function load(): Settings {
       for (const key of ["crt", "grain", "motion", "sound"] as const) {
         if (typeof values[key] === "boolean") result[key] = values[key];
       }
-      if (values.accent === "cyan" || values.accent === "amber") result.accent = values.accent;
+      if (values.accent === "blue" || values.accent === "pink") result.accent = values.accent;
       if (values.theme === "dark" || values.theme === "light") result.theme = values.theme;
     }
     return result;

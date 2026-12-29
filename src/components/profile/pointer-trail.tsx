@@ -201,7 +201,7 @@ export function PointerTrail() {
       ref={canvasRef}
       aria-hidden
       data-trail
-      className="pointer-events-none absolute inset-0 -z-2 size-full font-data text-accent"
+      className="pointer-events-none absolute inset-0 -z-2 size-full font-code text-accent"
     />
   );
 }

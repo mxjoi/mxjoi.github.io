@@ -27,7 +27,7 @@ export function SystemHeader({ current }: { current?: string }) {
             href={`${base}#identity`}
             className="flex h-11 items-center font-display text-sm whitespace-nowrap sm:text-[0.9375rem] lg:text-sm xl:text-[0.9375rem]"
           >
-            <span className="font-medium">{identity.name}</span>
+            <span className="text-lg font-semibold tracking-tight">{identity.name}</span>
           </Anchor>
 
           <nav aria-label="Profile sections" className="mx-auto hidden h-full lg:block">
@@ -38,7 +38,7 @@ export function SystemHeader({ current }: { current?: string }) {
                   <Anchor
                     href={`${base}#${section.id}`}
                     aria-current={active === section.id ? "true" : undefined}
-                    className="relative flex h-full items-center px-1.5 font-data text-xs tracking-[0.06em] whitespace-nowrap text-muted uppercase transition-colors hover:text-ink focus-visible:-outline-offset-4 aria-[current]:text-ink xl:px-2.5 xl:tracking-[0.1em] 2xl:px-3 2xl:tracking-[0.18em]"
+                    className="relative flex h-full items-center px-1.5 font-data text-sm font-medium whitespace-nowrap text-muted transition-colors hover:text-ink focus-visible:-outline-offset-4 aria-[current]:text-ink xl:px-2.5 2xl:px-3"
                   >
                     {!current && index < ids.indexOf(active) && (
                       <span

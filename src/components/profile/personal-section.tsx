@@ -42,7 +42,7 @@ export function PersonalSection() {
 function Cell({ title, className, children }: { title: string; className: string; children: ReactNode }) {
   return (
     <article className={`p-5 sm:p-8 ${className}`}>
-      <h3 className="title-glow mb-4 font-data text-[0.9375rem] font-bold tracking-[0.2em] text-accent uppercase">
+      <h3 className="mb-3 font-data text-lg font-semibold text-accent">
         {title}
       </h3>
       {children}

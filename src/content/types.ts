@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 
-/** Marks text the owner still has to write. It renders as a dashed amber field. */
+/** Marks text the owner still has to write. It renders as dashes. */
 export type Placeholder = { placeholder: string };
 export type Editable = string | Placeholder;
 

@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Inter, JetBrains_Mono } from "next/font/google";
+import { Figtree, JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import { identity } from "@/content/profile";
 import { themeColors, themeScript } from "@/lib/theme";
 import "./globals.css";
 
-const plex = IBM_Plex_Mono({ variable: "--font-plex", subsets: ["latin"], weight: ["300", "400", "500"] });
+const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"] });
+// Only for the characters that draw the portrait and the pointer trail.
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 const title = `${identity.name}, ${identity.title}`;
 const description = identity.intro;
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       data-scroll-behavior="smooth"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${plex.variable} ${jetbrains.variable} ${inter.variable} antialiased`}
+      className={`${figtree.variable} ${jetbrains.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

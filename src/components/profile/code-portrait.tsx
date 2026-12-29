@@ -58,7 +58,7 @@ export function CodePortrait({ levels, label }: { levels: Portrait["levels"]; la
       canvas.width = Math.max(1, Math.round(bounds.width * ratio));
       canvas.height = Math.max(1, Math.round(bounds.height * ratio));
       const color =
-        getComputedStyle(canvas).getPropertyValue("--accent").trim() || "#00e5ff";
+        getComputedStyle(canvas).getPropertyValue("--accent").trim() || "#00f0ff";
       const family = getComputedStyle(canvas).fontFamily;
       const sheets = {
         accent: characterSheet(color, family, ratio),
@@ -188,7 +188,7 @@ export function CodePortrait({ levels, label }: { levels: Portrait["levels"]; la
       data-matrix
       role="img"
       aria-label={label}
-      className="absolute inset-0 size-full font-data"
+      className="absolute inset-0 size-full font-code"
     />
   );
 }

@@ -39,7 +39,7 @@ export function Hud() {
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ground/97">
-        <div className="shell grid h-12 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-6 font-data text-xs">
+        <div className="shell grid h-12 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-6 font-data text-[0.8125rem]">
           <div aria-hidden className="ticker overflow-hidden whitespace-nowrap text-muted">
             <div className="ticker-track inline-flex">
               {[0, 1].map((copy) => (
@@ -69,7 +69,7 @@ export function Hud() {
             type="button"
             onClick={toggleCard}
             aria-expanded={isOpen}
-            className="flex h-9 items-center gap-2 border border-line px-4 tracking-[0.14em] uppercase transition-[color,border-color,box-shadow] hover:border-signal hover:text-signal aria-expanded:border-accent aria-expanded:shadow-[0_0_1rem_color-mix(in_srgb,var(--accent)_35%,transparent)]"
+            className="flex h-9 items-center gap-2 border border-line px-4 font-medium transition-[color,border-color,box-shadow] hover:border-signal hover:text-signal aria-expanded:border-accent aria-expanded:shadow-[0_0_1rem_color-mix(in_srgb,var(--accent)_35%,transparent)]"
           >
             <ScanLine aria-hidden className="size-4" />
             ID scan

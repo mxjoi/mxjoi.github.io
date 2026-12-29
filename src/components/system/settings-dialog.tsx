@@ -18,8 +18,8 @@ const themes = [
 ] as const;
 
 const accents = [
-  { value: "cyan", label: "Blue", swatch: "bg-(--cyan)" },
-  { value: "amber", label: "Orange", swatch: "bg-(--amber)" },
+  { value: "blue", label: "Blue", swatch: "bg-(--blue)" },
+  { value: "pink", label: "Pink", swatch: "bg-(--pink)" },
 ] as const;
 
 export function SettingsDialog() {

@@ -92,10 +92,10 @@ function GroupLink({ group }: { group: FootprintGroup }) {
         href={`/footprint/${group.slug}/`}
         prefetch={false}
         onClick={() => playCue("tick")}
-        className="group flex min-h-16 items-center gap-3 py-4 font-data text-xl leading-snug font-bold text-accent transition-colors hover:text-ink focus-visible:-outline-offset-2"
+        className="group flex min-h-16 items-center gap-3 py-4 font-data text-xl leading-snug font-semibold text-accent transition-colors hover:text-ink focus-visible:-outline-offset-2"
       >
         <GroupMark group={group} className="size-8" />
-        <span className="title-glow">{group.title}</span>
+        <span className="tracking-tight">{group.title}</span>
         <ChevronRight
           aria-hidden
           className="ml-auto size-5 shrink-0 text-muted transition-[color,transform] group-hover:translate-x-1 group-hover:text-accent"

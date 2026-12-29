@@ -164,7 +164,7 @@ export function CapabilityCard({ item, origin, onSelect, onClosed }: Props) {
           className="relative max-h-[calc(100dvh-2rem)] overflow-x-hidden overflow-y-auto overscroll-contain p-4 sm:p-6"
         >
           <div className="flex items-center justify-between border-b border-signal/50">
-            <p className="font-data text-xs font-medium tracking-[0.28em] text-signal uppercase">
+            <p className="font-data text-sm font-medium text-signal">
               Capability file
             </p>
             <button
@@ -270,7 +270,7 @@ function CardBody({ item, from, onSelect }: BodyProps) {
           ref={title}
           id={TITLE_ID}
           tabIndex={-1}
-          className="title-signal text-[clamp(1.375rem,4.5vw,2.125rem)] leading-tight font-medium text-ink outline-none"
+          className="text-[clamp(1.5rem,4.5vw,2.25rem)] leading-tight font-semibold tracking-tight text-accent outline-none"
         >
           <Typed text={item.name} from={0.1} to={0.55} progress={progress} />
         </h3>
