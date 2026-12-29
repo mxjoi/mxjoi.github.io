@@ -21,7 +21,7 @@ export function SystemHeader({ current }: { current?: string }) {
 
   return (
     <>
-      <motion.header layoutRoot className="sticky top-0 z-30 border-b border-line bg-ground/97">
+      <motion.header layoutRoot className="sticky top-0 z-30 bg-ground shadow-[0_0_2rem_var(--bar-shadow)]">
         <div className="shell flex h-14 items-center gap-6">
           <Anchor
             href={`${base}#identity`}
@@ -74,8 +74,8 @@ export function SystemHeader({ current }: { current?: string }) {
             </div>
           </div>
         </div>
-        <div className="border-t border-line lg:hidden">
-          <div className="shell py-1.5">
+        <div className="lg:hidden">
+          <div className="shell pb-2">
             <SystemReadout />
           </div>
         </div>
@@ -84,7 +84,7 @@ export function SystemHeader({ current }: { current?: string }) {
       <motion.nav
         layoutRoot
         aria-label="Profile sections"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ground pb-[env(safe-area-inset-bottom)] lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 bg-ground shadow-[0_0_2rem_var(--bar-shadow)] pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
         <ul className="grid grid-cols-5">
           {sections.map((section) => (
@@ -101,7 +101,7 @@ export function SystemHeader({ current }: { current?: string }) {
                     layoutId={`mobile-nav-marker-${current ?? "profile"}`}
                     data-marker
                     aria-hidden
-                    className="absolute inset-x-3 -top-px h-0.5 bg-accent"
+                    className="absolute inset-x-3 top-0 h-0.5 bg-accent"
                     transition={{ duration: 0.25 }}
                   />
                 )}

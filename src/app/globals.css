@@ -21,6 +21,8 @@
   --backdrop: rgb(0 0 0 / 0.74);
   --scanline: rgb(0 0 0 / 0.15);
   --vignette: rgb(0 0 0 / 0.42);
+  /* Sets the top and bottom bars apart from the page. Black would not show on black, so it is tinted like the lines. */
+  --bar-shadow: rgb(214 164 0 / 0.17);
 }
 
 /* The light theme: near-black on white. */
@@ -34,6 +36,7 @@
   --backdrop: rgb(0 0 0 / 0.5);
   --scanline: rgb(0 0 0 / 0.03);
   --vignette: rgb(0 0 0 / 0.08);
+  --bar-shadow: rgb(0 0 0 / 0.14);
 }
 
 :root[data-accent="blue"],

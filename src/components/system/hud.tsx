@@ -30,15 +30,11 @@ export function Hud() {
   return (
     <div className="hidden lg:block">
       <div aria-hidden className="pointer-events-none fixed inset-x-3 top-17 bottom-15 z-20 text-line">
-        <span className="absolute top-0 left-0 h-24 w-3 border-t border-l border-current" />
-        <span className="absolute top-0 right-0 h-24 w-3 border-t border-r border-current" />
-        <span className="absolute bottom-0 left-0 h-24 w-3 border-b border-l border-current" />
-        <span className="absolute right-0 bottom-0 h-24 w-3 border-r border-b border-current" />
         <span className="ruler absolute inset-y-[28%] left-0 w-1.5" />
         <span className="ruler absolute inset-y-[28%] right-0 w-1.5" />
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ground/97">
+      <div className="fixed inset-x-0 bottom-0 z-30 bg-ground shadow-[0_0_2rem_var(--bar-shadow)]">
         <div className="shell grid h-12 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-6 font-data text-[0.8125rem]">
           <div aria-hidden className="ticker overflow-hidden whitespace-nowrap text-muted">
             <div className="ticker-track inline-flex">
