@@ -275,7 +275,7 @@ function CardBody({ item, from, onSelect }: BodyProps) {
       </motion.div>
 
       <div className="mt-5 grid gap-x-7 gap-y-6 sm:grid-cols-[12.5rem_minmax(0,1fr)] md:grid-cols-[12.5rem_8rem_minmax(0,1fr)]">
-        <motion.div variants={part} className="relative flex items-center overflow-hidden rounded-2xl border border-line bg-inset pt-2">
+        <motion.div variants={part} className="holo-screen relative flex items-center overflow-hidden rounded-2xl pt-2">
           <div className="w-full pt-5 max-sm:[zoom:0.7]">
             <Hologram icon={item.icon} projection={item.id} />
           </div>

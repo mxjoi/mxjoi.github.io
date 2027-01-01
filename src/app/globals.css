@@ -296,13 +296,21 @@
     }
   }
 
-  /* The projector is always electric cyan, whatever the accent. */
-  .hologram {
-    --accent: #00e5ff;
+  /* The dark screen the hologram was first drawn on, with its own colours in both themes. */
+  .holo-screen {
+    --accent: #78dce8;
+    --signal: #dda45b;
+    --color-line: #263b42;
+    border: 1px solid var(--color-line);
+    background: #101b20;
   }
 
-  .holo-light {
-    filter: drop-shadow(0 0 3px var(--accent));
+  .holo-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.15) 2px 3px);
   }
 
   .holo-cube {
@@ -313,14 +321,14 @@
   .holo-face {
     position: absolute;
     inset: 0;
-    border: 1px solid var(--accent);
-    outline: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    border: 3px solid color-mix(in srgb, var(--accent) 75%, transparent);
+    outline: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
     outline-offset: -11px;
-    background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--accent) 22%, transparent) 0 1px, transparent 1px 4px);
+    background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--accent) 12%, transparent) 0 1px, transparent 1px 4px);
   }
 
   .holo-cone {
-    background: linear-gradient(to top, color-mix(in srgb, var(--accent) 70%, transparent), color-mix(in srgb, var(--accent) 8%, transparent));
+    background: linear-gradient(to top, color-mix(in srgb, var(--accent) 50%, transparent), color-mix(in srgb, var(--accent) 5%, transparent));
     clip-path: polygon(0 0, 100% 0, 57% 100%, 43% 100%);
   }
 
