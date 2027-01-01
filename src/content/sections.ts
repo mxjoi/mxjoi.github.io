@@ -1,8 +1,9 @@
 import { Contact, Footprints, Radar, ScanFace, UserRound, type LucideIcon } from "lucide-react";
 
-export type Section = { id: string; label: string; short: string; icon: LucideIcon };
+export type SectionId = "identity" | "personal" | "capabilities" | "footprint" | "contact";
+export type Section = { id: SectionId; label: string; short: string; icon: LucideIcon };
 
-/** Drives the header navigation, the mobile navigation and scroll tracking. */
+/** Drives the sidebar, the mobile navigation, the section titles and scroll tracking. In page order. */
 export const sections: Section[] = [
   { id: "identity", label: "Identity", short: "Identity", icon: ScanFace },
   { id: "personal", label: "Personal", short: "Personal", icon: UserRound },
@@ -10,3 +11,5 @@ export const sections: Section[] = [
   { id: "footprint", label: "Footprint", short: "Footprint", icon: Footprints },
   { id: "contact", label: "Contact", short: "Contact", icon: Contact },
 ];
+
+export const sectionOf = (id: SectionId) => sections.find((section) => section.id === id) as Section;

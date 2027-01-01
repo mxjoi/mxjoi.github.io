@@ -20,14 +20,14 @@ export const metadata: Metadata = {
   openGraph: { type: "profile", url: "/", title, description },
 };
 
-export const viewport: Viewport = { themeColor: themeColors.dark, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: themeColors.light, viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
       className={`${roboto.variable} ${jetbrains.variable} antialiased`}
     >

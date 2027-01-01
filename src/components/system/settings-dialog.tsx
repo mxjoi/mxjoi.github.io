@@ -1,7 +1,7 @@
 "use client";
 
 import { Settings as SettingsIcon, X } from "lucide-react";
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import { Switch } from "@/components/ui/switch";
 import {
   defaultSettings,
@@ -13,16 +13,18 @@ import {
 import { playCue } from "@/lib/sound";
 
 const themes = [
-  { value: "dark", label: "Dark", swatch: "border border-muted bg-black" },
-  { value: "light", label: "Light", swatch: "border border-muted bg-white" },
+  { value: "dark", label: "Dark", swatch: "border border-muted bg-[#1b1a18]" },
+  { value: "light", label: "Light", swatch: "border border-muted bg-[#f5f5f3]" },
 ] as const;
 
 const accents = [
-  { value: "mono", label: "None", swatch: "bg-(--mono)" },
+  { value: "gold", label: "Gold", swatch: "bg-(--gold)" },
   { value: "blue", label: "Blue", swatch: "bg-(--blue)" },
 ] as const;
 
-export function SettingsDialog() {
+/** The settings drawer and its button. `labelled` gives a full sidebar line instead of only the icon. */
+export function SettingsDialog({ labelled }: { labelled?: boolean }) {
+  const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const settings = useSettings();
   const systemReduced = useSystemReducedMotion();
@@ -36,35 +38,40 @@ export function SettingsDialog() {
     <>
       <button
         type="button"
-        aria-label="Open settings"
+        aria-label={labelled ? undefined : "Open settings"}
         aria-haspopup="dialog"
         onClick={() => {
           dialog.current?.showModal();
           playCue("tick");
         }}
-        className="grid size-11 place-items-center text-muted transition-colors hover:text-accent focus-visible:-outline-offset-4"
+        className={
+          labelled
+            ? "side-item"
+            : "grid size-11 place-items-center rounded-lg text-muted transition-colors hover:text-ink focus-visible:-outline-offset-4"
+        }
       >
         <SettingsIcon aria-hidden className="size-5" strokeWidth={1.6} />
+        {labelled && "Settings"}
       </button>
 
       <dialog
         ref={dialog}
-        aria-labelledby="settings-title"
+        aria-labelledby={`${id}-title`}
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
-        className="settings-dialog fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-sm border-l border-line bg-panel text-ink"
+        className="settings-dialog fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-sm bg-panel text-ink sm:inset-y-2 sm:right-2 sm:h-[calc(100dvh-1rem)] sm:rounded-3xl"
       >
         <div className="flex min-h-full flex-col">
           <div className="flex h-14 items-center justify-between border-b border-line pr-2 pl-5">
-            <h2 id="settings-title" className="font-display text-lg">
+            <h2 id={`${id}-title`} className="text-lg font-semibold">
               Settings
             </h2>
             <button
               type="button"
               aria-label="Close settings"
               onClick={() => dialog.current?.close()}
-              className="grid size-11 place-items-center text-muted transition-colors hover:text-accent focus-visible:-outline-offset-4"
+              className="grid size-11 place-items-center rounded-full text-muted transition-colors hover:bg-ink/7 hover:text-ink focus-visible:-outline-offset-4"
             >
               <X aria-hidden className="size-5" />
             </button>
@@ -103,14 +110,14 @@ export function SettingsDialog() {
 
           <Choice
             legend="Theme"
-            name="theme"
+            name={`${id}-theme`}
             options={themes}
             value={settings.theme}
             onChange={(theme) => change({ theme })}
           />
           <Choice
             legend="Accent colour"
-            name="accent"
+            name={`${id}-accent`}
             options={accents}
             value={settings.accent}
             onChange={(accent) => change({ accent })}
@@ -120,7 +127,7 @@ export function SettingsDialog() {
             <button
               type="button"
               onClick={() => change(defaultSettings)}
-              className="min-h-11 w-full border border-line font-display text-sm transition-colors hover:border-accent hover:text-accent"
+              className="tile min-h-11 w-full rounded-full text-sm font-medium"
             >
               Restore defaults
             </button>
@@ -147,7 +154,7 @@ function Choice<Value extends string>({ legend, name, options, value, onChange }
         {options.map((option) => (
           <label
             key={option.value}
-            className="flex min-h-12 cursor-pointer items-center gap-3 border border-line px-4 transition-colors hover:border-muted has-checked:border-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-signal"
+            className="tile flex min-h-12 cursor-pointer items-center gap-3 px-4 transition-colors hover:border-muted has-checked:border-accent has-checked:bg-inset has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-signal"
           >
             <input
               type="radio"
@@ -157,7 +164,7 @@ function Choice<Value extends string>({ legend, name, options, value, onChange }
               onChange={() => onChange(option.value)}
               className="sr-only"
             />
-            <span aria-hidden className={`size-3.5 ${option.swatch}`} />
+            <span aria-hidden className={`size-4 rounded-full ${option.swatch}`} />
             {option.label}
           </label>
         ))}

@@ -23,7 +23,7 @@ export function RoomFigure() {
       initial={false}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
-      className="pointer-events-none absolute inset-x-0 top-4 mix-blend-screen light:mix-blend-normal bottom-56 -z-1 lg:top-10 lg:bottom-12 lg:left-[12%]"
+      className="pointer-events-none absolute inset-x-0 top-4 mix-blend-screen light:mix-blend-normal bottom-56 -z-1 lg:top-8 lg:bottom-0 lg:left-[18%]"
     >
       <motion.div
         data-lean
@@ -61,61 +61,28 @@ export function RoomView() {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="absolute inset-x-0 bottom-8 lg:bottom-24"
+      className="absolute inset-x-5 bottom-6 sm:inset-x-7 sm:bottom-7"
     >
-      <div className="shell">
+      <div>
         <h1
           id="identity-name"
-          className="font-data text-[clamp(3.25rem,8vw,6.5rem)] leading-none font-semibold text-accent"
+          className="font-data text-[clamp(3.25rem,7vw,5.5rem)] leading-none font-bold tracking-tight"
         >
           <LiveText text={identity.name} />
         </h1>
-        <p className="mt-3 font-data text-lg font-medium text-signal sm:text-xl">
+        <p className="mt-3 font-data text-lg font-medium text-muted sm:text-xl">
           <LiveText text={identity.title} />
         </p>
         <button
           ref={openButton}
           type="button"
           onClick={open}
-          className="button-primary mt-6 inline-flex min-h-12 items-center gap-3 px-6 font-display font-medium"
+          className="button-primary mt-6 inline-flex min-h-12 items-center gap-3 px-6 font-medium"
         >
           <ScanLine aria-hidden className="size-5" />
           Open ID card
         </button>
       </div>
     </motion.div>
-  );
-}
-
-/** A line of light from the "ID scan" button in the bottom bar up to the card. */
-export function ScanConnector() {
-  const draw = { duration: 0.4, ease: "easeOut" } as const;
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 bottom-12 hidden xl:block">
-      <div className="shell relative h-full text-accent">
-        <div className="card-gap absolute top-1/2 bottom-0">
-          <motion.span
-            initial={{ scaleY: 0 }}
-            animate={{ scaleY: 1 }}
-            exit={{ opacity: 0 }}
-            transition={draw}
-            className="absolute inset-y-0 right-0 w-px origin-bottom bg-line"
-          />
-          <motion.span
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ ...draw, delay: 0.38 }}
-            className="absolute inset-x-0 top-0 h-px origin-right bg-line"
-          />
-          <motion.span
-            initial={{ top: "100%", opacity: 1 }}
-            animate={{ top: "0%", opacity: 0 }}
-            transition={{ top: draw, opacity: { delay: 0.45, duration: 0.3 } }}
-            className="absolute -right-1 size-2 rounded-full bg-white shadow-[0_0_1rem_0.35rem_currentColor]"
-          />
-        </div>
-      </div>
-    </div>
   );
 }

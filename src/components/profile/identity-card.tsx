@@ -2,12 +2,10 @@
 
 import { X } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { Corners } from "@/components/ui/corners";
 import { identity } from "@/content/profile";
 import { PortraitPlate } from "./portrait-plate";
 import { useScan } from "./scan-provider";
 import { Typed } from "./typed";
-import { Verification } from "./verification";
 
 /** The identity record. It opens with a scan and can be closed to show the room. */
 export function IdentityCard() {
@@ -25,71 +23,52 @@ export function IdentityCard() {
     <div
       data-turn={run % 2 ? "odd" : "even"}
       data-card
-      className={`relative ${phase === "arriving" ? "card-waiting" : run > 0 ? "card-open" : ""}`}
+      className={`relative flex w-full flex-col bg-panel p-5 sm:p-7 ${phase === "arriving" ? "card-waiting" : run > 0 ? "card-open" : ""}`}
     >
-      <div className="relative border border-line bg-ground/85 p-4 text-accent sm:p-5 lg:px-6 lg:py-5">
-        <Corners />
-
-        <div className="relative text-ink">
-          <div className="flex items-center justify-between border-b border-line">
-            <p className="font-data text-sm font-medium text-signal">
-              Personnel file
-            </p>
-            <button
-              ref={closeButton}
-              type="button"
-              aria-label="Close ID card"
-              onClick={close}
-              className="-mr-3 grid size-11 place-items-center text-signal transition-colors hover:text-ink focus-visible:-outline-offset-4"
-            >
-              <X aria-hidden className="size-5" />
-            </button>
-          </div>
-          <div className="mt-2 flex flex-wrap items-baseline gap-x-4">
-            <h1
-              id="identity-name"
-              className="font-data text-[clamp(2.5rem,4vw,3.5rem)] leading-tight font-semibold text-accent"
-            >
-              <Typed text={identity.name} from={0.05} to={0.2} live />
-            </h1>
-          </div>
-
-          <div className="mt-3">
-            <Labelled label="Portrait">
-              <div className="relative h-[clamp(9.5rem,24svh,16rem)] sm:h-72 lg:h-[clamp(12rem,23svh,17rem)]">
-                <PortraitPlate />
-              </div>
-            </Labelled>
-          </div>
-
-          <div className="mt-4 grid items-end gap-x-8 gap-y-4 sm:mt-5 sm:gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,16.5rem)]">
-            <div>
-              <p className="font-data text-base leading-snug font-semibold text-signal sm:text-lg">
-                <Typed text={identity.title} from={0.24} to={0.44} live />
-              </p>
-              <p className="mt-2 max-w-[68ch] text-[0.9375rem] leading-relaxed lg:text-sm">
-                <Typed text={identity.intro} from={0.4} to={0.82} />
-              </p>
-            </div>
-            {/* First on phones, where the text below it is longer than the screen. */}
-            <div className="max-sm:order-first">
-              <Verification />
-            </div>
-          </div>
-        </div>
+      <div className="flex items-start justify-between gap-4">
+        <h1
+          id="identity-name"
+          className="font-data text-[clamp(2.25rem,3.4vw,3rem)] leading-none font-bold tracking-tight"
+        >
+          <Typed text={identity.name} from={0.05} to={0.2} live />
+        </h1>
+        <button
+          ref={closeButton}
+          type="button"
+          aria-label="Close ID card"
+          onClick={close}
+          className="-mt-1.5 -mr-2 grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-ink/7 hover:text-ink"
+        >
+          <X aria-hidden className="size-5" />
+        </button>
       </div>
+
+      <dl className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-3">
+        {identity.facts.map(({ icon: Icon, label, value }) => (
+          <div key={label} className="max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-4">
+            <dt className="flex shrink-0 items-center gap-2 text-[0.9375rem] text-muted">
+              <Icon aria-hidden className="size-4 text-ink" strokeWidth={1.9} />
+              {label}
+            </dt>
+            <dd className="font-medium max-sm:text-right sm:mt-1 sm:text-lg sm:leading-snug">{value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="relative mt-5 min-h-[clamp(12rem,30svh,18rem)] grow">
+        <PortraitPlate />
+      </div>
+
+      <p className="mt-5 font-data text-lg leading-snug font-semibold">
+        <Typed text={identity.title} from={0.24} to={0.44} live />
+      </p>
+      <p className="mt-1.5 max-w-[88ch] text-[0.9375rem] leading-relaxed text-muted">
+        <Typed text={identity.intro} from={0.4} to={0.82} />
+      </p>
+
       {phase === "open" && run > 0 && (
         <div key={run} aria-hidden data-glitch className="glitch-bands absolute inset-0" />
       )}
-    </div>
-  );
-}
-
-function Labelled({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <p className="mb-2 text-[0.8125rem] leading-5 text-muted max-sm:sr-only">{label}</p>
-      {children}
     </div>
   );
 }

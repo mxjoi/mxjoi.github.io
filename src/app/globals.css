@@ -2,56 +2,84 @@
 
 @custom-variant light (&:where([data-theme="light"] *));
 
-/* The dark theme: off-white on black. Lines are deep yellow. The accent is white too, unless the visitor chooses blue. Screens such as the portrait keep it in both themes. */
+/* The dark theme: the light one's warm greys, turned down. Screens such as the portrait use it in both themes. */
 :root,
 .dark-screen {
-  --ground: #000;
-  --line: #d6a400;
-  --ink: #dedede;
-  --muted: #a0a0a0;
-  --blue: #466eea;
+  /* From back to front: the frame and sidebar, the page, the cards, and boxes set into a card. */
+  --ground: #121110;
+  --surface: #1b1a18;
+  --panel: #252422;
+  --inset: #2d2c29;
+  --line: #3d3b37;
+  --ink: #f2f0ec;
+  --muted: #aaa59d;
+  --gold: #d6a91c;
+  --gold-text: #e3bd45;
+  --sky: #4d7485;
+  --blue: #7f9cf5;
   --mono: #ececec;
-  --accent: var(--mono);
-  --signal: color-mix(in srgb, var(--accent) 60%, var(--muted));
-  --button: var(--accent);
+  --accent: var(--gold);
+  --signal: var(--gold-text);
+  --button: var(--ink);
   --button-text: var(--ground);
 }
 
-:root {
-  --backdrop: rgb(0 0 0 / 0.74);
-  --scanline: rgb(0 0 0 / 0.15);
-  --vignette: rgb(0 0 0 / 0.42);
-  /* Sets the top and bottom bars apart from the page. Black would not show on black, so it is tinted like the lines. */
-  --bar-shadow: rgb(214 164 0 / 0.17);
+/* The portrait is drawn in off-white, so it reads as a screen. */
+.dark-screen {
+  --accent: var(--mono);
 }
 
-/* The light theme: near-black on white. */
+:root {
+  --backdrop: rgb(0 0 0 / 0.66);
+  /* The ground as it looks behind the backdrop. */
+  --dimmed: #060605;
+  --scanline: rgb(0 0 0 / 0.15);
+  --vignette: rgb(0 0 0 / 0.42);
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 1rem 2.5rem -0.75rem rgb(0 0 0 / 0.5);
+  --tile-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+/* The light theme: white cards on warm grey. */
 :root[data-theme="light"] {
-  --ground: #ffffff;
-  --line: #c79500;
-  --ink: #242424;
-  --muted: #5e5e5e;
+  --ground: #e6e5e3;
+  --surface: #f5f5f3;
+  --panel: #ffffff;
+  --inset: #fafaf8;
+  --line: #e1e1df;
+  --ink: #1a1917;
+  --muted: #565553;
+  --gold: #b68c0d;
+  --gold-text: #7a5a00;
+  --sky: #c6dae2;
   --blue: #0a2a88;
-  --mono: #111111;
-  --backdrop: rgb(0 0 0 / 0.5);
+  --button-text: #ffffff;
+  --backdrop: rgb(26 25 23 / 0.4);
+  --dimmed: #949391;
   --scanline: rgb(0 0 0 / 0.03);
   --vignette: rgb(0 0 0 / 0.08);
-  --bar-shadow: rgb(0 0 0 / 0.14);
+  --card-shadow: 0 1px 2px rgb(26 25 23 / 0.05), 0 1rem 2.5rem -0.75rem rgb(26 25 23 / 0.16);
+  --tile-shadow: 0 1px 2px rgb(26 25 23 / 0.16);
 }
 
 :root[data-accent="blue"],
 :root[data-accent="blue"] .dark-screen {
   --accent: var(--blue);
+  --signal: var(--blue);
 }
 
 @theme inline {
   --color-ground: var(--ground);
-  --color-panel: var(--ground);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-inset: var(--inset);
   --color-line: var(--line);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-signal: var(--signal);
+  --color-sky: var(--sky);
+  --shadow-card: var(--card-shadow);
+  --shadow-tile: var(--tile-shadow);
   --font-display: var(--font-roboto), system-ui, sans-serif;
   --font-data: var(--font-roboto), system-ui, sans-serif;
   --font-body: var(--font-roboto), system-ui, sans-serif;
@@ -75,7 +103,7 @@
 
   @media (min-width: 64rem) {
     html {
-      scroll-padding-top: 4.5rem;
+      scroll-padding-top: 0.5rem;
     }
   }
 
@@ -108,40 +136,79 @@
 @layer components {
   .shell {
     width: 100%;
-    max-width: 90rem;
+    max-width: 112rem;
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    padding-inline: clamp(1rem, 2.2vw, 2rem);
   }
 
-  .card-width {
-    --card: 48rem;
-    max-width: var(--card);
-  }
-
-  /* The space between the card's right edge and the middle of the "ID scan" button. */
-  .card-gap {
-    --card: 48rem;
-    right: calc(clamp(1.25rem, 4vw, 3.5rem) + 3.75rem);
-    left: calc(50% + var(--card) / 2);
-  }
-
-  @media (min-width: 96rem) {
-    .card-width,
-    .card-gap {
-      --card: 52rem;
-    }
-  }
-
-  /* Cells share one-pixel rules, like a printed record sheet. */
-  .sheet {
-    display: grid;
-    gap: 1px;
-    background: var(--color-line);
-    border: 1px solid var(--color-line);
-  }
-
-  .sheet > * {
+  .card {
+    border-radius: 1.5rem;
     background: var(--color-panel);
+    box-shadow: var(--card-shadow);
+  }
+
+  /* A smaller box on a card, usually something to press. */
+  .tile {
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: var(--color-panel);
+    box-shadow: var(--tile-shadow);
+  }
+
+  :is(a, button).tile {
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  :is(a, button).tile:hover {
+    border-color: color-mix(in srgb, var(--color-muted) 45%, var(--color-line));
+    background: var(--color-inset);
+  }
+
+  /* Something still to come. */
+  .card-empty,
+  .tile-empty {
+    border: 1px dashed color-mix(in srgb, var(--color-muted) 40%, var(--color-line));
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .card-empty {
+    border-width: 2px;
+    border-radius: 1.5rem;
+  }
+
+  /* One line of the sidebar. */
+  .side-item {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    width: 100%;
+    min-height: 2.25rem;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.5rem;
+    padding-inline: 0.625rem;
+    font-size: 0.9375rem;
+    text-align: left;
+    transition: background-color 0.2s;
+  }
+
+  .side-item:hover {
+    background: color-mix(in srgb, var(--color-ink) 5%, transparent);
+  }
+
+  .side-item[aria-current] {
+    font-weight: 500;
+  }
+
+  .side-item:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* The page scrolls behind this frame, which rounds its corners and covers what is outside them. */
+  .page-frame {
+    border-radius: 1.25rem;
+    box-shadow: 0 0 0 1px var(--color-line), 0 0 0 4rem var(--color-ground);
   }
 
   .screen-crt {
@@ -157,24 +224,20 @@
   }
 
   .button-primary {
-    border: 1px solid var(--button);
+    border-radius: 999px;
     background: var(--button);
     color: var(--button-text);
-    box-shadow: 0 0 1.5rem color-mix(in srgb, var(--button) 18%, transparent);
-    transition: box-shadow 0.2s;
+    transition: background-color 0.2s;
   }
 
   .button-primary:hover {
-    background: color-mix(in srgb, var(--button) 82%, white);
-    box-shadow: 0 0 2.25rem color-mix(in srgb, var(--button) 35%, transparent);
+    background: color-mix(in srgb, var(--button) 84%, var(--color-muted));
   }
 
   .button-primary[aria-disabled="true"] {
     cursor: default;
-    border-color: var(--color-line);
-    background: transparent;
+    background: var(--color-line);
     color: var(--color-muted);
-    box-shadow: none;
   }
 
   .plate-lines {
@@ -211,10 +274,6 @@
       linear-gradient(transparent 12%, rgb(225 225 225 / 0.5) 12% 13.5%, transparent 13.5% 16%, rgb(200 200 200 / 0.4) 16% 19%, rgb(160 160 160 / 0.28) 19% 22%, transparent 22% 47%, rgb(225 225 225 / 0.4) 47% 47.6%, transparent 47.6% 78%, rgb(200 200 200 / 0.3) 78% 80%, transparent 80%),
       linear-gradient(90deg, transparent 21%, rgb(255 255 255 / 0.4) 21% 21.4%, rgb(190 190 190 / 0.3) 21.4% 21.8%, rgb(140 140 140 / 0.45) 21.8% 22.4%, transparent 22.4%),
       repeating-linear-gradient(90deg, rgb(225 225 225 / 0.09) 0 1px, transparent 1px 5px);
-  }
-
-  .ruler {
-    background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 8px);
   }
 
   .ticker {
@@ -275,6 +334,11 @@
   /* The page behind an open skill card stays where it is. */
   html:has(.skill-dialog[open]) {
     overflow: hidden;
+  }
+
+  /* The backdrop does not reach the space kept for the scrollbar, so that is dimmed to match. */
+  html:has(.skill-dialog[data-lit]) {
+    background: var(--dimmed);
   }
 
   .settings-dialog::backdrop {

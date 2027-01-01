@@ -25,25 +25,25 @@ export function ContactSection() {
       title="Contact"
       description="For research, collaboration or a question about my work."
     >
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-16">
-        <ul className="border-t border-line">
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_21rem]">
+        <ul className="card divide-y divide-line px-2 py-2 sm:px-3">
           {rows.map((row) => (
-            <li key={row.label} className="border-b border-line">
+            <li key={row.label} className="py-1">
               {row.href ? (
                 <a
                   href={row.href}
                   {...(row.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
-                  className="group grid min-h-16 grid-cols-[4.75rem_minmax(0,1fr)_auto] items-center gap-2.5 py-3 text-[0.9375rem] transition-colors hover:bg-ink/10 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:gap-4 sm:px-4 sm:text-base"
+                  className="group grid min-h-14 grid-cols-[4.25rem_minmax(0,1fr)_auto] items-center gap-2.5 rounded-xl px-3 py-2 text-[0.9375rem] transition-colors hover:bg-ink/5 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:gap-4 sm:text-base"
                 >
                   <span className="text-muted">{row.label}</span>
-                  <span className="font-data text-[0.8125rem] break-words transition-colors sm:text-[0.9375rem] group-hover:text-accent">
+                  <span className="min-w-0 text-sm font-medium break-words sm:text-base">
                     <EditableText value={row.value} />
                   </span>
-                  <ArrowUpRight aria-hidden className="size-5 text-muted group-hover:text-accent" />
+                  <ArrowUpRight aria-hidden className="size-5 text-muted transition-colors group-hover:text-accent" />
                   {row.href.startsWith("http") && <span className="sr-only">(opens in a new tab)</span>}
                 </a>
               ) : (
-                <div className="grid min-h-16 grid-cols-[4.75rem_minmax(0,1fr)] items-center gap-2.5 py-3 text-[0.9375rem] sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4 sm:px-4 sm:text-base">
+                <div className="grid min-h-14 grid-cols-[4.25rem_minmax(0,1fr)] items-center gap-2.5 px-3 py-2 text-[0.9375rem] sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4 sm:text-base">
                   <span className="text-muted">{row.label}</span>
                   <span>
                     <EditableText value={row.value} />
@@ -85,11 +85,11 @@ function ContactActions() {
   const ActionIcon = external ? ArrowUpRight : Mail;
 
   return (
-    <div className="flex flex-col gap-3 self-start">
+    <div className="card flex flex-col gap-2.5 p-5">
       <a
         href={action.href}
         {...(external && { target: "_blank", rel: "noreferrer" })}
-        className="button-primary flex min-h-14 items-center justify-between gap-4 px-5 font-display font-medium"
+        className="button-primary flex min-h-12 items-center justify-center gap-2.5 px-5 font-medium"
       >
         {action.label}
         {external && <span className="sr-only">(opens in a new tab)</span>}
@@ -98,7 +98,7 @@ function ContactActions() {
       <button
         type="button"
         onClick={copy}
-        className="flex min-h-14 items-center justify-between gap-4 border border-line px-5 font-display transition-colors hover:border-accent hover:text-accent"
+        className="tile flex min-h-12 items-center justify-center gap-2.5 rounded-full px-5 font-medium"
       >
         {copyState === "copied" ? "Profile link copied" : "Copy profile link"}
         {copyState === "copied" ? (
@@ -107,7 +107,7 @@ function ContactActions() {
           <Copy aria-hidden className="size-5" />
         )}
       </button>
-      <p role="status" className="min-h-6 text-sm text-muted">
+      <p role="status" className="text-sm text-muted empty:hidden">
         {copyState === "copied" && <span className="sr-only">Profile link copied</span>}
         {copyState === "failed" && `Your browser blocked copying. The link is ${PAGE_URL}`}
       </p>

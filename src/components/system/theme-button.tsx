@@ -18,7 +18,7 @@ export function ThemeButton() {
         updateSettings({ theme: next });
         playCue("tick");
       }}
-      className="grid size-11 place-items-center text-muted transition-colors hover:text-accent focus-visible:-outline-offset-4"
+      className="grid size-11 place-items-center rounded-lg text-muted transition-colors hover:text-ink focus-visible:-outline-offset-4"
     >
       <Icon aria-hidden className="size-5" strokeWidth={1.6} />
     </button>

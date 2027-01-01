@@ -1,6 +1,6 @@
 import { Bug, FolderGit2, type LucideIcon } from "lucide-react";
 import { footprint, writeUps } from "./profile";
-import type { FootprintEntry, FootprintKind } from "./types";
+import { isPlaceholder, type FootprintEntry, type FootprintKind } from "./types";
 
 export type FootprintRow = Omit<FootprintEntry, "id" | "kind">;
 
@@ -39,3 +39,7 @@ export const footprintGroups: FootprintGroup[] = [
     entries,
   })),
 ];
+
+/** How many entries are finished. Entries that are still blank are not counted. */
+export const countEntries = (groups: FootprintGroup[]) =>
+  groups.flatMap(({ entries }) => entries.filter(({ title }) => !isPlaceholder(title))).length;

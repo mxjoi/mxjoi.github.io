@@ -29,11 +29,11 @@ export function Tracker({ targets, className }: Props) {
 
   return (
     <motion.div aria-hidden data-tracker style={{ left, top, width, height }} className={`absolute ${className}`}>
-      <Corners size="size-5" weight="border-2" />
+      <Corners />
       <span className="absolute top-1/2 left-1/2 h-px w-3 -translate-1/2 bg-current" />
       <span className="absolute top-1/2 left-1/2 h-3 w-px -translate-1/2 bg-current" />
       <span
-        className={`absolute bottom-full left-0 mb-1.5 px-2 py-0.5 font-data text-xs font-medium whitespace-nowrap ${
+        className={`absolute bottom-full left-0 mb-1.5 rounded-full px-2.5 py-0.5 font-data text-xs font-medium whitespace-nowrap ${
           complete ? "bg-accent text-ground" : "bg-signal text-ground"
         }`}
       >

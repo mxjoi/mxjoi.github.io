@@ -4,7 +4,19 @@
  * Anything wrapped in todo("...") shows as a line of dashes on the page. The note is only for you.
  * Replace the whole todo(...) call with a plain string to publish it.
  */
-import { Bot, Braces, Cog, Crosshair, Globe, Microscope, Network, Workflow } from "lucide-react";
+import {
+  Bot,
+  Braces,
+  Briefcase,
+  Cog,
+  Crosshair,
+  GitBranch,
+  Globe,
+  Microscope,
+  Network,
+  UserRound,
+  Workflow,
+} from "lucide-react";
 import {
   todo,
   type Capability,
@@ -22,11 +34,11 @@ export const identity = {
   /** Shown on the ID card, and as the description for search engines and shared links. */
   intro:
     "I study how systems break so they can be built to hold. My work focuses on penetration testing, network security, and Linux, strengthened through hands-on security research, practical labs, and Capture The Flag (CTF) challenges. I believe in learning by breaking, understanding by investigating, and building more secure systems through knowledge and practice.",
-  /** Shown over the portrait. Three short facts fit best. */
+  /** Shown above the portrait. Three short facts fit best. */
   facts: [
-    { label: "GitHub", value: "mxjoi" },
-    { label: "Username", value: "Hkahkrang Aumar Hkum" },
-    { label: "Worked at", value: "Creatigon.com" },
+    { icon: GitBranch, label: "GitHub", value: "mxjoi" },
+    { icon: UserRound, label: "Username", value: "Hkahkrang Aumar Hkum" },
+    { icon: Briefcase, label: "Worked at", value: "Creatigon.com" },
   ],
   /**
    * The portrait is drawn in letters and symbols from brightness levels. No photograph

@@ -10,7 +10,7 @@ import { personal } from "@/content/profile";
 const listLength = personal.interests.reduce((total, interest) => total + interest.length + 8, 0);
 const tickerItems = Array.from({ length: Math.ceil(250 / listLength) }, () => personal.interests).flat();
 
-/** Desktop frame around the page: edge marks, a ticker and reading progress. */
+/** The bar along the bottom on desktop: a ticker, reading progress and a button for the ID card. */
 export function Hud() {
   const { phase, open, close, replay } = useScan();
   const isOpen = phase !== "closed";
@@ -28,14 +28,7 @@ export function Hud() {
   useMotionValueEvent(scrollYProgress, "change", (value) => setPercent(Math.round(value * 100)));
 
   return (
-    <div className="hidden lg:block">
-      <div aria-hidden className="pointer-events-none fixed inset-x-3 top-17 bottom-15 z-20 text-line">
-        <span className="ruler absolute inset-y-[28%] left-0 w-1.5" />
-        <span className="ruler absolute inset-y-[28%] right-0 w-1.5" />
-      </div>
-
-      <div className="fixed inset-x-0 bottom-0 z-30 bg-ground shadow-[0_0_2rem_var(--bar-shadow)]">
-        <div className="shell grid h-12 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-6 font-data text-[0.8125rem]">
+    <div className="fixed right-2 bottom-0 left-68 z-30 hidden h-12 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-5 bg-ground pl-4 font-data text-[0.8125rem] lg:grid">
           <div aria-hidden className="ticker overflow-hidden whitespace-nowrap text-muted">
             <div className="ticker-track inline-flex">
               {[0, 1].map((copy) => (
@@ -51,27 +44,27 @@ export function Hud() {
             </div>
           </div>
 
-          <div aria-hidden className="w-52 border-x border-line px-5">
+          <div aria-hidden className="w-44">
             <p className="flex justify-between text-muted">
               Record viewed <span className="text-ink tabular-nums">{percent}%</span>
             </p>
-            <motion.span
-              style={{ scaleX: scrollYProgress }}
-              className="mt-1 block h-0.5 origin-left bg-accent"
-            />
+            <span className="mt-1 block h-1 overflow-hidden rounded-full bg-ink/10">
+              <motion.span
+                style={{ scaleX: scrollYProgress }}
+                className="block h-full origin-left rounded-full bg-accent"
+              />
+            </span>
           </div>
 
           <button
             type="button"
             onClick={toggleCard}
             aria-expanded={isOpen}
-            className="flex h-9 items-center gap-2 border border-line px-4 font-medium transition-[color,border-color,box-shadow] hover:border-signal hover:text-signal aria-expanded:border-accent aria-expanded:shadow-[0_0_1rem_color-mix(in_srgb,var(--accent)_35%,transparent)]"
+            className="flex h-9 items-center gap-2 rounded-lg px-3 text-[0.9375rem] font-medium transition-colors hover:bg-ink/7 aria-expanded:bg-ink/9"
           >
-            <ScanLine aria-hidden className="size-4" />
+            <ScanLine aria-hidden className="size-4.5 text-accent" />
             ID scan
           </button>
-        </div>
-      </div>
     </div>
   );
 }

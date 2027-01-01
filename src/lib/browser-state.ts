@@ -29,12 +29,18 @@ export function useActiveSection(ids: string[]): string {
       frame = 0;
       const atEnd =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      const line = window.innerHeight * 0.38;
+      const line = window.innerHeight * 0.25;
+      // The last sections share one screen, so a link to one of them can reach the end of the page.
+      const linked = document.getElementById(window.location.hash.slice(1));
+      const linkedTop = linked?.getBoundingClientRect().top ?? -1;
+      const showsLinked =
+        linked && list.includes(linked.id) && linkedTop > -4 && linkedTop < window.innerHeight / 2;
       const passed = list.filter((id) => {
         const element = document.getElementById(id);
         return element && element.getBoundingClientRect().top <= line;
       });
-      setActive(atEnd ? list[list.length - 1] : (passed.at(-1) ?? list[0]));
+      if (atEnd) setActive(showsLinked ? linked.id : list[list.length - 1]);
+      else setActive(passed.at(-1) ?? list[0]);
     };
     const schedule = () => {
       frame ||= requestAnimationFrame(measure);
@@ -42,10 +48,12 @@ export function useActiveSection(ids: string[]): string {
     schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", schedule);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      window.removeEventListener("hashchange", schedule);
     };
   }, [key]);
 

@@ -42,18 +42,18 @@ export default async function FootprintPage({ params }: Props) {
   const group = await findGroup(params);
 
   return (
-    <PageShell current="footprint">
-      <main id="main" tabIndex={-1} className="shell min-h-[78svh] pt-8 pb-20 outline-none lg:pt-14">
+    <PageShell group={group.slug}>
+      <main id="main" tabIndex={-1} className="shell pt-4 pb-10 outline-none">
         <Link
           href="/#footprint"
-          className="group inline-flex min-h-11 items-center gap-2.5 font-display text-[0.9375rem] text-muted transition-colors hover:text-ink"
+          className="group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] text-muted transition-colors hover:text-ink"
         >
           <ArrowLeft aria-hidden className="size-4 transition-transform group-hover:-translate-x-1" />
           Back to Footprint
         </Link>
-        <header className="mt-8 mb-10 flex items-center gap-5 lg:mt-12 lg:mb-14">
-          <GroupMark group={group} className="size-12 lg:size-14" />
-          <h1 className="font-data text-3xl leading-tight font-semibold text-accent lg:text-4xl">
+        <header className="mt-3 mb-6 flex items-center gap-3.5">
+          <GroupMark group={group} className={group.logo ? "size-10 rounded-xl" : "size-8 text-accent"} />
+          <h1 className="font-display text-2xl leading-tight font-semibold lg:text-[1.75rem]">
             <LiveText text={group.title} />
           </h1>
         </header>

@@ -3,7 +3,6 @@
 import { animate, motion, motionValue, useTransform, type Variants } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
-import { Corners } from "@/components/ui/corners";
 import { EditableText } from "@/components/ui/editable-text";
 import { capabilities } from "@/content/profile";
 import { todo, type Capability, type CapabilityId } from "@/content/types";
@@ -156,15 +155,14 @@ export function CapabilityCard({ item, origin, onSelect, onClosed }: Props) {
       <div
         ref={frame}
         data-skill-frame
-        className="relative border border-line bg-ground text-accent will-change-transform"
+        className="card relative will-change-transform"
       >
-        <Corners />
         <div
           ref={scroller}
           className="relative max-h-[calc(100dvh-2rem)] overflow-x-hidden overflow-y-auto overscroll-contain p-4 sm:p-6"
         >
-          <div className="flex items-center justify-between border-b border-line">
-            <p className="font-data text-sm font-medium text-signal">
+          <div className="flex items-center justify-between">
+            <p className="text-sm font-medium text-signal">
               Capability file
             </p>
             <button
@@ -172,7 +170,7 @@ export function CapabilityCard({ item, origin, onSelect, onClosed }: Props) {
               data-close
               aria-label="Close capability card"
               onClick={() => void close()}
-              className="-mr-3 grid size-11 place-items-center text-signal transition-colors hover:text-ink focus-visible:-outline-offset-4"
+              className="-mr-2 grid size-11 place-items-center rounded-full text-muted transition-colors hover:bg-ink/7 hover:text-ink focus-visible:-outline-offset-4"
             >
               <X aria-hidden className="size-5" />
             </button>
@@ -182,12 +180,12 @@ export function CapabilityCard({ item, origin, onSelect, onClosed }: Props) {
             <CardBody item={shown.item} from={shown.from} onSelect={(id) => go(id, 1)} />
           </div>
 
-          <div className="mt-5 flex items-center justify-between border-t border-line pt-3 font-display text-sm text-ink">
+          <div className="mt-5 flex items-center justify-between border-t border-line pt-4 text-sm">
             <button
               type="button"
               aria-label={`Previous: ${step(-1).name}`}
               onClick={() => go(step(-1).id, -1)}
-              className="flex min-h-11 items-center gap-1.5 pr-3 transition-colors hover:text-accent"
+              className="tile flex min-h-10 items-center gap-1.5 rounded-full pr-4 pl-2.5 font-medium"
             >
               <ChevronLeft aria-hidden className="size-4" />
               Previous
@@ -199,14 +197,14 @@ export function CapabilityCard({ item, origin, onSelect, onClosed }: Props) {
               type="button"
               aria-label={`Next: ${step(1).name}`}
               onClick={() => go(step(1).id, 1)}
-              className="flex min-h-11 items-center gap-1.5 pl-3 transition-colors hover:text-accent"
+              className="tile flex min-h-10 items-center gap-1.5 rounded-full pr-2.5 pl-4 font-medium"
             >
               Next
               <ChevronRight aria-hidden className="size-4" />
             </button>
           </div>
         </div>
-        {crt && <div aria-hidden className="plate-lines pointer-events-none absolute inset-0" />}
+        {crt && <div aria-hidden className="plate-lines pointer-events-none absolute inset-0 rounded-3xl" />}
       </div>
     </dialog>
   );
@@ -262,22 +260,22 @@ function CardBody({ item, from, onSelect }: BodyProps) {
 
   return (
     <motion.div variants={group} initial={motionAllowed ? "waiting" : false} animate="ready">
-      <motion.div variants={part} className="mt-3 flex items-baseline gap-x-4 font-data">
-        <span aria-hidden className="text-xl text-signal sm:text-2xl">
+      <motion.div variants={part} className="mt-1 flex items-baseline gap-x-4 font-data">
+        <span aria-hidden className="text-lg text-muted tabular-nums sm:text-xl">
           {String(capabilities.indexOf(item) + 1).padStart(3, "0")}
         </span>
         <h3
           ref={title}
           id={TITLE_ID}
           tabIndex={-1}
-          className="text-[clamp(1.5rem,4.5vw,2.25rem)] leading-tight font-semibold text-accent outline-none"
+          className="text-[clamp(1.5rem,4.5vw,2rem)] leading-tight font-semibold outline-none"
         >
           <Typed text={item.name} from={0.1} to={0.55} progress={progress} />
         </h3>
       </motion.div>
 
       <div className="mt-5 grid gap-x-7 gap-y-6 sm:grid-cols-[12.5rem_minmax(0,1fr)] md:grid-cols-[12.5rem_8rem_minmax(0,1fr)]">
-        <motion.div variants={part} className="relative flex items-center overflow-hidden bg-panel/70 pt-2">
+        <motion.div variants={part} className="relative flex items-center overflow-hidden rounded-2xl border border-line bg-inset pt-2">
           <div className="w-full pt-5 max-sm:[zoom:0.7]">
             <Hologram icon={item.icon} projection={item.id} />
           </div>
@@ -286,14 +284,13 @@ function CardBody({ item, from, onSelect }: BodyProps) {
             style={{ top: beam, opacity: beamOpacity }}
             className="absolute inset-x-0 h-px bg-signal shadow-[0_0_0.75rem_0.15rem_var(--signal)]"
           />
-          <Corners weight="border-2" />
         </motion.div>
 
         <motion.dl variants={part} className="grid grid-cols-3 gap-x-4 self-start text-ink sm:grid-cols-1">
           {facts.map((fact) => (
             <div key={fact.label} className="border-b border-line py-2">
               <dt className="text-[0.8125rem] text-muted">{fact.label}</dt>
-              <dd className="mt-0.5 font-data text-sm font-medium">{fact.value}</dd>
+              <dd className="mt-0.5 text-sm font-medium">{fact.value}</dd>
             </div>
           ))}
         </motion.dl>
@@ -307,7 +304,7 @@ function CardBody({ item, from, onSelect }: BodyProps) {
                 {item.tools.map((tool) => (
                   <li
                     key={tool}
-                    className="border border-line bg-panel px-2.5 py-1 font-data text-[0.8125rem]"
+                    className="rounded-full border border-line bg-inset px-3 py-1 text-[0.8125rem] font-medium"
                   >
                     {tool}
                   </li>
@@ -325,7 +322,7 @@ function CardBody({ item, from, onSelect }: BodyProps) {
                   <button
                     type="button"
                     onClick={() => onSelect(other.id)}
-                    className="group flex min-h-11 w-full items-center gap-3 text-left text-[0.9375rem] transition-colors hover:text-accent focus-visible:-outline-offset-2 sm:min-h-9"
+                    className="group flex min-h-11 w-full items-center gap-3 text-left text-[0.9375rem] transition-colors hover:text-signal focus-visible:-outline-offset-2 sm:min-h-9"
                   >
                     <other.icon aria-hidden strokeWidth={1.5} className="size-4 shrink-0 text-accent" />
                     {other.name}

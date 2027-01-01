@@ -1,29 +1,38 @@
 import type { ReactNode } from "react";
 import { BLANK } from "@/components/ui/editable-text";
 import { ScreenEffects } from "./screen-effects";
+import { Sidebar } from "./sidebar";
 import { SystemHeader } from "./system-header";
 
 type Props = {
-  /** On a page of its own, the id of the section it belongs to. Leave out on the profile page. */
-  current?: string;
+  /** On a Footprint page, the slug of its group. Leave out on the profile page. */
+  group?: string;
   children: ReactNode;
 };
 
-/** The header, footer and screen effects every page shares. The page supplies <main id="main">. */
-export function PageShell({ current, children }: Props) {
+/** The navigation, footer and screen effects every page shares. The page supplies <main id="main">. */
+export function PageShell({ group, children }: Props) {
   return (
     <ScreenEffects>
       <a
         href="#main"
-        className="fixed top-2 left-2 z-40 -translate-y-20 bg-accent px-4 py-2 text-ground focus:translate-y-0"
+        className="button-primary fixed top-2 left-2 z-40 -translate-y-20 px-4 py-2 focus:translate-y-0"
       >
         Skip to content
       </a>
-      <SystemHeader current={current} />
-      {children}
-      <footer className="border-t border-line/60 bg-ground/78 pb-[calc(3.75rem+env(safe-area-inset-bottom))] lg:pb-12">
-        <p className="shell py-6 text-sm text-muted">{BLANK}</p>
-      </footer>
+      <Sidebar group={group} />
+      <div className="flex min-h-svh flex-col bg-surface lg:pl-68">
+        <SystemHeader group={group} />
+        <div className="grow lg:pt-2 lg:pr-2">{children}</div>
+        <footer className={`pb-[calc(3.75rem+env(safe-area-inset-bottom))] ${group ? "lg:pb-2" : "lg:pb-12"}`}>
+          <p className="shell py-6 text-sm text-muted">{BLANK}</p>
+        </footer>
+      </div>
+      {/* Only the profile page has a bar along the bottom. */}
+      <div
+        aria-hidden
+        className={`page-frame pointer-events-none fixed top-2 right-2 left-68 z-20 hidden lg:block ${group ? "bottom-2" : "bottom-12"}`}
+      />
     </ScreenEffects>
   );
 }
