@@ -6,7 +6,7 @@ import { sectionOf } from "@/content/sections";
 import { useMotionAllowed } from "@/lib/settings";
 import { IdentityCard } from "./identity-card";
 import { PointerTrail } from "./pointer-trail";
-import { RoomFigure, RoomView } from "./room";
+import { RoomView } from "./room";
 import { useScan } from "./scan-provider";
 import { StartCard } from "./start-card";
 import { Verification } from "./verification";
@@ -33,8 +33,6 @@ export function IdentitySection() {
           className="card relative isolate flex min-h-[36rem] touch-pan-y touch-pinch-zoom overflow-clip lg:min-h-[calc(100svh-9.5rem)]"
         >
           <PointerTrail />
-          <AnimatePresence>{phase !== "open" && <RoomFigure key="figure" />}</AnimatePresence>
-
           <AnimatePresence mode="wait">
             {isOpen ? (
               <motion.div

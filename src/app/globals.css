@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@custom-variant light (&:where([data-theme="light"] *));
-
 /* The dark theme: the light one's warm greys, turned down. Screens such as the portrait use it in both themes. */
 :root,
 .dark-screen {
@@ -244,7 +242,7 @@
     background: repeating-linear-gradient(to bottom, transparent 0 3px, var(--scanline) 3px 4.4px);
   }
 
-  /* Hidden while the room is shown first. It appears by itself if scripts are slow to start. */
+  /* Hidden until the scan starts. It appears by itself if scripts are slow to start. */
   @media (prefers-reduced-motion: no-preference) {
     html:not([data-motion="off"]) .card-waiting {
       animation: card-wait 4s steps(1) both;

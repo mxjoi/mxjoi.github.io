@@ -14,7 +14,7 @@ import {
 import { useMotionAllowed } from "@/lib/settings";
 import { playCue } from "@/lib/sound";
 
-/** "arriving" is the short moment when the room is visible before the card opens. */
+/** "arriving" is the short moment before the card opens. */
 export type CardPhase = "arriving" | "open" | "closed";
 
 type Scan = {
@@ -36,7 +36,7 @@ type Scan = {
 const ScanContext = createContext<Scan | null>(null);
 
 const SCAN_SECONDS = 4.6;
-const ARRIVE_MS = 850;
+const ARRIVE_MS = 200;
 
 export function ScanProvider({ children }: { children: ReactNode }) {
   const [progress] = useState(() => motionValue(0));
