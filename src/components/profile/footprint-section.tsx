@@ -68,7 +68,7 @@ export function FootprintSection() {
         {countOf(filter) === 1 ? "entry" : "entries"}
       </p>
 
-      <ul className="card mt-5 grid gap-2 p-3 sm:grid-cols-2 sm:p-5 xl:grid-cols-3">
+      <ul className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         <AnimatePresence initial={false} mode="popLayout">
           {inFilter(filter).map((group) => (
             <motion.li key={group.slug} data-group={group.kind} {...item}>
