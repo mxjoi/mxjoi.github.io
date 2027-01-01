@@ -3,7 +3,7 @@ import { Contact, Footprints, Radar, ScanFace, UserRound, type LucideIcon } from
 export type SectionId = "identity" | "personal" | "capabilities" | "footprint" | "contact";
 export type Section = { id: SectionId; label: string; short: string; icon: LucideIcon };
 
-/** Drives the sidebar, the mobile navigation, the section titles and scroll tracking. In page order. */
+/** Drives the top bar, the mobile navigation, the section titles and scroll tracking. In page order. */
 export const sections: Section[] = [
   { id: "identity", label: "Identity", short: "Identity", icon: ScanFace },
   { id: "personal", label: "Personal", short: "Personal", icon: UserRound },

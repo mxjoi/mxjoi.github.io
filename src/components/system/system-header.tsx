@@ -11,7 +11,7 @@ import { ThemeButton } from "./theme-button";
 
 const ids = sections.map((section) => section.id);
 
-/** The bars above and below the page on phones and tablets, where there is no room for the sidebar. */
+/** The bars above and below the page on phones and tablets, where the desktop bar does not fit. */
 export function SystemHeader({ group }: { group?: string }) {
   const scrolledTo = useActiveSection(ids);
   const active = group ? "footprint" : scrolledTo;

@@ -22,8 +22,8 @@ const accents = [
   { value: "blue", label: "Blue", swatch: "bg-(--blue)" },
 ] as const;
 
-/** The settings drawer and its button. `labelled` gives a full sidebar line instead of only the icon. */
-export function SettingsDialog({ labelled }: { labelled?: boolean }) {
+/** The settings drawer and its button. */
+export function SettingsDialog() {
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const settings = useSettings();
@@ -38,20 +38,15 @@ export function SettingsDialog({ labelled }: { labelled?: boolean }) {
     <>
       <button
         type="button"
-        aria-label={labelled ? undefined : "Open settings"}
+        aria-label="Open settings"
         aria-haspopup="dialog"
         onClick={() => {
           dialog.current?.showModal();
           playCue("tick");
         }}
-        className={
-          labelled
-            ? "side-item"
-            : "grid size-11 place-items-center rounded-lg text-muted transition-colors hover:text-ink focus-visible:-outline-offset-4"
-        }
+        className="grid size-11 place-items-center rounded-lg text-muted transition-colors hover:text-ink focus-visible:-outline-offset-4"
       >
         <SettingsIcon aria-hidden className="size-5" strokeWidth={1.6} />
-        {labelled && "Settings"}
       </button>
 
       <dialog

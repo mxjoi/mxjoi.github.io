@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { BLANK } from "@/components/ui/editable-text";
 import { ScreenEffects } from "./screen-effects";
-import { Sidebar } from "./sidebar";
 import { SystemHeader } from "./system-header";
+import { TopNav } from "./top-nav";
 
 type Props = {
   /** On a Footprint page, the slug of its group. Leave out on the profile page. */
@@ -20,10 +20,10 @@ export function PageShell({ group, children }: Props) {
       >
         Skip to content
       </a>
-      <Sidebar group={group} />
-      <div className="flex min-h-svh flex-col bg-surface lg:pl-68">
+      <TopNav group={group} />
+      <div className="flex min-h-svh flex-col bg-surface lg:pt-(--nav-height)">
         <SystemHeader group={group} />
-        <div className="grow lg:pt-2 lg:pr-2">{children}</div>
+        <div className="grow lg:px-2">{children}</div>
         <footer className={`pb-[calc(3.75rem+env(safe-area-inset-bottom))] ${group ? "lg:pb-2" : "lg:pb-12"}`}>
           <p className="shell py-6 text-sm text-muted">{BLANK}</p>
         </footer>
@@ -31,7 +31,7 @@ export function PageShell({ group, children }: Props) {
       {/* Only the profile page has a bar along the bottom. */}
       <div
         aria-hidden
-        className={`page-frame pointer-events-none fixed top-2 right-2 left-68 z-20 hidden lg:block ${group ? "bottom-2" : "bottom-12"}`}
+        className={`page-frame pointer-events-none fixed inset-x-2 top-(--nav-height) z-20 hidden lg:block ${group ? "bottom-2" : "bottom-12"}`}
       />
     </ScreenEffects>
   );

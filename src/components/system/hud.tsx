@@ -28,7 +28,7 @@ export function Hud() {
   useMotionValueEvent(scrollYProgress, "change", (value) => setPercent(Math.round(value * 100)));
 
   return (
-    <div className="fixed right-2 bottom-0 left-68 z-30 hidden h-12 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-5 bg-ground pl-4 font-data text-[0.8125rem] lg:grid">
+    <div className="fixed inset-x-2 bottom-0 z-30 hidden h-12 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-5 bg-ground font-data text-[0.8125rem] lg:grid">
           <div aria-hidden className="ticker overflow-hidden whitespace-nowrap text-muted">
             <div className="ticker-track inline-flex">
               {[0, 1].map((copy) => (

@@ -30,7 +30,7 @@ export function IdentitySection() {
             Sideways swipes draw the trail. Without touch-pan-y, some phones would read them as "go back". */}
         <div
           data-stage
-          className="card relative isolate flex min-h-[36rem] touch-pan-y touch-pinch-zoom overflow-clip lg:min-h-[calc(100svh-9.5rem)]"
+          className="card relative isolate flex min-h-[36rem] touch-pan-y touch-pinch-zoom overflow-clip lg:min-h-[calc(100svh-9rem-var(--nav-height))]"
         >
           <PointerTrail />
           <AnimatePresence mode="wait">

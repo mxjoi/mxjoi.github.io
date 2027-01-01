@@ -3,7 +3,7 @@
 /* The dark theme: the light one's warm greys, turned down. Screens such as the portrait use it in both themes. */
 :root,
 .dark-screen {
-  /* From back to front: the frame and sidebar, the page, the cards, and boxes set into a card. */
+  /* From back to front: the frame and bars, the page, the cards, and boxes set into a card. */
   --ground: #121110;
   --surface: #1b1a18;
   --panel: #252422;
@@ -66,6 +66,8 @@
 }
 
 @theme inline {
+  /* From here the desktop navigation fits on one row. */
+  --breakpoint-wide: 110rem;
   --color-ground: var(--ground);
   --color-surface: var(--surface);
   --color-panel: var(--panel);
@@ -101,7 +103,14 @@
 
   @media (min-width: 64rem) {
     html {
-      scroll-padding-top: 0.5rem;
+      --nav-height: 6.25rem;
+      scroll-padding-top: var(--nav-height);
+    }
+  }
+
+  @media (width >= theme(--breakpoint-wide)) {
+    html {
+      --nav-height: 3.75rem;
     }
   }
 
@@ -175,31 +184,30 @@
     border-radius: 1.5rem;
   }
 
-  /* One line of the sidebar. */
-  .side-item {
+  /* One link in the desktop navigation. */
+  .nav-item {
     position: relative;
     isolation: isolate;
     display: flex;
-    width: 100%;
-    min-height: 2.25rem;
+    height: 2.25rem;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
     border-radius: 0.5rem;
     padding-inline: 0.625rem;
     font-size: 0.9375rem;
-    text-align: left;
+    white-space: nowrap;
     transition: background-color 0.2s;
   }
 
-  .side-item:hover {
+  .nav-item:hover {
     background: color-mix(in srgb, var(--color-ink) 5%, transparent);
   }
 
-  .side-item[aria-current] {
+  .nav-item[aria-current] {
     font-weight: 500;
   }
 
-  .side-item:focus-visible {
+  .nav-item:focus-visible {
     outline-offset: -2px;
   }
 
