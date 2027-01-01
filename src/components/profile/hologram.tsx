@@ -27,16 +27,16 @@ export function Hologram({ icon: Icon, projection }: Props) {
               <span key={transform} className="holo-face" style={{ transform }} />
             ))}
           </div>
-          <Icon className="absolute inset-0 m-auto size-11 drop-shadow-[0_0_0.75rem_currentColor]" strokeWidth={1.3} />
+          <Icon className="absolute inset-0 m-auto size-11 drop-shadow-[0_0_0.75rem_currentColor]" strokeWidth={1.9} />
         </div>
       </div>
       <svg viewBox="0 0 240 48" className="absolute bottom-0 left-1/2 h-12 w-60 -translate-x-1/2">
-        <path d="M22 40 46 20h148l24 20-10 6H32z" fill="currentColor" stroke="#2b9fb0" strokeWidth="1.5" />
-        <path d="M74 20 88 9h64l14 11z" fill="#a9ecf4" stroke="#2b9fb0" strokeWidth="1.5" />
-        <ellipse cx="120" cy="10" rx="17" ry="4.5" fill="currentColor" stroke="#2b9fb0" />
+        <path d="M22 40 46 20h148l24 20-10 6H32z" fill="#0a0a0a" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M74 20 88 9h64l14 11z" fill="#1a1a1a" stroke="currentColor" strokeWidth="1.5" />
+        <ellipse cx="120" cy="10" rx="17" ry="4.5" fill="currentColor" className="holo-light" />
         <ellipse cx="120" cy="9" rx="9" ry="2.2" fill="#fff" />
         {[86, 120, 154].map((x) => (
-          <ellipse key={x} cx={x} cy="33" rx="7" ry="3.6" fill="#fff" stroke="#2b9fb0" />
+          <ellipse key={x} cx={x} cy="33" rx="7" ry="3.6" fill="currentColor" className="holo-light" />
         ))}
       </svg>
     </div>
