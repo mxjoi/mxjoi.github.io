@@ -19,7 +19,7 @@ export function CapabilitiesSection() {
 
   return (
     <ProfileSection id="capabilities" title="Technical capabilities">
-      <ul className="card grid grid-cols-2 gap-2 p-3 sm:p-5 xl:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {capabilities.map((item) => (
           <li key={item.id} className="flex">
             <button

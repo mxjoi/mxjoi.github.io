@@ -158,6 +158,11 @@
     transition: background-color 0.2s, border-color 0.2s;
   }
 
+  /* Drawn over the border, so a focused tile does not look like two boxes. */
+  :is(a, button).tile:focus-visible {
+    outline-offset: -2px;
+  }
+
   :is(a, button).tile:hover {
     border-color: color-mix(in srgb, var(--color-muted) 45%, var(--color-line));
     background: var(--color-inset);
