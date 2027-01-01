@@ -18,7 +18,7 @@ type Props = {
 /** A cube of light above its projector, holding the selected icon. Decorative. */
 export function Hologram({ icon: Icon, projection }: Props) {
   return (
-    <div aria-hidden data-hologram className="relative mx-auto mb-7 h-60 w-full max-w-72 text-accent">
+    <div aria-hidden data-hologram className="hologram relative mx-auto mb-7 h-60 w-full max-w-72 text-accent">
       <div key={projection} className="holo-projection absolute inset-x-0 top-0 bottom-9 origin-bottom">
         <div className="holo-cone absolute inset-0" />
         <div className="absolute top-8 left-1/2 size-26 -translate-x-1/2 perspective-[36rem]">

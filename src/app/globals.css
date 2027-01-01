@@ -304,6 +304,11 @@
     }
   }
 
+  /* The projector keeps the cyan it was first drawn in, whatever the accent. */
+  .hologram {
+    --accent: #78dce8;
+  }
+
   .holo-cube {
     transform: rotateX(-16deg) rotateY(32deg);
     transform-style: preserve-3d;
