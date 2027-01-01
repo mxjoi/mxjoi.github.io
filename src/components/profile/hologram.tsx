@@ -31,10 +31,14 @@ export function Hologram({ icon: Icon, projection }: Props) {
         </div>
       </div>
       <svg viewBox="0 0 240 48" className="absolute bottom-0 left-1/2 h-12 w-60 -translate-x-1/2">
-        <path d="M74 20 88 9h64l14 11z" fill="#1f1f1f" />
-        <path d="M22 40 46 20h148l24 20-10 6H32z" fill="#0a0a0a" />
-        <ellipse cx="120" cy="10" rx="17" ry="4.5" fill="currentColor" className="holo-light" />
-        <ellipse cx="120" cy="9" rx="9" ry="2.2" fill="#fff" />
+        {/* Three stacked boxes, lowest first. The card's own colour hides the lines behind each one. */}
+        <g fill="var(--color-inset)" stroke="var(--color-ink)" strokeLinejoin="round">
+          <path d="M22 37 36 30h168l14 7v10H22zM22 37h196" />
+          <path d="M50 25 62 18h116l12 7v9H50zM50 25h140" />
+          <path d="M78 13 88 6h64l10 7v9H78zM78 13h84" />
+        </g>
+        <ellipse cx="120" cy="9.5" rx="17" ry="3" fill="currentColor" className="holo-light" />
+        <ellipse cx="120" cy="9.2" rx="9" ry="1.5" fill="#fff" />
       </svg>
     </div>
   );
