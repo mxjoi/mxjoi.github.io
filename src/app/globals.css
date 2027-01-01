@@ -327,6 +327,38 @@
     background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--accent) 12%, transparent) 0 1px, transparent 1px 4px);
   }
 
+  /* The projector: a flat box in the cube's style, seen from the same height. */
+  .holo-base {
+    transform: rotateX(-16deg) rotateY(45deg);
+    transform-style: preserve-3d;
+  }
+
+  .holo-base-face {
+    position: absolute;
+    border: 1.5px solid color-mix(in srgb, var(--accent) 75%, transparent);
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
+  }
+
+  .holo-base-top {
+    top: calc(50% - 3.5rem);
+    left: 0;
+    display: grid;
+    width: 7rem;
+    height: 7rem;
+    place-items: center;
+    outline: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    outline-offset: -11px;
+    transform: rotateX(90deg) translateZ(0.4375rem);
+  }
+
+  .holo-lens {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 45%, var(--accent) 52%);
+    box-shadow: 0 0 1.25rem var(--accent);
+  }
+
   .holo-cone {
     background: linear-gradient(to top, color-mix(in srgb, var(--accent) 50%, transparent), color-mix(in srgb, var(--accent) 5%, transparent));
     clip-path: polygon(0 0, 100% 0, 57% 100%, 43% 100%);

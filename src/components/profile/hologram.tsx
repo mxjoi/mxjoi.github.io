@@ -30,15 +30,20 @@ export function Hologram({ icon: Icon, projection }: Props) {
           <Icon className="absolute inset-0 m-auto size-11 drop-shadow-[0_0_0.75rem_currentColor]" strokeWidth={1.3} />
         </div>
       </div>
-      <svg viewBox="0 0 240 48" className="absolute bottom-0 left-1/2 h-12 w-60 -translate-x-1/2">
-        <path d="M22 40 46 20h148l24 20-10 6H32z" fill="#0b161a" stroke="var(--color-line)" strokeWidth="1.5" />
-        <path d="M74 20 88 9h64l14 11z" fill="#13242a" stroke="var(--color-line)" strokeWidth="1.5" />
-        <ellipse cx="120" cy="10" rx="17" ry="4.5" fill="currentColor" />
-        <ellipse cx="120" cy="9" rx="9" ry="2.2" fill="#fff" />
-        {[86, 120, 154].map((x) => (
-          <ellipse key={x} cx={x} cy="33" rx="7" ry="3.6" fill="currentColor" opacity=".75" />
-        ))}
-      </svg>
+      <div className="absolute bottom-5 left-1/2 h-3.5 w-28 -translate-x-1/2 perspective-[36rem]">
+        <div className="holo-base absolute inset-0">
+          {[0, 90, 180, 270].map((turn) => (
+            <span
+              key={turn}
+              className="holo-base-face inset-0"
+              style={{ transform: `rotateY(${turn}deg) translateZ(3.5rem)` }}
+            />
+          ))}
+          <span className="holo-base-face holo-base-top">
+            <span className="holo-lens" />
+          </span>
+        </div>
+      </div>
     </div>
   );
 }
