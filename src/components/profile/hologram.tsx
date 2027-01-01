@@ -31,15 +31,8 @@ export function Hologram({ icon: Icon, projection }: Props) {
         </div>
       </div>
       <svg viewBox="0 0 240 48" className="absolute bottom-0 left-1/2 h-12 w-60 -translate-x-1/2">
-        <defs>
-          <pattern id="holo-slashes" width="6" height="12" patternUnits="userSpaceOnUse">
-            <path d="M-6 12 0 0M0 12 6 0M6 12 12 0" stroke="currentColor" strokeWidth="0.75" />
-          </pattern>
-        </defs>
-        <g fill="url(#holo-slashes)" stroke="currentColor" strokeWidth="0.75">
-          <path d="M22 40 46 20h148l24 20-10 6H32z" />
-          <path d="M74 20 88 9h64l14 11z" />
-        </g>
+        <path d="M74 20 88 9h64l14 11z" fill="#1f1f1f" />
+        <path d="M22 40 46 20h148l24 20-10 6H32z" fill="#0a0a0a" />
         <ellipse cx="120" cy="10" rx="17" ry="4.5" fill="currentColor" className="holo-light" />
         <ellipse cx="120" cy="9" rx="9" ry="2.2" fill="#fff" />
       </svg>
