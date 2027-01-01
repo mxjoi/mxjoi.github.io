@@ -31,19 +31,17 @@ export function Hologram({ icon: Icon, projection }: Props) {
         </div>
       </div>
       <svg viewBox="0 0 240 48" className="absolute bottom-0 left-1/2 h-12 w-60 -translate-x-1/2">
-        <path d="M22 40 46 20h148l24 20-10 6H32z" fill="#0a0a0a" stroke="currentColor" strokeWidth="0.75" />
-        <path d="M74 20 88 9h64l14 11z" fill="#1a1a1a" stroke="currentColor" strokeWidth="0.75" />
+        <defs>
+          <pattern id="holo-slashes" width="6" height="12" patternUnits="userSpaceOnUse">
+            <path d="M-6 12 0 0M0 12 6 0M6 12 12 0" stroke="currentColor" strokeWidth="0.75" />
+          </pattern>
+        </defs>
+        <g fill="url(#holo-slashes)" stroke="currentColor" strokeWidth="0.75">
+          <path d="M22 40 46 20h148l24 20-10 6H32z" />
+          <path d="M74 20 88 9h64l14 11z" />
+        </g>
         <ellipse cx="120" cy="10" rx="17" ry="4.5" fill="currentColor" className="holo-light" />
         <ellipse cx="120" cy="9" rx="9" ry="2.2" fill="#fff" />
-        {[86, 120, 154].map((x) => (
-          <path
-            key={x}
-            d={`M${x - 8} 38l5-10m0 10 5-10m0 10 5-10`}
-            stroke="currentColor"
-            strokeWidth="1.25"
-            className="holo-light"
-          />
-        ))}
       </svg>
     </div>
   );
