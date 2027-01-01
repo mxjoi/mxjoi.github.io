@@ -66,8 +66,6 @@
 }
 
 @theme inline {
-  /* From here the desktop navigation fits on one row. */
-  --breakpoint-wide: 110rem;
   --color-ground: var(--ground);
   --color-surface: var(--surface);
   --color-panel: var(--panel);
@@ -103,14 +101,8 @@
 
   @media (min-width: 64rem) {
     html {
-      --nav-height: 6.25rem;
-      scroll-padding-top: var(--nav-height);
-    }
-  }
-
-  @media (width >= theme(--breakpoint-wide)) {
-    html {
       --nav-height: 3.75rem;
+      scroll-padding-top: var(--nav-height);
     }
   }
 
