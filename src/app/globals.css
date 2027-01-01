@@ -313,7 +313,7 @@
   .holo-face {
     position: absolute;
     inset: 0;
-    border: 3px solid var(--accent);
+    border: 1px solid var(--accent);
     outline: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
     outline-offset: -11px;
     background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--accent) 22%, transparent) 0 1px, transparent 1px 4px);
