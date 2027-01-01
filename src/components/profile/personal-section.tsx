@@ -19,9 +19,9 @@ export function PersonalSection() {
           </p>
         </Cell>
         <Cell title="Interests" icon={Sparkles}>
-          <ul className="grid grid-cols-2 gap-2">
+          <ul className="-my-2 divide-y divide-line">
             {personal.interests.map((interest) => (
-              <li key={interest} className="tile flex min-h-14 items-center px-4 py-2 leading-snug font-medium">
+              <li key={interest} className="py-2.5 leading-snug font-medium">
                 {interest}
               </li>
             ))}

@@ -36,12 +36,12 @@ export function StartCard() {
         href={first.href}
         target="_blank"
         rel="noreferrer"
-        className="tile mt-3 flex min-h-16 items-center gap-3.5 bg-inset px-4 py-3"
+        className="group mt-4 -mb-2 flex min-h-16 items-center gap-3.5 border-t border-line pt-3 pb-1"
       >
         <GroupMark group={group} className="size-9 rounded-lg" />
         <span>
           <span className="block text-sm leading-snug text-muted">Start here</span>
-          <span className="block leading-snug font-medium">
+          <span className="block leading-snug font-medium underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-accent">
             {first.title} on {group.title}
           </span>
         </span>

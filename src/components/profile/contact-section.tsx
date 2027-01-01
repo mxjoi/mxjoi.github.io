@@ -85,7 +85,7 @@ function ContactActions() {
   const ActionIcon = external ? ArrowUpRight : Mail;
 
   return (
-    <div className="card flex flex-col gap-2.5 p-5">
+    <div className="flex flex-col gap-2.5">
       <a
         href={action.href}
         {...(external && { target: "_blank", rel: "noreferrer" })}
